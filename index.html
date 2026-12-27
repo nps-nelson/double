@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double™ - Doubleur de Vidéo par IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-microphone-lines text-white text-lg"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">Double<span class="text-brand-500">.ai</span></span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20">
+                    <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Moteur IA v2.4 Actif
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Hero section -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-white via-slate-100 to-brand-300 bg-clip-text text-transparent">
+                Doublez vos vidéos en toute langue avec une voix naturelle
+            </h1>
+            <p class="text-slate-400 text-lg">
+                Traduction vocale par IA, clonage vocal expressif et synchronisation labiale automatique pour un rendu ultra professionnel.
+            </p>
+        </div>
+
+        <!-- App Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Column : Upload & Configuration -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Step 1: Upload Card -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center text-white">
+                        <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold">1</span>
+                        Importer une vidéo
+                    </h2>
+                    
+                    <div id="drop-zone" class="border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-xl p-6 text-center cursor-pointer transition-all bg-slate-950/40 group">
+                        <input type="file" id="video-file-input" accept="video/*" class="hidden">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 group-hover:bg-brand-500/20 flex items-center justify-center mx-auto mb-3 text-slate-400 group-hover:text-brand-400 transition-colors">
+                            <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-200 mb-1">Glissez votre vidéo ici ou <span class="text-brand-400 underline">parcourez</span></p>
+                        <p class="text-xs text-slate-500">MP4, MOV, WebM (Max 500 Mo)</p>
+                    </div>
+
+                    <div id="file-info" class="hidden mt-4 p-3 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center space-x-3 overflow-hidden">
+                            <i class="fa-solid fa-file-video text-brand-400 text-lg"></i>
+                            <span id="file-name" class="text-sm font-medium truncate text-slate-200">video.mp4</span>
+                        </div>
+                        <button id="remove-file" class="text-slate-400 hover:text-red-400 text-sm">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-4">
+                        <button id="load-demo-btn" class="w-full py-2 px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-colors flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-play-circle text-brand-400"></i>
+                            <span>Charger une vidéo de démonstration</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Language & Voice Settings -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center text-white">
+                        <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold">2</span>
+                        Paramètres de doublage
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue source (parlée)</label>
+                            <select id="source-lang" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                                <option value="auto">Détection automatique</option>
+                                <option value="fr" selected>Français</option>
+                                <option value="en">Anglais</option>
+                                <option value="es">Espagnol</option>
+                                <option value="de">Allemand</option>
+                                <option value="ja">Japonais</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue cible (doublage)</label>
+                            <select id="target-lang" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                                <option value="en" selected>Anglais (US)</option>
+                                <option value="fr">Français</option>
+                                <option value="es">Espagnol</option>
+                                <option value="de">Allemand</option>
+                                <option value="ja">Japonais</option>
+                                <option value="zh">Chinois Mandarin</option>
+                                <option value="ar">Arabe</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Profil vocal IA</label>
+                            <select id="voice-profile" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-brand-500">
+                                <option value="clone">Clonage vocal original (Conserver le timbre)</option>
+                                <option value="narrator-m">Narrateur professionnel (Homme)</option>
+                                <option value="narrator-f">Narratrice professionnelle (Femme)</option>
+                                <option value="energetic">Jeune & Dynamique</option>
+                                <option value="deep">Voix grave & Cinématique</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="lip-sync" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-brand-500">
+                                <span class="text-sm text-slate-300">Activer la synchronisation labiale (Lip-Sync)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <button id="start-dub-btn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Lancer le doublage IA</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column : Preview & Player -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold text-white flex items-center">
+                            <i class="fa-solid fa-clapperboard text-brand-400 mr-2"></i>
+                            Prévisualisation
+                        </h2>
+                        <div class="flex items-center space-x-2">
+                            <button id="tab-original" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">Original</button>
+                            <button id="tab-dubbed" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white shadow-md shadow-brand-500/20">Version Doublée</button>
+                        </div>
+                    </div>
+
+                    <!-- Video Container -->
+                    <div class="relative aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center">
+                        <video id="preview-video" class="w-full h-full object-contain" controls poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop">
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture de vidéos.
+                        </video>
+
+                        <!-- Processing Overlay -->
+                        <div id="processing-overlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-md hidden flex-col items-center justify-center p-6 text-center">
+                            <div class="w-16 h-16 rounded-full border-4 border-brand-500/20 border-t-brand-500 animate-spin mb-4"></div>
+                            <h3 id="process-title" class="text-lg font-bold text-white mb-2">Analyse de la piste audio...</h3>
+                            <p id="process-desc" class="text-sm text-slate-400 max-w-sm mb-6">Extraction des fréquences vocales et transcription neuronale en cours.</p>
+                            
+                            <!-- Progress Bar -->
+                            <div class="w-full max-w-md bg-slate-800 rounded-full h-2.5 mb-2 overflow-hidden">
+                                <div id="progress-bar" class="bg-gradient-to-r from-brand-500 to-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <span id="progress-percent" class="text-xs font-mono text-brand-400">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions After Dubbing -->
+                    <div id="export-actions" class="hidden mt-6 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center space-x-2 text-emerald-400 text-sm font-medium">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Doublage terminé avec succès !</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button id="download-btn" class="py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-sm transition-colors flex items-center space-x-2 shadow-lg shadow-brand-500/20">
+                                <i class="fa-solid fa-download"></i>
+                               <span>Télécharger la vidéo doublée</span>
+                            </button>
+                            <button id="reset-btn" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition-colors">
+                                Recommencer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transcription & Subtitles Box -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                    <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center">
+                        <i class="fa-solid fa-closed-captioning text-brand-400 mr-2"></i>
+                        Script & Traduction en direct
+                    </h3>
+                    <div id="transcript-box" class="bg-slate-950 rounded-xl p-4 border border-slate-800 h-36 overflow-y-auto space-y-2 font-mono text-xs text-slate-400">
+                        <p class="text-slate-500 italic">// Importez une vidéo ou chargez la démo pour voir le script traduit s'afficher ici en temps réel...</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-800 py-8 text-center text-slate-500 text-xs">
+        <p>Double™ - Propulsé par NPS AI Dubbing Engine. Tous droits réservés.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('video-file-input');
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+        const removeFileBtn = document.getElementById('remove-file');
+        const loadDemoBtn = document.getElementById('load-demo-btn');
+        const startDubBtn = document.getElementById('start-dub-btn');
+        const processingOverlay = document.getElementById('processing-overlay');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const processTitle = document.getElementById('process-title');
+        const processDesc = document.getElementById('process-desc');
+        const exportActions = document.getElementById('export-actions');
+        const previewVideo = document.getElementById('preview-video');
+        const transcriptBox = document.getElementById('transcript-box');
+        const tabOriginal = document.getElementById('tab-original');
+        const tabDubbed = document.getElementById('tab-dubbed');
+
+        // Drop zone interaction
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-brand-500', 'bg-brand-500/5'); });
+        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-brand-500', 'bg-brand-500/5'); });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-brand-500', 'bg-brand-500/5');
+            if (e.dataTransfer.files.length) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            fileName.textContent = file.name;
+            fileInfo.classList.remove('hidden');
+            dropZone.classList.add('hidden');
+            const fileURL = URL.createObjectURL(file);
+            previewVideo.src = fileURL;
+            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo "${file.name}" chargée avec succès. Prête pour le doublage.</p>`;
+        }
+
+        removeFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            fileInfo.classList.add('hidden');
+            dropZone.classList.remove('hidden');
+            previewVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+            transcriptBox.innerHTML = `<p class="text-slate-500 italic">// Importez une vidéo...</p>`;
+            exportActions.classList.add('hidden');
+        });
+
+        loadDemoBtn.addEventListener('click', () => {
+            fileName.textContent = "BigBuckBunny_Demo.mp4";
+            fileInfo.classList.remove('hidden');
+            dropZone.classList.add('hidden');
+            previewVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+            transcriptBox.innerHTML = `
+                <p class="text-emerald-400">[00:01] Détection audio : Voix principale identifiée.</p>
+                <p class="text-slate-300">[00:03] Transcription (FR) : "Regardez ce magnifique paysage forestier..."</p>
+                <p class="text-brand-400">[00:06] Traduction & Synthèse prête.</p>
+            `;
+        });
+
+        // Tabs
+        tabOriginal.addEventListener('click', () => {
+            tabOriginal.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors";
+            tabDubbed.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors";
+        });
+
+        tabDubbed.addEventListener('click', () => {
+            tabDubbed.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white shadow-md shadow-brand-500/20";
+            tabOriginal.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors";
+        });
+
+        // Dubbing process simulation
+        startDubBtn.addEventListener('click', () => {
+            processingOverlay.classList.remove('hidden');
+            processingOverlay.classList.add('flex');
+            exportActions.classList.add('hidden');
+
+            const steps = [
+                { title: "Extraction de la piste audio...", desc: "Séparation des voix et de la musique d'ambiance.", progress: 20 },
+                { title: "Transcription Neuronale (STT)...", desc: "Conversion de la parole en texte avec horodatage précis.", progress: 45 },
+                { title: "Traduction & Adaptation contextuelle...", desc: "Traduction intelligente vers la langue cible sélectionnée.", progress: 70 },
+                { title: "Clonage vocal & Synthèse (TTS)...", desc: "Génération de la nouvelle voix et synchronisation labiale...", progress: 95 },
+                { title: "Finalisation & Mixage audio...", desc: "Assemblage final de la vidéo doublée.", progress: 100 }
+            ];
+
+            let currentStep = 0;
+
+            const interval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    const step = steps[currentStep];
+                    processTitle.textContent = step.title;
+                    processDesc.textContent = step.desc;
+                    progressBar.style.width = step.progress + '%';
+                    progressPercent.textContent = step.progress + '%';
+
+                    if (currentStep === 1) {
+                        transcriptBox.innerHTML += `<p class="text-slate-300">[Transcription en cours...] Analyse des répliques.</p>`;
+                    } else if (currentStep === 3) {
+                        transcriptBox.innerHTML += `<p class="text-brand-400">[Synthèse vocale] Application du profil vocal sélectionné.</p>`;
+                    }
+
+                    currentStep++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        processingOverlay.classList.add('hidden');
+                        processingOverlay.classList.remove('flex');
+                        exportActions.classList.remove('hidden');
+                        transcriptBox.innerHTML += `<p class="text-emerald-400 font-bold">[Succès] Doublage généré avec succès !</p>`;
+                    }, 500);
+                }
+            }, 800);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            exportActions.classList.add('hidden');
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+        });
+
+        document.getElementById('download-btn').addEventListener('click', () => {
+            alert('🎉 Téléchargement de votre vidéo doublée initié !');
+        });
+    </script>
+</body>
+</html>
