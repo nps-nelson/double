@@ -134,72 +134,60 @@
                     </div>
                 </div>
 
-                <!-- Step 2: Language & Voice Visual Cards (No boring select lists!) -->
+                <!-- Step 2: Language & Voice Configuration -->
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-6">
                     <h2 class="text-base sm:text-lg font-semibold flex items-center text-white">
                         <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">2</span>
-                        Paramètres de doublage visuels
+                        Paramètres de doublage & Langues
                     </h2>
 
-                    <!-- Source Lang Cards -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Langue source (parlée)</label>
-                        <div class="grid grid-cols-3 gap-2" id="source-lang-grid">
-                            <button type="button" data-value="auto" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <i class="fa-solid fa-wand-magic text-brand-400"></i>
-                                <span>Auto</span>
-                            </button>
-                            <button type="button" data-value="fr" class="lang-src-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇫🇷</span>
-                                <span>Français</span>
-                            </button>
-                            <button type="button" data-value="en" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇬🇧</span>
-                                <span>Anglais</span>
-                            </button>
-                            <button type="button" data-value="es" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇪🇸</span>
-                                <span>Espagnol</span>
-                            </button>
-                            <button type="button" data-value="de" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇩🇪</span>
-                                <span>Allemand</span>
-                            </button>
-                            <button type="button" data-value="ja" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇯🇵</span>
-                                <span>Japonais</span>
-                            </button>
+                    <!-- Source Language Searchable Select -->
+                    <div class="relative">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue source (parlée)</label>
+                        <button type="button" id="source-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
+                            <div class="flex items-center space-x-3 truncate">
+                                <span id="source-lang-flag" class="text-lg">🇫🇷</span>
+                                <span id="source-lang-name" class="text-sm font-medium text-white truncate">Français</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200" id="source-chevron"></i>
+                        </button>
+
+                        <!-- Dropdown Menu / Modal for Source Language -->
+                        <div id="source-lang-dropdown" class="absolute left-0 right-0 mt-2 bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl z-30 hidden flex flex-col max-h-80 overflow-hidden backdrop-blur-xl">
+                            <div class="p-3 border-b border-slate-800 bg-slate-950/50">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                                    <input type="text" id="source-lang-search" placeholder="Rechercher une langue source..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+                                </div>
+                            </div>
+                            <div id="source-lang-list" class="overflow-y-auto p-2 space-y-1">
+                                <!-- Populated dynamically by JS -->
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Target Lang Cards -->
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Langue cible (doublage)</label>
-                        <div class="grid grid-cols-3 gap-2" id="target-lang-grid">
-                            <button type="button" data-value="en" class="lang-tgt-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇺🇸</span>
-                                <span>Anglais US</span>
-                            </button>
-                            <button type="button" data-value="fr" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇫🇷</span>
-                                <span>Français</span>
-                            </button>
-                            <button type="button" data-value="es" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇪🇸</span>
-                                <span>Espagnol</span>
-                            </button>
-                            <button type="button" data-value="de" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇩🇪</span>
-                                <span>Allemand</span>
-                            </button>
-                            <button type="button" data-value="ja" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇯🇵</span>
-                                <span>Japonais</span>
-                            </button>
-                            <button type="button" data-value="zh" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
-                                <span class="text-base">🇨🇳</span>
-                                <span>Mandarin</span>
-                            </button>
+                    <!-- Target Language Searchable Select -->
+                    <div class="relative">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue cible (doublage)</label>
+                        <button type="button" id="target-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
+                            <div class="flex items-center space-x-3 truncate">
+                                <span id="target-lang-flag" class="text-lg">🇺🇸</span>
+                                <span id="target-lang-name" class="text-sm font-medium text-white truncate">Anglais (États-Unis)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200" id="target-chevron"></i>
+                        </button>
+
+                        <!-- Dropdown Menu / Modal for Target Language -->
+                        <div id="target-lang-dropdown" class="absolute left-0 right-0 mt-2 bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl z-30 hidden flex flex-col max-h-80 overflow-hidden backdrop-blur-xl">
+                            <div class="p-3 border-b border-slate-800 bg-slate-950/50">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                                    <input type="text" id="target-lang-search" placeholder="Rechercher une langue cible..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+                                </div>
+                            </div>
+                            <div id="target-lang-list" class="overflow-y-auto p-2 space-y-1">
+                                <!-- Populated dynamically by JS -->
+                            </div>
                         </div>
                     </div>
 
@@ -412,33 +400,166 @@
             hideConfirmation();
         });
 
-        // Interactive Visual Card Selectors
+        // Rich Languages Database (40+ languages)
+        const LANGUAGES_DB = [
+            { code: "auto", name: "Détection Automatique (Auto)", flag: "✨" },
+            { code: "fr", name: "Français", flag: "🇫🇷" },
+            { code: "en", name: "Anglais (États-Unis)", flag: "🇺🇸" },
+            { code: "en-gb", name: "Anglais (Royaume-Uni)", flag: "🇬🇧" },
+            { code: "es", name: "Espagnol", flag: "🇪🇸" },
+            { code: "de", name: "Allemand", flag: "🇩🇪" },
+            { code: "it", name: "Italien", flag: "🇮🇹" },
+            { code: "pt", name: "Portugais (Brésil / Portugal)", flag: "🇧🇷" },
+            { code: "ja", name: "Japonais", flag: "🇯🇵" },
+            { code: "zh", name: "Chinois Mandarin", flag: "🇨🇳" },
+            { code: "ko", name: "Coréen", flag: "🇰🇷" },
+            { code: "ar", name: "Arabe", flag: "🇸🇦" },
+            { code: "hi", name: "Hindi", flag: "🇮🇳" },
+            { code: "ru", name: "Russe", flag: "🇷🇺" },
+            { code: "nl", name: "Néerlandais", flag: "🇳🇱" },
+            { code: "pl", name: "Polonais", flag: "🇵🇱" },
+            { code: "tr", name: "Turc", flag: "🇹🇷" },
+            { code: "vi", name: "Vietnamien", flag: "🇻🇳" },
+            { code: "th", name: "Thaï", flag: "🇹🇭" },
+            { code: "id", name: "Indonésien", flag: "🇮🇩" },
+            { code: "sv", name: "Suédois", flag: "🇸🇪" },
+            { code: "da", name: "Danois", flag: "🇩🇰" },
+            { code: "no", name: "Norvégien", flag: "🇳🇴" },
+            { code: "fi", name: "Finnois", flag: "🇫🇮" },
+            { code: "el", name: "Grec", flag: "🇬🇷" },
+            { code: "ro", name: "Roumain", flag: "🇷🇴" },
+            { code: "hu", name: "Hongrois", flag: "🇭🇺" },
+            { code: "cs", name: "Tchèque", flag: "🇨🇿" },
+            { code: "sk", name: "Slovaque", flag: "🇸🇰" },
+            { code: "uk", name: "Ukrainien", flag: "🇺🇦" },
+            { code: "he", name: "Hébreu", flag: "🇮🇱" },
+            { code: "bn", name: "Bengali", flag: "🇧🇩" },
+            { code: "tl", name: "Tagalog (Filipino)", flag: "🇵🇭" },
+            { code: "sw", name: "Swahili", flag: "🇰🇪" },
+            { code: "ms", name: "Malais", flag: "🇲🇾" },
+            { code: "fa", name: "Persan", flag: "🇮🇷" },
+            { code: "ur", name: "Ourdou", flag: "🇵🇰" },
+            { code: "ca", name: "Catalan", flag: "🏴" },
+            { code: "hr", name: "Croate", flag: "🇭🇷" },
+            { code: "bg", name: "Bulgare", flag: "🇧🇬" }
+        ];
+
+        // Language Select State & Handlers
         let selectedSourceLang = 'fr';
         let selectedTargetLang = 'en';
-        let selectedVoiceProfile = 'clone';
 
-        document.querySelectorAll('.lang-src-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.lang-src-btn').forEach(b => {
-                    b.className = "lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1";
+        function initSearchableSelect(type) {
+            const trigger = document.getElementById(`${type}-lang-trigger`);
+            const dropdown = document.getElementById(`${type}-lang-dropdown`);
+            const searchInput = document.getElementById(`${type}-lang-search`);
+            const listContainer = document.getElementById(`${type}-lang-list`);
+            const chevron = document.getElementById(`${type}-chevron`);
+            const flagEl = document.getElementById(`${type}-lang-flag`);
+            const nameEl = document.getElementById(`${type}-lang-name`);
+
+            // Filter options based on search
+            function renderOptions(filterText = '') {
+                listContainer.innerHTML = '';
+                const query = filterText.toLowerCase().trim();
+                const filtered = LANGUAGES_DB.filter(l => 
+                    l.name.toLowerCase().includes(query) || l.code.toLowerCase().includes(query)
+                );
+
+                if (filtered.length === 0) {
+                    listContainer.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Aucune langue trouvée</div>`;
+                    return;
+                }
+
+                filtered.forEach(lang => {
+                    const currentSelected = (type === 'source' ? selectedSourceLang : selectedTargetLang);
+                    const isSelected = currentSelected === lang.code;
+
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = `w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/20 text-brand-300 font-bold border border-brand-500/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
+                    
+                    item.innerHTML = `
+                        <div class="flex items-center space-x-2.5 truncate">
+                            <span class="text-base">${lang.flag}</span>
+                            <span class="truncate">${lang.name}</span>
+                        </div>
+                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-xs"></i>' : ''}
+                    `;
+
+                    item.addEventListener('click', () => {
+                        if (type === 'source') {
+                            selectedSourceLang = lang.code;
+                            showToast("Langue source", `Sélectionnée : ${lang.name}`, "info");
+                        } else {
+                            selectedTargetLang = lang.code;
+                            showToast("Langue cible", `Doublage vers : ${lang.name}`, "success");
+                        }
+
+                        flagEl.textContent = lang.flag;
+                        nameEl.textContent = lang.name;
+                        closeDropdown();
+                    });
+
+                    listContainer.appendChild(item);
                 });
-                btn.className = "lang-src-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1";
-                selectedSourceLang = btn.getAttribute('data-value');
-                showToast("Langue source", `Sélectionnée : ${btn.querySelector('span:last-child').textContent}`, "info");
+            }
+
+            function openDropdown() {
+                // Close other dropdown if open
+                closeAllDropdowns(type);
+                dropdown.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                searchInput.value = '';
+                renderOptions('');
+                searchInput.focus();
+            }
+
+            function closeDropdown() {
+                dropdown.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (dropdown.classList.contains('hidden')) {
+                    openDropdown();
+                } else {
+                    closeDropdown();
+                }
             });
+
+            searchInput.addEventListener('input', (e) => {
+                renderOptions(e.target.value);
+            });
+
+            searchInput.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        function closeAllDropdowns(exceptType = null) {
+            ['source', 'target'].forEach(t => {
+                if (t !== exceptType) {
+                    const dd = document.getElementById(`${t}-lang-dropdown`);
+                    const ch = document.getElementById(`${t}-chevron`);
+                    if (dd && !dd.classList.contains('hidden')) {
+                        dd.classList.add('hidden');
+                        if (ch) ch.classList.remove('rotate-180');
+                    }
+                }
+            });
+        }
+
+        // Initialize both searchable selects
+        initSearchableSelect('source');
+        initSearchableSelect('target');
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            closeAllDropdowns();
         });
 
-        document.querySelectorAll('.lang-tgt-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.lang-tgt-btn').forEach(b => {
-                    b.className = "lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1";
-                });
-                btn.className = "lang-tgt-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1";
-                selectedTargetLang = btn.getAttribute('data-value');
-                showToast("Langue cible", `Doublage vers : ${btn.querySelector('span:last-child').textContent}`, "success");
-            });
-        });
-
+        // Voice profile selection
         document.querySelectorAll('.voice-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.voice-btn').forEach(b => {
@@ -458,6 +579,7 @@
             });
         });
 
+        let selectedVoiceProfile = 'clone';
         const dropZone = document.getElementById('drop-zone');
         const fileInput = document.getElementById('video-file-input');
         const fileInfo = document.getElementById('file-info');
@@ -526,7 +648,7 @@
             previewVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
             transcriptBox.innerHTML = `
                 <p class="text-emerald-400">[00:01] Détection audio : Voix principale identifiée.</p>
-                <p class="text-slate-300">[00:03] Transcription (FR) : "Regardez ce magnifique paysage forestier..."</p>
+                <p class="text-slate-300">[00:03] Transcription source : "Regardez ce magnifique paysage forestier..."</p>
                 <p class="text-brand-400">[00:06] Traduction & Synthèse prête.</p>
             `;
             showToast("Démo chargée", "BigBuckBunny_Demo.mp4 est prête.");
@@ -552,8 +674,8 @@
             const steps = [
                 { title: "Extraction de la piste audio...", desc: "Séparation des voix et de la musique d'ambiance.", progress: 20 },
                 { title: "Transcription Neuronale (STT)...", desc: "Conversion de la parole en texte avec horodatage précis.", progress: 45 },
-                { title: "Traduction & Adaptation contextuelle...", desc: `Traduction intelligente vers [${selectedTargetLang.toUpperCase()}]`, progress: 70 },
-                { title: "Clonage vocal & Synthèse (TTS)...", desc: `Application du profil [${selectedVoiceProfile}] et synchronisation labiale...`, progress: 95 },
+                { title: "Traduction & Adaptation contextuelle...", desc: `Traduction intelligente vers la langue cible sélectionnée`, progress: 70 },
+                { title: "Clonage vocal & Synthèse (TTS)...", desc: `Application du profil vocal et synchronisation labiale...`, progress: 95 },
                 { title: "Finalisation & Mixage audio...", desc: "Assemblage final de la vidéo doublée.", progress: 100 }
             ];
 
