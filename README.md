@@ -1,68 +1,95 @@
 <div align="center">
 
-# 🎙️ Double.ai — Application Web de Doublage Vidéo par IA
+# 🎙️ Double.ai — Next-Gen AI Video Dubbing Studio
 
-[![GitHub Pages](https://img.shields.io/badge/🌐_Site_Web-En_Ligne-success?style=for-the-badge)](https://nps-nelson.github.io/double/)
-[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/nps-nelson/double?style=for-the-badge&color=yellow)](https://github.com/nps-nelson/double/stargazers)
-[![HTML5](https://img.shields.io/badge/HTML5-TailwindCSS-orange?style=for-the-badge&logo=html5)](https://developer.mozilla.org/fr/docs/Web/HTML)
+[![GitHub Pages](https://img.shields.io/badge/🌐_Live_Demo-Available_Now-success?style=for-the-badge&logo=github)](https://nps-nelson.github.io/double/)
+[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge&logo=opensourceinitiative)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/nps-nelson/double?style=for-the-badge&color=yellow&logo=github)](https://nps-nelson.github.io/double/stargazers)
+[![HTML5 / Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![JavaScript ESM](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
 
-*Une interface web moderne, élégante et responsive pour le doublage de vidéos assisté par intelligence artificielle.*
+*An ultra-modern, lightning-fast, and distraction-free web interface for AI-powered video dubbing, voice cloning, and multilingual translation.*
 
-[🌐 **Tester l'application en direct**](https://nps-nelson.github.io/double/) · [📂 **Explorer le code**](https://github.com/nps-nelson/double)
+[🌐 **Explore Live App**](https://nps-nelson.github.io/double/) · [🚀 **Quick Start**](#-quick-start) · [📂 **Architecture**](#-project-architecture)
+
+---
+
+<img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop" alt="Double.ai Banner" width="100%" style="border-radius: 12px; margin-bottom: 24px;" />
 
 </div>
 
 ---
 
-## 🌟 À Propos
+## 🌟 Overview
 
-**Double.ai** est une application web front-end de pointe conçue pour offrir une expérience fluide, épurée et professionnelle de doublage vidéo. Inspirée des meilleurs standards de l'industrie (interfaces minimalistes, listes groupées, modales de recherche avancée et séparation stricte des sessions), elle permet d'importer des vidéos, de sélectionner des langues et des profils vocaux IA, et de gérer ses projets en toute simplicité.
-
----
-
-## ✨ Fonctionnalités Clés
-
-- 🎬 **Éditeur de Doublage Intuitif (`index.html`)** :
-  - Importation flexible de vidéos (depuis l'appareil, via un lien URL vérifié, ou depuis la bibliothèque).
-  - Bascule intelligente : les options d'importation disparaissent une fois la vidéo chargée pour laisser place au lecteur et à la carte multimédia.
-- 🌍 **Sélecteurs de Langues & Voix Avancés** :
-  - Modales de sélection épurées avec barre de recherche en temps réel et listes scrollables (support de plus de 40 langues et profils vocaux).
-- 📂 **Bibliothèque Dédiée (`bibliotheque.html`)** :
-  - Espace 100% consacré aux fichiers média, avec filtres, recherche et gestion des favoris/corbeille.
-- ⚙️ **Paramètres & Studio (`settings.html`)** :
-  - Préférences de configuration et options de sauvegarde automatique.
-- 🧭 **Hub de Navigation & Historique (`menu.html`)** :
-  - Tableau de bord structuré donnant un accès direct à tous les modules et aux sessions récentes.
-- 📱 **Design 100% Responsive & Dark Mode** :
-  - Conçu pour s'adapter parfaitement à tous les écrans (ordinateurs, tablettes et smartphones) sans aucun chevauchement.
+**Double.ai** is a state-of-the-art, front-end web application built for creators, studios, and developers who need a seamless, premium interface for video dubbing. Designed with meticulous attention to detail (inspired by top-tier SaaS platforms like OpenAI, ElevenLabs, and Vercel), Double.ai provides a zero-clutter workspace, instant search modal pickers, isolated media sessions, and absolute mobile responsiveness.
 
 ---
 
-## 🚀 Structure du Projet
+## ✨ Key Features & Highlights
+
+| Module | Icon | Description |
+| :--- | :---: | :--- |
+| **🎬 AI Dubbing Studio** | `⚡` | Clean workspace featuring smart media loading (Device, Verified URL, or Demo Library) that auto-hides once active. |
+| **🌍 Smart Language Pickers** | `🌐` | Modal-based searchable pickers supporting 40+ global languages with instant filtering and flag indicators. |
+| **🎙️ Voice Cloning & Profiles** | `🗣️` | Curated AI voice library with searchable attributes (Original Voice Clone, Cinematic Narrator, Pro Host). |
+| **📂 Dedicated Media Library** | `🗂️` | Isolated media management with quick filters, search, file sizes, duration tags, favorites, and trash management. |
+| **⚙️ Studio Settings** | `🎛️` | Dedicated preferences hub for audio quality, auto-save toggles, and workspace preferences without screen clutter. |
+| **📱 Mobile-First / Responsive** | `📱` | Optimized touch targets, iOS/iPadOS grouped inset lists, and smooth bottom sheets. |
+
+---
+
+## 🚀 Quick Start & Usage
+
+No complex installation or build steps required! Double.ai is built with pure web standards (HTML5, Tailwind CSS via CDN, and modern Vanilla JavaScript ESM).
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/nps-nelson/double.git
+   cd double
+   ```
+2. **Open locally**:
+   Simply open `index.html` in your favorite web browser or serve it via any static server (e.g., Live Server in VS Code, `npx serve`, or Python HTTP server).
+   ```bash
+   python3 -m http.server 8080
+   ```
+3. **Explore Online**:
+   Visit the live deployment instantly at 👉 [https://nps-nelson.github.io/double/](https://nps-nelson.github.io/double/)
+
+---
+
+## 📂 Project Architecture
+
+The application follows a strict modular separation of concerns (no mixed screens, zero clutter):
 
 ```text
-├── index.html          # Éditeur principal & pipeline de doublage
-├── bibliotheque.html   # Gestion des médias et fichiers importés
-├── settings.html       # Paramètres et préférences studio
-├── menu.html           # Hub de navigation et sessions récentes
-└── README.md           # Documentation du dépôt
+double/
+├── 📄 index.html          # Main Dubbing Studio & Pipeline
+├── 📄 bibliotheque.html   # Dedicated Media & Video Library
+├── 📄 settings.html       # Studio Preferences & Settings Hub
+├── 📄 menu.html           # Navigation Hub & Recent Sessions
+└── 📄 README.md           # Documentation & Showcase
 ```
 
 ---
 
-## 🌐 Liens d'Accès
+## 💡 Why Double.ai?
 
-- **Site Web (GitHub Pages)** : [https://nps-nelson.github.io/double/](https://nps-nelson.github.io/double/)
-- **Dépôt GitHub** : [https://github.com/nps-nelson/double](https://github.com/nps-nelson/double)
+- **Zero Bloatware**: No fake user accounts, unnecessary popups, or intrusive banners.
+- **Lightning Fast**: Zero heavy frameworks—loads in milliseconds with buttery smooth animations.
+- **Fully Responsive**: Crafted for seamless use on smartphones, tablets, and desktop workstations.
 
 ---
 
-## 💡 Contribution & Support
+## 🤝 Contributing & Support
 
-Les contributions, suggestions et retours sont les bienvenus ! 
-Si ce projet vous plaît, n'hésitez pas à lui donner une **⭐ étoile** sur GitHub pour soutenir son développement !
+Contributions, feature requests, and bug reports are warmly welcomed! 
+If you find this project useful or impressive, please give it a **⭐ Star** on GitHub to show your support!
 
 <div align="center">
-  <p>Développé avec ❤️ par <a href="https://github.com/nps-nelson">nps-nelson</a></p>
+
+[![Star on GitHub](https://img.shields.io/github/stars/nps-nelson/double?style=social)](https://github.com/nps-nelson/double/stargazers)
+
+<p>Developed with ❤️ and passion by <a href="https://github.com/nps-nelson">nps-nelson</a></p>
+
 </div>
