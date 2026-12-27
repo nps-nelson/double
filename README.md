@@ -34,8 +34,7 @@
 | **🌍 Smart Language Pickers** | `🌐` | Modal-based searchable pickers supporting 40+ global languages with instant filtering and flag indicators. |
 | **🎙️ Voice Cloning & Profiles** | `🗣️` | Curated AI voice library with searchable attributes (Original Voice Clone, Cinematic Narrator, Pro Host). |
 | **📂 Dedicated Media Library** | `🗂️` | Isolated media management with quick filters, search, file sizes, duration tags, favorites, and trash management. |
-| **⚙️ Studio Settings** | `🎛️` | Dedicated preferences hub for audio quality, auto-save toggles, and workspace preferences without screen clutter. |
-| **📱 Mobile-First / Responsive** | `📱` | Optimized touch targets, iOS/iPadOS grouped inset lists, and smooth bottom sheets. |
+| **📱 Mobile-First / Responsive** | `📱` | Optimized touch targets, clean navigation hubs, and smooth modal interfaces. |
 
 ---
 
@@ -66,7 +65,6 @@ The application follows a strict modular separation of concerns (no mixed screen
 double/
 ├── 📄 index.html          # Main Dubbing Studio & Pipeline
 ├── 📄 bibliotheque.html   # Dedicated Media & Video Library
-├── 📄 settings.html       # Studio Preferences & Settings Hub
 ├── 📄 menu.html           # Navigation Hub & Recent Sessions
 └── 📄 README.md           # Documentation & Showcase
 ```
