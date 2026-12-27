@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double™ - Menu & Réglages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed top-20 right-4 sm:right-6 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-start space-x-3">
+            <div id="toast-icon" class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-circle-check text-lg"></i>
+            </div>
+            <div class="flex-1 pt-0.5 min-w-0">
+                <h4 id="toast-title" class="text-sm font-bold text-white truncate">Succès</h4>
+                <p id="toast-message" class="text-xs text-slate-400 mt-0.5 break-words">Action réalisée avec succès.</p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-500 hover:text-slate-300 text-xs p-1 shrink-0">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-microphone-lines text-white text-base sm:text-lg"></i>
+                </div>
+                <span class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">Double<span class="text-brand-500">.ai</span></span>
+            </a>
+            <div>
+                <a href="index.html" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-medium shadow-lg shadow-brand-500/20 transition-all">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Retour à l'éditeur</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+        
+        <!-- Page Title -->
+        <div class="border-b border-slate-800 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center">
+                    <i class="fa-solid fa-sliders text-brand-400 mr-3"></i>
+                    Menu & Projets Enregistrés
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Retrouvez l'historique de vos doublages, gérez vos préférences et accédez aux outils avancés.
+                </p>
+            </div>
+            <button onclick="clearHistory()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-red-950/40 border border-slate-800 hover:border-red-500/40 text-slate-400 hover:text-red-400 text-xs font-medium transition-colors flex items-center space-x-2">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Effacer l'historique</span>
+            </button>
+        </div>
+
+        <!-- Section 1 : Saved Projects & History -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-4">
+            <h2 class="text-base sm:text-lg font-semibold text-white flex items-center justify-between">
+                <span class="flex items-center">
+                    <i class="fa-solid fa-clock-rotate-left text-brand-400 mr-2.5"></i>
+                    Historique des vidéos doublées
+                </span>
+                <span id="history-count" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 font-mono">0 projet</span>
+            </h2>
+
+            <div id="history-list" class="space-y-3">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Section 2 : Application Settings -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-6">
+            <h2 class="text-base sm:text-lg font-semibold text-white flex items-center">
+                <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                Préférences & Configuration
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <label class="block text-xs font-semibold text-slate-300">Qualité audio de sortie</label>
+                    <select id="setting-quality" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-500">
+                        <option value="ultra">Studio Ultra (Lossless 48kHz)</option>
+                        <option value="high" selected>HD Standard (320kbps)</option>
+                        <option value="balanced">Équilibré (192kbps)</option>
+                    </select>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <label class="block text-xs font-semibold text-slate-300">Sauvegarde automatique</label>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-xs text-slate-400">Enregistrer l'historique localement</span>
+                        <input type="checkbox" id="setting-autosave" checked class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-brand-600 accent-brand-600 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <button onclick="saveSettings()" class="py-2.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors shadow-lg shadow-brand-500/20">
+                    Enregistrer les réglages
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 3 : Resources & Tools -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-4">
+            <h2 class="text-base sm:text-lg font-semibold text-white flex items-center">
+                <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">
+                    <i class="fa-solid fa-book"></i>
+                </span>
+                Ressources & Documentation
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-brand-500/50 transition-colors cursor-pointer" onclick="showToast('Guide', 'Consultez la documentation complète sur GitHub.', 'info')">
+                    <i class="fa-solid fa-file-lines text-brand-400 text-lg mb-2"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Guide d'utilisation</h3>
+                    <p class="text-xs text-slate-400">Apprenez à maîtriser le clonage vocal et le lip-sync.</p>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-brand-500/50 transition-colors cursor-pointer" onclick="showToast('API SDK', 'Accès aux clés d’API REST v2.4.', 'info')">
+                    <i class="fa-solid fa-code text-brand-400 text-lg mb-2"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">API & SDK</h3>
+                    <p class="text-xs text-slate-400">Intégrez Double.ai directement dans vos applications.</p>
+                </div>
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-brand-500/50 transition-colors cursor-pointer" onclick="showToast('Support', 'Contact : nelsonpataule11@gmail.com', 'info')">
+                    <i class="fa-solid fa-headset text-brand-400 text-lg mb-2"></i>
+                    <h3 class="text-sm font-bold text-white mb-1">Support technique</h3>
+                    <p class="text-xs text-slate-400">Besoin d'aide ? Contactez notre équipe dédiée.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-10 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex items-center space-x-3 justify-center md:justify-start">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-microphone-lines text-white text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-white font-bold text-sm tracking-tight">Double<span class="text-brand-500">.ai</span></span>
+                    <p class="text-[11px] text-slate-500">Solution professionnelle de doublage et synchronisation par IA.</p>
+                </div>
+            </div>
+            <div class="text-[11px] text-slate-500">
+                © 2026 NPS.NELSON. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let toastTimeout;
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.className = "w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0";
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-check text-lg"></i>';
+            } else {
+                toastIcon.className = "w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0";
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-info text-lg"></i>';
+            }
+
+            toast.classList.remove('-translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 4000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('-translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        function loadHistory() {
+            const historyList = document.getElementById('history-list');
+            const historyCount = document.getElementById('history-count');
+            const history = JSON.parse(localStorage.getItem('double_history') || '[]');
+
+            historyCount.textContent = `${history.length} projet${history.length > 1 ? 's' : ''}`;
+
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="p-8 text-center bg-slate-950 rounded-xl border border-slate-800 text-slate-500">
+                        <i class="fa-solid fa-video-slash text-2xl mb-2 text-slate-600"></i>
+                        <p class="text-xs sm:text-sm">Aucun projet de doublage enregistré pour le moment.</p>
+                        <a href="index.html" class="inline-block mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-medium shadow hover:bg-brand-500 transition-colors">Créer un doublage</a>
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = '';
+            history.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = "bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                el.innerHTML = `
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-video text-base"></i>
+                        </div>
+                        <div class="truncate">
+                            <h3 class="text-xs sm:text-sm font-bold text-white truncate">${item.fileName}</h3>
+                            <p class="text-[11px] text-slate-400">Source: <span class="text-brand-300 font-mono">${item.source}</span> → Cible: <span class="text-brand-300 font-mono">${item.target}</span> • ${item.date}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-brand-600/20 hover:bg-brand-600 text-brand-300 hover:text-white text-xs font-medium transition-colors flex items-center space-x-1.5 border border-brand-500/30">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Ouvrir</span>
+                        </a>
+                        <button onclick="deleteHistoryItem(${index})" class="p-2 rounded-lg bg-slate-900 hover:bg-red-950 text-slate-400 hover:text-red-400 text-xs transition-colors border border-slate-800" title="Supprimer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                historyList.appendChild(el);
+            });
+        }
+
+        function deleteHistoryItem(index) {
+            let history = JSON.parse(localStorage.getItem('double_history') || '[]');
+            history.splice(index, 1);
+            localStorage.setItem('double_history', JSON.stringify(history));
+            loadHistory();
+            showToast("Projet supprimé", "L'élément a été retiré de l'historique.", "info");
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('double_history');
+            loadHistory();
+            showToast("Historique vidé", "Tous les projets enregistrés ont été effacés.", "info");
+        }
+
+        function saveSettings() {
+            const quality = document.getElementById('setting-quality').value;
+            const autosave = document.getElementById('setting-autosave').checked;
+            localStorage.setItem('double_settings', JSON.stringify({ quality, autosave }));
+            showToast("Paramètres enregistrés", "Vos préférences ont été sauvegardées avec succès.");
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadHistory();
+            const saved = JSON.parse(localStorage.getItem('double_settings') || '{}');
+            if (saved.quality) document.getElementById('setting-quality').value = saved.quality;
+            if (saved.autosave !== undefined) document.getElementById('setting-autosave').checked = saved.autosave;
+        });
+    </script>
+</body>
+</html>

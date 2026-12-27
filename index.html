@@ -63,7 +63,7 @@
         </div>
     </div>
 
-    <!-- Universal Searchable Selection Modal (Fixes all mobile screen overlap/clipping issues) -->
+    <!-- Universal Searchable Selection Modal -->
     <div id="selection-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
@@ -93,11 +93,11 @@
                 </div>
                 <span class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">Double<span class="text-brand-500">.ai</span></span>
             </div>
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <span class="inline-flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-sm whitespace-nowrap">
-                    <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>IA v2.4 Actif</span>
-                </span>
+            <div class="flex items-center space-x-3">
+                <!-- Professional Hamburger Menu Link -->
+                <a href="menu.html" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors shadow-sm" title="Menu, Historique & Réglages">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </a>
             </div>
         </div>
     </header>
@@ -261,7 +261,7 @@
                     <div id="export-actions" class="hidden mt-6 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="flex items-center space-x-2 text-emerald-400 text-xs sm:text-sm font-medium">
                             <i class="fa-solid fa-circle-check text-base"></i>
-                            <span>Doublage terminé avec succès !</span>
+                            <span>Doublage terminé avec succès ! (Projet enregistré)</span>
                         </div>
                         <div class="flex items-center space-x-3 w-full sm:w-auto">
                             <button id="download-btn" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2 shadow-lg shadow-brand-500/20">
@@ -306,9 +306,9 @@
             </div>
             
             <div class="flex flex-wrap items-center justify-center gap-6 text-slate-400 text-xs">
-                <a href="#terms" onclick="showToast('Conditions d’utilisation', 'Double AI Engine v2.4 - Usage pro et personnel.', 'info'); return false;" class="hover:text-white transition-colors">Conditions</a>
+                <a href="menu.html" class="hover:text-white transition-colors">Menu & Historique</a>
+                <a href="#terms" onclick="showToast('Conditions d’utilisation', 'Double AI Engine - Usage pro et personnel.', 'info'); return false;" class="hover:text-white transition-colors">Conditions</a>
                 <a href="#privacy" onclick="showToast('Confidentialité', 'Vos fichiers audio et vidéo sont traités de manière sécurisée et confidentielle.', 'info'); return false;" class="hover:text-white transition-colors">Confidentialité</a>
-                <a href="#api" onclick="showToast('API Développeur', 'Documentation SDK & API REST disponible sur demande.', 'info'); return false;" class="hover:text-white transition-colors">API IA</a>
                 <a href="#contact" onclick="showToast('Support NPS', 'Contact : nelsonpataule11@gmail.com', 'info'); return false;" class="hover:text-white transition-colors">Contact</a>
             </div>
 
@@ -320,7 +320,6 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // Custom Toast Notification System
         let toastTimeout;
         function showToast(title, message, type = 'success') {
             const toast = document.getElementById('toast-notification');
@@ -354,7 +353,6 @@
             toast.classList.remove('translate-y-0', 'opacity-100');
         }
 
-        // Confirmation Modal Logic
         const confirmModal = document.getElementById('confirmation-modal');
         const confirmTitle = document.getElementById('confirm-title');
         const confirmDesc = document.getElementById('confirm-desc');
@@ -388,7 +386,6 @@
             hideConfirmation();
         });
 
-        // Rich Languages Database (40+ languages)
         const LANGUAGES_DB = [
             { code: "auto", name: "Détection Automatique (Auto)", flag: "✨" },
             { code: "fr", name: "Français", flag: "🇫🇷" },
@@ -432,12 +429,11 @@
             { code: "bg", name: "Bulgare", flag: "🇧🇬" }
         ];
 
-        // Rich Voice Profiles Database (20+ voices)
         const VOICES_DB = [
             { id: "clone", name: "Clonage vocal original", desc: "Conserve le timbre et les émotions exactes", icon: "fa-fingerprint" },
             { id: "narrator-m", name: "Narrateur Professionnel (Homme)", desc: "Voix chaleureuse, grave et posée", icon: "fa-user-tie" },
             { id: "narrator-f", name: "Narratrice Professionnelle (Femme)", desc: "Ton clair, élégant et engageant", icon: "fa-user-graduate" },
-            { id: "cinematic-m", name: "Marcus - Voix Cinématique", desc: "Profond, épique et percutant (Bande-annonce)", icon: "fa-film" },
+            { id: "cinematic-m", name: "Marcus - Voix Cinématique", desc: "Profond, épique et percutant", icon: "fa-film" },
             { id: "young-m", name: "Lucas - Voix Jeune & Dynamique", desc: "Rythmé et branché (Tech & Gaming)", icon: "fa-gamepad" },
             { id: "podcast-f", name: "Sarah - Podcasteuse Pro", desc: "Naturel, chaleureux et conversationnel", icon: "fa-podcast" },
             { id: "documentary-m", name: "Guillaume - Documentaire", desc: "Posé, éducatif et captivant", icon: "fa-book-open" },
@@ -456,19 +452,17 @@
             { id: "senior-m", name: "Henri - Voix Sage & Vénérable", desc: "Vétéran, expérimenté et chaleureux", icon: "fa-hat-wizard" }
         ];
 
-        // State variables
         let selectedSourceLang = 'fr';
         let selectedTargetLang = 'en';
         let selectedVoiceProfile = 'clone';
 
-        // Universal Selection Modal Controller
         const selectionModal = document.getElementById('selection-modal');
         const selectionModalTitle = document.getElementById('selection-modal-title');
         const selectionSearchInput = document.getElementById('selection-search-input');
         const selectionItemsList = document.getElementById('selection-items-list');
         const selectionModalClose = document.getElementById('selection-modal-close');
 
-        let currentSelectionType = null; // 'source', 'target', or 'voice'
+        let currentSelectionType = null;
 
         function openSelectionModal(type) {
             currentSelectionType = type;
@@ -586,7 +580,6 @@
             }
         }
 
-        // Trigger Listeners
         document.getElementById('source-lang-trigger').addEventListener('click', () => openSelectionModal('source'));
         document.getElementById('target-lang-trigger').addEventListener('click', () => openSelectionModal('target'));
         document.getElementById('voice-trigger').addEventListener('click', () => openSelectionModal('voice'));
@@ -618,7 +611,6 @@
         const tabOriginal = document.getElementById('tab-original');
         const tabDubbed = document.getElementById('tab-dubbed');
 
-        // Drop zone interaction
         dropZone.addEventListener('click', () => fileInput.click());
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-brand-500', 'bg-brand-500/5'); });
         dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-brand-500', 'bg-brand-500/5'); });
@@ -648,7 +640,7 @@
         removeFileBtn.addEventListener('click', () => {
             showConfirmation(
                 "Supprimer la vidéo",
-                "Êtes-vous sûr de vouloir retirer cette vidéo du projet ? Vous devrez en importer une nouvelle.",
+                "Êtes-vous sûr de vouloir retirer cette vidéo du projet ?",
                 () => {
                     fileInput.value = '';
                     fileInfo.classList.add('hidden');
@@ -723,7 +715,21 @@
                         processingOverlay.classList.remove('flex');
                         exportActions.classList.remove('hidden');
                         transcriptBox.innerHTML += `<p class="text-emerald-400 font-bold">[Succès] Doublage généré avec succès !</p>`;
-                        showToast("Doublage réussi !", "Votre vidéo est prête à être téléchargée.");
+                        
+                        // Save project to localStorage history
+                        const historyItem = {
+                            id: Date.now(),
+                            fileName: fileName.textContent || "video.mp4",
+                            source: selectedSourceLang,
+                            target: selectedTargetLang,
+                            voice: selectedVoiceProfile,
+                            date: new Date().toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+                        };
+                        let history = JSON.parse(localStorage.getItem('double_history') || '[]');
+                        history.unshift(historyItem);
+                        localStorage.setItem('double_history', JSON.stringify(history));
+
+                        showToast("Doublage réussi !", "Votre vidéo est prête et enregistrée dans l'historique.");
                     }, 500);
                 }
             }, 800);
