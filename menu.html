@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double™ - Historique & Projets</title>
+    <title>Double™ - Menu & Réglages</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -46,7 +46,7 @@
 
     <!-- Header -->
     <header class="border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-xl sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="index.html" class="flex items-center space-x-3 group">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-microphone-lines text-white text-base sm:text-lg"></i>
@@ -55,78 +55,139 @@
             </a>
             <a href="index.html" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-medium shadow-lg shadow-brand-500/20 transition-all">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span>Retour à l'éditeur</span>
+                <span>Éditeur</span>
             </a>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 flex-1 w-full">
+    <!-- Main Container (Inset Grouped Layout) -->
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 flex-1 w-full">
         
-        <!-- Title Bar -->
-        <div class="border-b border-slate-800/80 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center">
-                    <i class="fa-solid fa-clock-rotate-left text-brand-400 mr-3"></i>
-                    Historique & Projets
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                    Gérez vos doublages récents et vos préférences de studio.
-                </p>
-            </div>
-            <button onclick="clearHistory()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-red-950/40 border border-slate-800 hover:border-red-500/40 text-slate-400 hover:text-red-400 text-xs font-medium transition-colors flex items-center space-x-2 self-start sm:self-auto shadow-sm">
-                <i class="fa-solid fa-trash-can"></i>
-                <span>Effacer l'historique</span>
-            </button>
+        <!-- Page Title -->
+        <div class="px-1">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Réglages & Projets</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Gérez vos préférences studio et l'historique de vos doublages.</p>
         </div>
 
-        <!-- History Section -->
-        <section class="space-y-4">
-            <div class="flex items-center justify-between text-xs sm:text-sm text-slate-400 font-medium px-1">
-                <span class="text-white font-semibold">Projets de doublage récents</span>
-                <span id="history-count" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 font-mono text-xs text-brand-300">0 projet</span>
-            </div>
-
-            <div id="history-list" class="space-y-3">
-                <!-- Dynamically loaded -->
-            </div>
-        </section>
-
-        <!-- Quick Settings -->
-        <section class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-6 sm:p-7 space-y-5 backdrop-blur-sm shadow-xl">
-            <h2 class="text-base font-bold text-white flex items-center">
-                <i class="fa-solid fa-gear text-brand-400 mr-2.5"></i>
-                Préférences de studio
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/90 space-y-2">
-                    <label class="block text-xs font-semibold text-slate-300">Qualité de doublage par défaut</label>
-                    <select id="setting-quality" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-500">
-                        <option value="ultra">Studio Ultra (Lossless 48kHz)</option>
-                        <option value="high" selected>HD Standard (320kbps)</option>
-                        <option value="balanced">Équilibré (192kbps)</option>
-                    </select>
-                </div>
-                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/90 flex items-center justify-between">
-                    <div>
-                        <span class="block text-xs font-semibold text-slate-300 mb-0.5">Sauvegarde automatique</span>
-                        <span class="text-[11px] text-slate-500">Conserver l'historique localement</span>
+        <!-- GROUP 1: Projets & Historique (Inset Card) -->
+        <div class="bg-slate-900/90 border border-slate-800/80 rounded-3xl shadow-xl overflow-hidden backdrop-blur-sm">
+            <div class="px-5 py-4 bg-slate-800/40 border-b border-slate-800/80 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-video"></i>
                     </div>
-                    <input type="checkbox" id="setting-autosave" checked class="w-5 h-5 rounded bg-slate-900 border-slate-700 text-brand-600 accent-brand-600 cursor-pointer">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Projets de doublage</span>
                 </div>
+                <span id="history-count" class="px-2.5 py-0.5 rounded-full bg-slate-950 border border-slate-800 font-mono text-[11px] text-brand-300">0</span>
             </div>
-            <div class="pt-2">
-                <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors shadow-lg shadow-brand-500/20">
-                    Enregistrer les préférences
+
+            <div id="history-list" class="divide-y divide-slate-800/60">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="p-4 bg-slate-950/40 border-t border-slate-800/60 flex justify-between items-center">
+                <span class="text-xs text-slate-500">Stockage local sécurisé</span>
+                <button onclick="clearHistory()" class="text-xs text-red-400 hover:text-red-300 font-medium transition-colors flex items-center space-x-1.5 px-3 py-1.5 rounded-lg hover:bg-red-950/30">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Tout effacer</span>
                 </button>
             </div>
-        </section>
+        </div>
+
+        <!-- GROUP 2: Préférences Studio (Inset Card avec Divulgation Progressive) -->
+        <div class="bg-slate-900/90 border border-slate-800/80 rounded-3xl shadow-xl overflow-hidden backdrop-blur-sm">
+            <div class="px-5 py-4 bg-slate-800/40 border-b border-slate-800/80 flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Préférences Studio</span>
+            </div>
+
+            <div class="divide-y divide-slate-800/60">
+                <!-- Ligne 1 : Qualité -->
+                <div class="p-4 sm:p-5 flex items-center justify-between hover:bg-slate-800/35 transition-colors cursor-pointer" onclick="openBottomSheet('quality')">
+                    <div class="space-y-0.5">
+                        <div class="text-xs sm:text-sm font-semibold text-white">Qualité de doublage</div>
+                        <div class="text-xs text-slate-400" id="current-quality-label">HD Standard (320kbps)</div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-slate-400 text-xs font-medium">
+                        <span class="bg-slate-800 px-2.5 py-1 rounded-lg text-brand-300 border border-slate-700/60" id="badge-quality">Standard</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Ligne 2 : Sauvegarde auto (Toggle) -->
+                <div class="p-4 sm:p-5 flex items-center justify-between">
+                    <div class="space-y-0.5">
+                        <div class="text-xs sm:text-sm font-semibold text-white">Sauvegarde automatique</div>
+                        <div class="text-xs text-slate-400">Conserver les sessions dans l'historique</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="setting-autosave" checked onchange="saveSettingsQuick()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+                    </label>
+                </div>
+
+                <!-- Ligne 3 : Avancé (Divulgation progressive) -->
+                <div>
+                    <button onclick="toggleAdvancedSettings()" class="w-full p-4 sm:p-5 flex items-center justify-between hover:bg-slate-800/35 transition-colors text-left">
+                        <div class="space-y-0.5">
+                            <div class="text-xs sm:text-sm font-semibold text-white">Paramètres avancés IA</div>
+                            <div class="text-xs text-slate-400">Lip-sync natif, modèles de voix</div>
+                        </div>
+                        <i id="advanced-chevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="advanced-panel" class="hidden px-5 pb-5 pt-2 bg-slate-950/60 border-t border-slate-800/60 space-y-4">
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-semibold text-slate-300">Modèle de synthèse vocale par défaut</label>
+                            <select id="setting-model" onchange="saveSettingsQuick()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+                                <option value="neural-v2">Double Neural v2.4 (Ultra-réaliste)</option>
+                                <option value="cinematic">Cinematic Voice Pro</option>
+                                <option value="fast">Fast Lite (Traitement rapide)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-semibold text-slate-300">Correction de synchronisation labiale</label>
+                            <select id="setting-lipsync" onchange="saveSettingsQuick()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+                                <option value="auto">Automatique (IA adaptative)</option>
+                                <option value="strict">Stricte (Précision labiale max)</option>
+                                <option value="off">Désactivée</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GROUP 3: À propos (Inset Card) -->
+        <div class="bg-slate-900/90 border border-slate-800/80 rounded-3xl shadow-xl overflow-hidden backdrop-blur-sm">
+            <div class="px-5 py-4 bg-slate-800/40 border-b border-slate-800/80 flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">À propos & Support</span>
+            </div>
+            <div class="divide-y divide-slate-800/60 text-xs">
+                <div class="p-4 sm:p-5 flex items-center justify-between">
+                    <span class="text-slate-300 font-medium">Version de l'application</span>
+                    <span class="font-mono text-brand-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">v2.4.0 Studio</span>
+                </div>
+                <div class="p-4 sm:p-5 flex items-center justify-between">
+                    <span class="text-slate-300 font-medium">Développeur / Éditeur</span>
+                    <span class="text-slate-400">NPS.NELSON</span>
+                </div>
+                <div class="p-4 sm:p-5 flex items-center justify-between hover:bg-slate-800/35 transition-colors cursor-pointer" onclick="showToast('Support technique', 'Contactez-nous via nelsonpataule11@gmail.com', 'info')">
+                    <span class="text-slate-300 font-medium">Contact & Support</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-500"></i>
+                </div>
+            </div>
+        </div>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-8 px-4 mt-16">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-8 px-4 mt-12">
+        <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="flex items-center space-x-3 justify-center sm:justify-start">
                 <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-md">
                     <i class="fa-solid fa-microphone-lines text-white text-xs"></i>
@@ -139,7 +200,16 @@
         </div>
     </footer>
 
-    <!-- Script -->
+    <!-- BOTTOM SHEET MODAL -->
+    <div id="bottom-sheet-backdrop" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeBottomSheet()"></div>
+    <div id="bottom-sheet" class="fixed inset-x-0 bottom-0 z-50 transform translate-y-full transition-transform duration-300 ease-out max-w-lg mx-auto bg-slate-900 border-t border-slate-800 rounded-t-3xl p-6 shadow-2xl backdrop-blur-xl">
+        <div class="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-6"></div>
+        <div id="bottom-sheet-content" class="space-y-4">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
     <script>
         let toastTimeout;
         function showToast(title, message, type = 'success') {
@@ -174,24 +244,111 @@
             toast.classList.remove('translate-y-0', 'opacity-100');
         }
 
+        // Bottom Sheet Logic
+        function openBottomSheet(type, data = null) {
+            const backdrop = document.getElementById('bottom-sheet-backdrop');
+            const sheet = document.getElementById('bottom-sheet');
+            const content = document.getElementById('bottom-sheet-content');
+
+            if (type === 'quality') {
+                content.innerHTML = `
+                    <h3 class="text-base font-bold text-white mb-2">Sélectionner la qualité audio</h3>
+                    <p class="text-xs text-slate-400 mb-4">Choisissez la résolution de rendu pour votre doublage IA.</p>
+                    <div class="space-y-2.5">
+                        <button onclick="selectQuality('ultra', 'Studio Ultra (48kHz)', 'Ultra')" class="w-full p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-brand-500 flex items-center justify-between text-left transition-all">
+                            <div>
+                                <div class="text-sm font-bold text-white">Studio Ultra (Lossless 48kHz)</div>
+                                <div class="text-xs text-slate-400">Qualité studio professionnelle maximale</div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+                        </button>
+                        <button onclick="selectQuality('high', 'HD Standard (320kbps)', 'Standard')" class="w-full p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-brand-500 flex items-center justify-between text-left transition-all">
+                            <div>
+                                <div class="text-sm font-bold text-white">HD Standard (320kbps)</div>
+                                <div class="text-xs text-slate-400">Idéal pour le web et les réseaux sociaux</div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+                        </button>
+                        <button onclick="selectQuality('balanced', 'Équilibré (192kbps)', 'Équilibré')" class="w-full p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-brand-500 flex items-center justify-between text-left transition-all">
+                            <div>
+                                <div class="text-sm font-bold text-white">Équilibré (192kbps)</div>
+                                <div class="text-xs text-slate-400">Rendu rapide et léger</div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+                        </button>
+                    </div>
+                `;
+            } else if (type === 'project-details' && data) {
+                content.innerHTML = `
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-file-video"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-base font-bold text-white truncate">${data.fileName}</h3>
+                            <p class="text-xs text-slate-400">${data.date}</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">Langue source :</span><span class="text-white font-mono font-medium">${data.source}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Langue cible :</span><span class="text-white font-mono font-medium">${data.target}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Modèle vocal :</span><span class="text-brand-300 font-mono">Neural v2.4</span></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <a href="index.html" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs text-center transition-colors shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Ouvrir</span>
+                        </a>
+                        <button onclick="closeBottomSheet()" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs text-center transition-colors">
+                            Fermer
+                        </button>
+                    </div>
+                `;
+            }
+
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            backdrop.classList.add('opacity-100');
+            sheet.classList.remove('translate-y-full');
+            sheet.classList.add('translate-y-0');
+        }
+
+        function closeBottomSheet() {
+            const backdrop = document.getElementById('bottom-sheet-backdrop');
+            const sheet = document.getElementById('bottom-sheet');
+
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            backdrop.classList.remove('opacity-100');
+            sheet.classList.add('translate-y-full');
+            sheet.classList.remove('translate-y-0');
+        }
+
+        // Toggle Advanced settings (Divulgation progressive)
+        function toggleAdvancedSettings() {
+            const panel = document.getElementById('advanced-panel');
+            const chevron = document.getElementById('advanced-chevron');
+            panel.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // Load History
         function loadHistory() {
             const historyList = document.getElementById('history-list');
             const historyCount = document.getElementById('history-count');
             const history = JSON.parse(localStorage.getItem('double_history') || '[]');
 
-            historyCount.textContent = `${history.length} projet${history.length > 1 ? 's' : ''}`;
+            historyCount.textContent = history.length;
 
             if (history.length === 0) {
                 historyList.innerHTML = `
-                    <div class="p-10 text-center bg-slate-900/50 rounded-2xl border border-slate-800 text-slate-400 space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-800/80 text-slate-500 flex items-center justify-center mx-auto text-xl">
+                    <div class="p-8 text-center text-slate-400 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-500 flex items-center justify-center mx-auto text-base">
                             <i class="fa-solid fa-video-slash"></i>
                         </div>
-                        <p class="text-xs sm:text-sm font-medium text-slate-300">Aucun projet de doublage enregistré</p>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Vos vidéos doublées apparaîtront ici automatiquement dès la fin du traitement.</p>
-                        <div class="pt-2">
-                            <a href="index.html" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-medium hover:bg-brand-500 transition-colors shadow-md">
-                                <i class="fa-solid fa-plus"></i>
+                        <p class="text-xs font-medium text-slate-300">Aucun projet récent</p>
+                        <p class="text-[11px] text-slate-500 max-w-xs mx-auto">Vos vidéos doublées apparaîtront ici.</p>
+                        <div class="pt-1">
+                            <a href="index.html" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-medium hover:bg-brand-500 transition-colors">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
                                 <span>Créer un doublage</span>
                             </a>
                         </div>
@@ -202,42 +359,27 @@
 
             historyList.innerHTML = '';
             history.forEach((item, index) => {
-                const el = document.createElement('div');
-                el.className = "bg-slate-900/90 p-4 sm:p-5 rounded-2xl border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-sm shadow-md hover:border-slate-700 transition-colors";
-                el.innerHTML = `
+                const row = document.createElement('div');
+                row.className = "p-4 sm:p-4.5 flex items-center justify-between hover:bg-slate-800/35 transition-colors cursor-pointer";
+                row.onclick = () => openBottomSheet('project-details', item);
+                row.innerHTML = `
                     <div class="flex items-center space-x-3.5 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 shadow-inner">
-                            <i class="fa-solid fa-file-video text-lg"></i>
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-video text-sm"></i>
                         </div>
                         <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-white truncate">${item.fileName}</h3>
-                            <p class="text-xs text-slate-400 mt-0.5 truncate">
-                                Source : <span class="text-brand-300 font-mono font-medium">${item.source}</span> &nbsp;→&nbsp; Cible : <span class="text-brand-300 font-mono font-medium">${item.target}</span>
-                                <span class="text-slate-600 mx-2">•</span> <span class="text-slate-500">${item.date}</span>
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${item.fileName}</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5 truncate">
+                                ${item.source} → ${item.target} <span class="text-slate-600">•</span> ${item.date}
                             </p>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-2.5 shrink-0 self-end sm:self-center">
-                        <a href="index.html" class="px-4 py-2 rounded-xl bg-brand-600/20 hover:bg-brand-600 text-brand-300 hover:text-white text-xs font-semibold transition-all flex items-center space-x-2 border border-brand-500/30">
-                            <i class="fa-solid fa-play text-xs"></i>
-                            <span>Ouvrir</span>
-                        </a>
-                        <button onclick="deleteHistoryItem(${index})" class="px-3 py-2 rounded-xl bg-slate-950 hover:bg-red-950/60 text-slate-400 hover:text-red-400 text-xs transition-colors border border-slate-800 flex items-center space-x-1.5" title="Supprimer">
-                            <i class="fa-solid fa-trash-can"></i>
-                            <span class="hidden sm:inline">Supprimer</span>
-                        </button>
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <span class="text-xs text-slate-500 hover:text-white px-2 py-1"><i class="fa-solid fa-chevron-right text-[10px]"></i></span>
                     </div>
                 `;
-                historyList.appendChild(el);
+                historyList.appendChild(row);
             });
-        }
-
-        function deleteHistoryItem(index) {
-            let history = JSON.parse(localStorage.getItem('double_history') || '[]');
-            history.splice(index, 1);
-            localStorage.setItem('double_history', JSON.stringify(history));
-            loadHistory();
-            showToast("Projet supprimé", "L'élément a été retiré de l'historique.", "info");
         }
 
         function clearHistory() {
@@ -251,18 +393,34 @@
             showToast("Historique vidé", "Tous les projets ont été effacés.", "info");
         }
 
-        function saveSettings() {
-            const quality = document.getElementById('setting-quality').value;
+        function selectQuality(val, label, badge) {
+            document.getElementById('current-quality-label').textContent = label;
+            document.getElementById('badge-quality').textContent = badge;
+            
+            const settings = JSON.parse(localStorage.getItem('double_settings') || '{}');
+            settings.quality = val;
+            localStorage.setItem('double_settings', JSON.stringify(settings));
+
+            closeBottomSheet();
+            showToast("Qualité mise à jour", `Mode ${label} activé.`);
+        }
+
+        function saveSettingsQuick() {
+            const quality = document.getElementById('badge-quality').textContent.toLowerCase();
             const autosave = document.getElementById('setting-autosave').checked;
-            localStorage.setItem('double_settings', JSON.stringify({ quality, autosave }));
-            showToast("Préférences enregistrées", "Vos réglages ont été mis à jour avec succès.");
+            const model = document.getElementById('setting-model').value;
+            const lipsync = document.getElementById('setting-lipsync').value;
+
+            localStorage.setItem('double_settings', JSON.stringify({ quality, autosave, model, lipsync }));
+            showToast("Réglages enregistrés", "Vos préférences ont été mises à jour.");
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadHistory();
             const saved = JSON.parse(localStorage.getItem('double_settings') || '{}');
-            if (saved.quality) document.getElementById('setting-quality').value = saved.quality;
             if (saved.autosave !== undefined) document.getElementById('setting-autosave').checked = saved.autosave;
+            if (saved.model) document.getElementById('setting-model').value = saved.model;
+            if (saved.lipsync) document.getElementById('setting-lipsync').value = saved.lipsync;
         });
     </script>
 </body>
