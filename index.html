@@ -28,7 +28,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white antialiased overflow-x-hidden">
 
-    <!-- Toast Notification System -->
+    <!-- Toast Notification System (Remplacement des popups natifs) -->
     <div id="toast-notification" class="fixed bottom-6 right-4 sm:right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full mx-auto">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-start space-x-3">
             <div id="toast-icon" class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
@@ -44,20 +44,20 @@
         </div>
     </div>
 
-    <!-- Confirmation Modal (Actions sensibles) -->
+    <!-- Confirmation Modal (Design natif du projet - Aucun pop-up Android/système) -->
     <div id="confirmation-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl transform scale-95 transition-transform duration-200">
             <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 text-xl">
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
             <h3 id="confirm-title" class="text-lg font-bold text-white mb-2">Confirmation requise</h3>
-            <p id="confirm-desc" class="text-sm text-slate-300 mb-6">Êtes-vous sûr de vouloir effectuer cette action sensible ?</p>
+            <p id="confirm-desc" class="text-sm text-slate-300 mb-6">Êtes-vous sûr de vouloir effectuer cette action ?</p>
             <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
                 <button id="confirm-cancel" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors">
                     Annuler
                 </button>
-                <button id="confirm-ok" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-red-600/20 transition-colors">
-                    Confirmer l'action
+                <button id="confirm-ok" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-brand-600/20 transition-colors">
+                    Confirmer
                 </button>
             </div>
         </div>
@@ -336,7 +336,7 @@
             toast.classList.remove('translate-y-0', 'opacity-100');
         }
 
-        // Confirmation Modal Logic for Sensitive Actions
+        // Confirmation Modal Logic (Remplacement total des popups natifs/Android)
         const confirmModal = document.getElementById('confirmation-modal');
         const confirmTitle = document.getElementById('confirm-title');
         const confirmDesc = document.getElementById('confirm-desc');
@@ -454,7 +454,7 @@
             showToast("Vidéo importée", `Fichier "${file.name}" prêt.`);
         }
 
-        // Sensitive Action: Remove file with confirmation
+        // Sensitive Action: Remove file with project custom modal
         removeFileBtn.addEventListener('click', () => {
             showConfirmation(
                 "Supprimer la vidéo",
@@ -497,7 +497,7 @@
             showToast("Mode Doublé", "Lecture de la version IA doublée.", "success");
         });
 
-        // Dubbing process simulation with confirmation if already exported
+        // Dubbing process simulation with custom project confirmation
         startDubBtn.addEventListener('click', () => {
             if (!exportActions.classList.contains('hidden')) {
                 showConfirmation(
@@ -553,7 +553,7 @@
             }, 800);
         }
 
-        // Sensitive Action: Reset with confirmation
+        // Reset with custom project confirmation
         document.getElementById('reset-btn').addEventListener('click', () => {
             showConfirmation(
                 "Recommencer le projet",
