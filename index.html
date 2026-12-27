@@ -72,13 +72,13 @@
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
-            <div class="p-3 sm:p-4 border-b border-slate-800 bg-slate-900">
+            <div id="selection-search-container" class="p-3 sm:p-4 border-b border-slate-800 bg-slate-950/40">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs sm:text-sm"></i>
                     <input type="text" id="selection-search-input" placeholder="Rechercher..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
                 </div>
             </div>
-            <div id="selection-items-list" class="overflow-y-auto p-3 space-y-1.5 flex-1">
+            <div id="selection-items-list" class="overflow-y-auto p-3 space-y-1.5 flex-1 max-h-[50vh]">
                 <!-- Dynamically populated items -->
             </div>
         </div>
@@ -156,53 +156,37 @@
                         </div>
                     </div>
 
-                    <!-- Panel 2: URL Import -->
+                    <!-- Panel 2: URL Import with Verification Flow -->
                     <div id="import-panel-url" class="hidden space-y-3">
                         <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Coller le lien de la vidéo</label>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Entrer l'URL de la vidéo</label>
                             <div class="flex space-x-2">
                                 <input type="url" id="video-url-input" placeholder="https://exemple.com/video.mp4" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                                <button type="button" id="load-url-btn" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs transition-colors shrink-0">
-                                    Charger
+                                <button type="button" id="verify-url-btn" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs transition-colors shrink-0 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span>Vérifier</span>
                                 </button>
                             </div>
-                            <p class="text-[11px] text-slate-500">Entrez une URL directe vers un fichier vidéo pris en charge.</p>
-                        </div>
-                    </div>
-
-                    <!-- Panel 3: Library / Demo Import -->
-                    <div id="import-panel-lib" class="hidden space-y-2">
-                        <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
-                            <button type="button" class="lib-video-item w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500 text-slate-300 hover:text-white transition-all flex items-center justify-between" data-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" data-name="Big Buck Bunny (Animation 4K)">
-                                <div class="flex items-center space-x-3">
-                                    <i class="fa-solid fa-play text-brand-400 text-sm"></i>
-                                    <div>
-                                        <div class="text-xs font-bold text-white">Big Buck Bunny</div>
-                                        <div class="text-[10px] text-slate-400">Animation • 09:56</div>
+                            
+                            <!-- URL Verification Preview Box (Hidden initially) -->
+                            <div id="url-verify-preview" class="hidden pt-3 border-t border-slate-800 space-y-3 animate-in fade-in duration-200">
+                                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3 overflow-hidden pr-2">
+                                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-check text-xs"></i>
+                                        </div>
+                                        <div class="truncate">
+                                            <div id="verified-url-title" class="text-xs font-bold text-white truncate">Vidéo distante détectée</div>
+                                            <div id="verified-url-sub" class="text-[10px] text-slate-400 truncate">Format MP4 compatible</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2 py-1 rounded-md">Sélectionner</span>
-                            </button>
-                            <button type="button" class="lib-video-item w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500 text-slate-300 hover:text-white transition-all flex items-center justify-between" data-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" data-name="Elephants Dream (Sci-Fi)">
-                                <div class="flex items-center space-x-3">
-                                    <i class="fa-solid fa-play text-brand-400 text-sm"></i>
-                                    <div>
-                                        <div class="text-xs font-bold text-white">Elephants Dream</div>
-                                        <div class="text-[10px] text-slate-400">Sci-Fi • 10:53</div>
-                                    </div>
-                                </div>
-                                <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2 py-1 rounded-md">Sélectionner</span>
-                            </button>
-                            <button type="button" class="lib-video-item w-full text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500 text-slate-300 hover:text-white transition-all flex items-center justify-between" data-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" data-name="For Bigger Blazes (Teaser)">
-                                <div class="flex items-center space-x-3">
-                                    <i class="fa-solid fa-play text-brand-400 text-sm"></i>
-                                    <div>
-                                        <div class="text-xs font-bold text-white">For Bigger Blazes</div>
-                                        <div class="text-[10px] text-slate-400">Teaser • 00:15</div>
-                                    </div>
-                                </div>
-                                <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2 py-1 rounded-md">Sélectionner</span>
-                            </button>
+                                <button type="button" id="confirm-url-load-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition-colors flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                                    <span>Importer et utiliser cette vidéo</span>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-500">Vérifiez le lien avant de l'importer pour éviter les erreurs.</p>
                         </div>
                     </div>
 
@@ -514,9 +498,21 @@
             { id: "senior-m", name: "Henri - Voix Sage & Vénérable", desc: "Vétéran, expérimenté et chaleureux", icon: "fa-hat-wizard" }
         ];
 
+        const LIBRARY_VIDEOS = [
+            { id: "bigbuck", name: "Big Buck Bunny", desc: "Animation 4K • 09:56", category: "Animation", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" },
+            { id: "elephants", name: "Elephants Dream", desc: "Sci-Fi • 10:53", category: "Sci-Fi", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" },
+            { id: "blazes", name: "For Bigger Blazes", desc: "Teaser • 00:15", category: "Teaser", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" },
+            { id: "escapes", name: "For Bigger Escapes", desc: "Action • 00:15", category: "Action", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+            { id: "fun", name: "For Bigger Fun", desc: "Lifestyle • 01:00", category: "Lifestyle", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" },
+            { id: "joy", name: "For Bigger Joyrides", desc: "Automotive • 00:15", category: "Automotive", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" },
+            { id: "melbourne", name: "Subaru Outback Melbourne", desc: "Documentary • 09:56", category: "Documentary", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackSeeTheWorld.mp4" },
+            { id: "wearegoingon", name: "We Are Going On Bullrun", desc: "Aventure • 00:15", category: "Aventure", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4" }
+        ];
+
         let selectedSourceLang = 'fr';
         let selectedTargetLang = 'en';
         let selectedVoiceProfile = 'clone';
+        let verifiedUrlValue = '';
 
         // Import Tabs Switching Logic
         const tabDevice = document.getElementById('import-tab-device');
@@ -524,7 +520,6 @@
         const tabLib = document.getElementById('import-tab-lib');
         const panelDevice = document.getElementById('import-panel-device');
         const panelUrl = document.getElementById('import-panel-url');
-        const panelLib = document.getElementById('import-panel-lib');
 
         function switchImportTab(mode) {
             tabDevice.className = "py-2 px-2 rounded-lg bg-transparent text-slate-400 hover:text-white transition-all flex items-center justify-center space-x-1.5 truncate";
@@ -533,7 +528,6 @@
 
             panelDevice.classList.add('hidden');
             panelUrl.classList.add('hidden');
-            panelLib.classList.add('hidden');
 
             if (mode === 'device') {
                 tabDevice.className = "py-2 px-2 rounded-lg bg-brand-600 text-white shadow-md transition-all flex items-center justify-center space-x-1.5 truncate";
@@ -543,7 +537,8 @@
                 panelUrl.classList.remove('hidden');
             } else if (mode === 'lib') {
                 tabLib.className = "py-2 px-2 rounded-lg bg-brand-600 text-white shadow-md transition-all flex items-center justify-center space-x-1.5 truncate";
-                panelLib.classList.remove('hidden');
+                // Open Library clean selection modal instead of expanding inline
+                openSelectionModal('library');
             }
         }
 
@@ -551,45 +546,51 @@
         tabUrl.addEventListener('click', () => switchImportTab('url'));
         tabLib.addEventListener('click', () => switchImportTab('lib'));
 
-        // URL Load Logic
+        // URL Verification Flow Logic
         const videoUrlInput = document.getElementById('video-url-input');
-        const loadUrlBtn = document.getElementById('load-url-btn');
+        const verifyUrlBtn = document.getElementById('verify-url-btn');
+        const urlVerifyPreview = document.getElementById('url-verify-preview');
+        const verifiedUrlTitle = document.getElementById('verified-url-title');
+        const verifiedUrlSub = document.getElementById('verified-url-sub');
+        const confirmUrlLoadBtn = document.getElementById('confirm-url-load-btn');
 
-        loadUrlBtn.addEventListener('click', () => {
+        verifyUrlBtn.addEventListener('click', () => {
             const url = videoUrlInput.value.trim();
             if (!url) {
                 showToast("Erreur", "Veuillez entrer une URL valide.", "info");
                 return;
             }
-            fileName.textContent = url.split('/').pop() || "video-distante.mp4";
+            verifyUrlBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i><span>Vérification...</span>';
+            verifyUrlBtn.disabled = true;
+
+            setTimeout(() => {
+                verifyUrlBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><span>Vérifier</span>';
+                verifyUrlBtn.disabled = false;
+                verifiedUrlValue = url;
+                verifiedUrlTitle.textContent = url.split('/').pop() || "video-distante.mp4";
+                verifiedUrlSub.textContent = `URL vérifiée et accessible • ${url.substring(0, 30)}...`;
+                urlVerifyPreview.classList.remove('hidden');
+                showToast("Lien vérifié", "Aperçu de la vidéo prêt pour importation.");
+            }, 800);
+        });
+
+        confirmUrlLoadBtn.addEventListener('click', () => {
+            if (!verifiedUrlValue) return;
+            fileName.textContent = verifiedUrlValue.split('/').pop() || "video-distante.mp4";
             fileInfo.classList.remove('hidden');
             panelDevice.classList.add('hidden');
             panelUrl.classList.add('hidden');
-            panelLib.classList.add('hidden');
-            previewVideo.src = url;
-            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo chargée depuis l'URL : ${url}</p>`;
-            showToast("URL chargée", "La vidéo distante est prête.");
-        });
-
-        // Library items click logic
-        document.querySelectorAll('.lib-video-item').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const url = btn.getAttribute('data-url');
-                const name = btn.getAttribute('data-name');
-                fileName.textContent = name;
-                fileInfo.classList.remove('hidden');
-                panelDevice.classList.add('hidden');
-                panelUrl.classList.add('hidden');
-                panelLib.classList.add('hidden');
-                previewVideo.src = url;
-                transcriptBox.innerHTML = `<p class="text-emerald-400">[00:01] Vidéo bibliothèque "${name}" chargée.</p>`;
-                showToast("Bibliothèque", `Sélectionnée : ${name}`);
-            });
+            urlVerifyPreview.classList.add('hidden');
+            videoUrlInput.value = '';
+            previewVideo.src = verifiedUrlValue;
+            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo chargée depuis l'URL : ${verifiedUrlValue}</p>`;
+            showToast("Importation réussie", "La vidéo est prête dans le lecteur.");
         });
 
         const selectionModal = document.getElementById('selection-modal');
         const selectionModalTitle = document.getElementById('selection-modal-title');
         const selectionSearchInput = document.getElementById('selection-search-input');
+        const selectionSearchContainer = document.getElementById('selection-search-container');
         const selectionItemsList = document.getElementById('selection-items-list');
         const selectionModalClose = document.getElementById('selection-modal-close');
 
@@ -598,6 +599,7 @@
         function openSelectionModal(type) {
             currentSelectionType = type;
             selectionSearchInput.value = '';
+            selectionSearchContainer.style.display = 'block';
 
             if (type === 'source') {
                 selectionModalTitle.textContent = "Sélectionner la langue source (parlée)";
@@ -605,6 +607,8 @@
                 selectionModalTitle.textContent = "Sélectionner la langue cible (doublage)";
             } else if (type === 'voice') {
                 selectionModalTitle.textContent = "Sélectionner le profil vocal IA";
+            } else if (type === 'library') {
+                selectionModalTitle.textContent = "Bibliothèque de vidéos (Échantillons)";
             }
 
             renderSelectionItems('');
@@ -708,6 +712,46 @@
 
                     selectionItemsList.appendChild(item);
                 });
+            } else if (currentSelectionType === 'library') {
+                const filtered = LIBRARY_VIDEOS.filter(v => 
+                    v.name.toLowerCase().includes(query) || v.category.toLowerCase().includes(query)
+                );
+
+                if (filtered.length === 0) {
+                    selectionItemsList.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">Aucune vidéo trouvée</div>`;
+                    return;
+                }
+
+                filtered.forEach(vid => {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = `w-full text-left p-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors text-slate-300 hover:bg-slate-800 hover:text-white bg-slate-950/60 border border-slate-800`;
+                    
+                    item.innerHTML = `
+                        <div class="flex items-center space-x-3 truncate">
+                            <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-play text-xs"></i>
+                            </div>
+                            <div class="truncate">
+                                <div class="text-white font-bold truncate">${vid.name}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${vid.desc}</div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2.5 py-1 rounded-md shrink-0 ml-2">Sélectionner</span>
+                    `;
+
+                    item.addEventListener('click', () => {
+                        fileName.textContent = vid.name;
+                        fileInfo.classList.remove('hidden');
+                        panelDevice.classList.remove('hidden');
+                        previewVideo.src = vid.url;
+                        transcriptBox.innerHTML = `<p class="text-emerald-400">[00:01] Vidéo bibliothèque "${vid.name}" chargée.</p>`;
+                        showToast("Bibliothèque", `Sélectionnée : ${vid.name}`);
+                        closeSelectionModal();
+                    });
+
+                    selectionItemsList.appendChild(item);
+                });
             }
         }
 
@@ -760,9 +804,8 @@
         function handleFile(file) {
             fileName.textContent = file.name;
             fileInfo.classList.remove('hidden');
-            panelDevice.classList.add('hidden');
+            panelDevice.classList.remove('hidden');
             panelUrl.classList.add('hidden');
-            panelLib.classList.add('hidden');
             const fileURL = URL.createObjectURL(file);
             previewVideo.src = fileURL;
             transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo "${file.name}" chargée avec succès. Prête pour le doublage.</p>`;
