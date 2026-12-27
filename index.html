@@ -162,7 +162,7 @@
             <!-- Left Column : Upload & Configuration -->
             <div class="lg:col-span-5 space-y-6">
                 
-                <!-- Step 1: Upload Card (Clean Modular Buttons, No Screen Mixing) -->
+                <!-- Step 1: Upload Card (Strict: Hide options when loaded, show video card with remove button) -->
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
                     <h2 class="text-base sm:text-lg font-semibold mb-4 flex items-center text-white">
                         <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">1</span>
@@ -171,8 +171,8 @@
                     
                     <input type="file" id="video-file-input" accept="video/*" class="hidden">
 
-                    <!-- 3 Distinct Action Buttons (No mixing, clear separation) -->
-                    <div class="space-y-2.5">
+                    <!-- Options Container (Hidden when video is loaded) -->
+                    <div id="import-options-container" class="space-y-2.5">
                         <button type="button" id="btn-import-device" class="w-full bg-slate-950 border border-slate-800 hover:border-brand-500 p-3.5 rounded-xl flex items-center justify-between transition-colors group">
                             <div class="flex items-center space-x-3">
                                 <div class="w-9 h-9 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
@@ -213,14 +213,23 @@
                         </button>
                     </div>
 
-                    <div id="file-info" class="hidden mt-4 p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center space-x-3 overflow-hidden pr-2">
-                            <i class="fa-solid fa-file-video text-brand-400 text-lg shrink-0"></i>
-                            <span id="file-name" class="text-xs sm:text-sm font-medium truncate text-slate-200">video.mp4</span>
+                    <!-- Active Loaded Video Card (Shown ONLY when video is loaded, hiding options) -->
+                    <div id="file-info" class="hidden space-y-3">
+                        <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-3.5 shadow-md space-y-3">
+                            <div class="relative aspect-video rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center border border-slate-800">
+                                <i class="fa-solid fa-circle-play text-red-500 text-3xl shadow-lg"></i>
+                                <div class="absolute bottom-2 right-2 bg-slate-900/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] font-mono text-slate-300">01:20</div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="min-w-0 pr-2">
+                                    <div id="file-name" class="text-xs sm:text-sm font-bold text-white truncate">video.mp4</div>
+                                    <div class="text-[10px] text-slate-400 mt-0.5">MP4 • En local • Prêt pour doublage</div>
+                                </div>
+                                <button id="remove-file" class="w-8 h-8 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white flex items-center justify-center text-xs transition-colors shrink-0" title="Retirer la vidéo">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
                         </div>
-                        <button id="remove-file" class="text-slate-400 hover:text-red-400 text-sm p-1.5 shrink-0 transition-colors" title="Supprimer la vidéo">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
                     </div>
                 </div>
 
@@ -509,10 +518,8 @@
 
         modalConfirmUrlBtn.addEventListener('click', () => {
             if (!verifiedUrlValue) return;
-            fileName.textContent = verifiedUrlValue.split('/').pop() || "video-distante.mp4";
-            fileInfo.classList.remove('hidden');
-            previewVideo.src = verifiedUrlValue;
-            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo chargée depuis l'URL : ${verifiedUrlValue}</p>`;
+            const vName = verifiedUrlValue.split('/').pop() || "video-distante.mp4";
+            loadActiveVideo(vName, verifiedUrlValue);
             closeUrlModal();
             showToast("Importation réussie", "La vidéo est prête dans le lecteur.");
         });
@@ -752,10 +759,7 @@
                     `;
 
                     item.addEventListener('click', () => {
-                        fileName.textContent = vid.name;
-                        fileInfo.classList.remove('hidden');
-                        previewVideo.src = vid.url;
-                        transcriptBox.innerHTML = `<p class="text-emerald-400">[00:01] Vidéo bibliothèque "${vid.name}" chargée.</p>`;
+                        loadActiveVideo(vid.name, vid.url);
                         showToast("Bibliothèque", `Sélectionnée : ${vid.name}`);
                         closeSelectionModal();
                     });
@@ -780,6 +784,7 @@
 
         const fileInput = document.getElementById('video-file-input');
         const fileInfo = document.getElementById('file-info');
+        const importOptionsContainer = document.getElementById('import-options-container');
         const fileName = document.getElementById('file-name');
         const removeFileBtn = document.getElementById('remove-file');
         const startDubBtn = document.getElementById('start-dub-btn');
@@ -794,32 +799,44 @@
         const tabOriginal = document.getElementById('tab-original');
         const tabDubbed = document.getElementById('tab-dubbed');
 
+        document.getElementById('btn-import-device').addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        document.getElementById('btn-import-url').addEventListener('click', openUrlModal);
+        document.getElementById('btn-import-lib').addEventListener('click', () => {
+            openSelectionModal('library');
+        });
+
         fileInput.addEventListener('change', (e) => {
             if (e.target.files.length) {
-                handleFile(e.target.files[0]);
+                const file = e.target.files[0];
+                const fileURL = URL.createObjectURL(file);
+                loadActiveVideo(file.name, fileURL);
             }
         });
 
-        function handleFile(file) {
-            fileName.textContent = file.name;
+        function loadActiveVideo(name, url) {
+            fileName.textContent = name;
+            importOptionsContainer.classList.add('hidden');
             fileInfo.classList.remove('hidden');
-            const fileURL = URL.createObjectURL(file);
-            previewVideo.src = fileURL;
-            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo "${file.name}" chargée avec succès. Prête pour le doublage.</p>`;
-            showToast("Vidéo importée", `Fichier "${file.name}" prêt.`);
+            previewVideo.src = url;
+            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo "${name}" chargée avec succès. Prête pour le doublage.</p>`;
+            showToast("Vidéo importée", `Fichier "${name}" prêt.`);
         }
 
         removeFileBtn.addEventListener('click', () => {
             showConfirmation(
                 "Supprimer la vidéo",
-                "Êtes-vous sûr de vouloir retirer cette vidéo du projet ?",
+                "Voulez-vous retirer cette vidéo et choisir une autre méthode ?",
                 () => {
                     fileInput.value = '';
                     fileInfo.classList.add('hidden');
+                    importOptionsContainer.classList.remove('hidden');
                     previewVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
                     transcriptBox.innerHTML = `<p class="text-slate-500 italic">// Importez une vidéo...</p>`;
                     exportActions.classList.add('hidden');
-                    showToast("Vidéo retirée", "Vous pouvez en importer une autre.", "info");
+                    showToast("Vidéo retirée", "Choisissez une nouvelle méthode d'importation.", "info");
                 }
             );
         });
