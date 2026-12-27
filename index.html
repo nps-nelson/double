@@ -28,7 +28,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white antialiased overflow-x-hidden">
 
-    <!-- Toast Notification System (Repositioned to TOP for optimal visibility) -->
+    <!-- Toast Notification System (Positioned at TOP) -->
     <div id="toast-notification" class="fixed top-20 right-4 sm:right-6 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-start space-x-3">
             <div id="toast-icon" class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
@@ -59,6 +59,27 @@
                 <button id="confirm-ok" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-medium shadow-lg shadow-red-600/20 transition-colors">
                     Confirmer
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Searchable Selection Modal (Fixes all mobile screen overlap/clipping issues) -->
+    <div id="selection-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <h3 id="selection-modal-title" class="text-sm sm:text-base font-bold text-white">Sélectionner</h3>
+                <button type="button" id="selection-modal-close" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="p-3 sm:p-4 border-b border-slate-800 bg-slate-900">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs sm:text-sm"></i>
+                    <input type="text" id="selection-search-input" placeholder="Rechercher..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+                </div>
+            </div>
+            <div id="selection-items-list" class="overflow-y-auto p-3 space-y-1.5 flex-1">
+                <!-- Dynamically populated items -->
             </div>
         </div>
     </div>
@@ -141,58 +162,32 @@
                         Paramètres de doublage & Langues
                     </h2>
 
-                    <!-- Source Language Searchable Select -->
-                    <div class="relative">
+                    <!-- Source Language Trigger -->
+                    <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue source (parlée)</label>
                         <button type="button" id="source-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
                             <div class="flex items-center space-x-3 truncate">
                                 <span id="source-lang-flag" class="text-lg">🇫🇷</span>
                                 <span id="source-lang-name" class="text-sm font-medium text-white truncate">Français</span>
                             </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200" id="source-chevron"></i>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
                         </button>
-
-                        <!-- Dropdown Menu / Modal for Source Language -->
-                        <div id="source-lang-dropdown" class="absolute left-0 right-0 mt-2 bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl z-30 hidden flex flex-col max-h-80 overflow-hidden backdrop-blur-xl">
-                            <div class="p-3 border-b border-slate-800 bg-slate-950/50">
-                                <div class="relative">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
-                                    <input type="text" id="source-lang-search" placeholder="Rechercher une langue source..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                                </div>
-                            </div>
-                            <div id="source-lang-list" class="overflow-y-auto p-2 space-y-1">
-                                <!-- Populated dynamically by JS -->
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Target Language Searchable Select -->
-                    <div class="relative">
+                    <!-- Target Language Trigger -->
+                    <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue cible (doublage)</label>
                         <button type="button" id="target-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
                             <div class="flex items-center space-x-3 truncate">
                                 <span id="target-lang-flag" class="text-lg">🇺🇸</span>
                                 <span id="target-lang-name" class="text-sm font-medium text-white truncate">Anglais (États-Unis)</span>
                             </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200" id="target-chevron"></i>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
                         </button>
-
-                        <!-- Dropdown Menu / Modal for Target Language -->
-                        <div id="target-lang-dropdown" class="absolute left-0 right-0 mt-2 bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl z-30 hidden flex flex-col max-h-80 overflow-hidden backdrop-blur-xl">
-                            <div class="p-3 border-b border-slate-800 bg-slate-950/50">
-                                <div class="relative">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
-                                    <input type="text" id="target-lang-search" placeholder="Rechercher une langue cible..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                                </div>
-                            </div>
-                            <div id="target-lang-list" class="overflow-y-auto p-2 space-y-1">
-                                <!-- Populated dynamically by JS -->
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Voice Profile Searchable Select -->
-                    <div class="relative">
+                    <!-- Voice Profile Trigger -->
+                    <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Profil vocal IA</label>
                         <button type="button" id="voice-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
                             <div class="flex items-center space-x-3 truncate">
@@ -204,21 +199,8 @@
                                     <div id="voice-current-desc" class="text-[11px] text-slate-400 truncate">Conserve le timbre et les émotions exactes</div>
                                 </div>
                             </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200 shrink-0 ml-2" id="voice-chevron"></i>
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs shrink-0 ml-2"></i>
                         </button>
-
-                        <!-- Dropdown Menu / Modal for Voice Profiles -->
-                        <div id="voice-dropdown" class="absolute left-0 right-0 mt-2 bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl z-30 hidden flex flex-col max-h-80 overflow-hidden backdrop-blur-xl">
-                            <div class="p-3 border-b border-slate-800 bg-slate-950/50">
-                                <div class="relative">
-                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
-                                    <input type="text" id="voice-search" placeholder="Rechercher un profil vocal..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                                </div>
-                            </div>
-                            <div id="voice-list" class="overflow-y-auto p-2 space-y-1">
-                                <!-- Populated dynamically by JS -->
-                            </div>
-                        </div>
                     </div>
 
                     <!-- Lip sync checkbox -->
@@ -471,122 +453,102 @@
             { id: "epic-f", name: "Athéna - Héroïne Fantastique", desc: "Épique, mystérieux et puissant", icon: "fa-wand-magic-sparkles" },
             { id: "calm-m", name: "Gabriel - Sage & Posé", desc: "Serein, mesuré et philosophique", icon: "fa-feather" },
             { id: "kid-m", name: "Timéo - Voix Jeune Garçon", desc: "Enjoué, spontané et naturel", icon: "fa-child" },
-            { id: "senior-m", name: "Henri - Voix Sage & S vénérable", desc: "Vétéran, expérimenté et chaleureux", icon: "fa-hat-wizard" }
+            { id: "senior-m", name: "Henri - Voix Sage & Vénérable", desc: "Vétéran, expérimenté et chaleureux", icon: "fa-hat-wizard" }
         ];
 
-        // Language Select State & Handlers
+        // State variables
         let selectedSourceLang = 'fr';
         let selectedTargetLang = 'en';
         let selectedVoiceProfile = 'clone';
 
-        function initSearchableSelect(type) {
-            const trigger = document.getElementById(`${type}-lang-trigger`);
-            const dropdown = document.getElementById(`${type}-lang-dropdown`);
-            const searchInput = document.getElementById(`${type}-lang-search`);
-            const listContainer = document.getElementById(`${type}-lang-list`);
-            const chevron = document.getElementById(`${type}-chevron`);
-            const flagEl = document.getElementById(`${type}-lang-flag`);
-            const nameEl = document.getElementById(`${type}-lang-name`);
+        // Universal Selection Modal Controller
+        const selectionModal = document.getElementById('selection-modal');
+        const selectionModalTitle = document.getElementById('selection-modal-title');
+        const selectionSearchInput = document.getElementById('selection-search-input');
+        const selectionItemsList = document.getElementById('selection-items-list');
+        const selectionModalClose = document.getElementById('selection-modal-close');
 
-            function renderOptions(filterText = '') {
-                listContainer.innerHTML = '';
-                const query = filterText.toLowerCase().trim();
+        let currentSelectionType = null; // 'source', 'target', or 'voice'
+
+        function openSelectionModal(type) {
+            currentSelectionType = type;
+            selectionSearchInput.value = '';
+
+            if (type === 'source') {
+                selectionModalTitle.textContent = "Sélectionner la langue source (parlée)";
+            } else if (type === 'target') {
+                selectionModalTitle.textContent = "Sélectionner la langue cible (doublage)";
+            } else if (type === 'voice') {
+                selectionModalTitle.textContent = "Sélectionner le profil vocal IA";
+            }
+
+            renderSelectionItems('');
+            selectionModal.classList.remove('hidden');
+            selectionModal.classList.add('flex');
+            selectionSearchInput.focus();
+        }
+
+        function closeSelectionModal() {
+            selectionModal.classList.add('hidden');
+            selectionModal.classList.remove('flex');
+            currentSelectionType = null;
+        }
+
+        function renderSelectionItems(filterText = '') {
+            selectionItemsList.innerHTML = '';
+            const query = filterText.toLowerCase().trim();
+
+            if (currentSelectionType === 'source' || currentSelectionType === 'target') {
                 const filtered = LANGUAGES_DB.filter(l => 
                     l.name.toLowerCase().includes(query) || l.code.toLowerCase().includes(query)
                 );
 
                 if (filtered.length === 0) {
-                    listContainer.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Aucune langue trouvée</div>`;
+                    selectionItemsList.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">Aucune langue trouvée</div>`;
                     return;
                 }
 
                 filtered.forEach(lang => {
-                    const currentSelected = (type === 'source' ? selectedSourceLang : selectedTargetLang);
+                    const currentSelected = (currentSelectionType === 'source' ? selectedSourceLang : selectedTargetLang);
                     const isSelected = currentSelected === lang.code;
 
                     const item = document.createElement('button');
                     item.type = 'button';
-                    item.className = `w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/20 text-brand-300 font-bold border border-brand-500/30' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
+                    item.className = `w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/25 text-brand-300 font-bold border border-brand-500/40' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
                     
                     item.innerHTML = `
-                        <div class="flex items-center space-x-2.5 truncate">
-                            <span class="text-base">${lang.flag}</span>
+                        <div class="flex items-center space-x-3 truncate">
+                            <span class="text-lg">${lang.flag}</span>
                             <span class="truncate">${lang.name}</span>
                         </div>
-                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-xs"></i>' : ''}
+                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-sm"></i>' : ''}
                     `;
 
                     item.addEventListener('click', () => {
-                        if (type === 'source') {
+                        if (currentSelectionType === 'source') {
                             selectedSourceLang = lang.code;
+                            document.getElementById('source-lang-flag').textContent = lang.flag;
+                            document.getElementById('source-lang-name').textContent = lang.name;
                             showToast("Langue source", `Sélectionnée : ${lang.name}`, "info");
                         } else {
                             selectedTargetLang = lang.code;
+                            document.getElementById('target-lang-flag').textContent = lang.flag;
+                            document.getElementById('target-lang-name').textContent = lang.name;
                             showToast("Langue cible", `Doublage vers : ${lang.name}`, "success");
                         }
-
-                        flagEl.textContent = lang.flag;
-                        nameEl.textContent = lang.name;
-                        closeDropdown();
+                        closeSelectionModal();
                     });
 
-                    listContainer.appendChild(item);
+                    selectionItemsList.appendChild(item);
                 });
-            }
 
-            function openDropdown() {
-                closeAllDropdowns(type);
-                dropdown.classList.remove('hidden');
-                chevron.classList.add('rotate-180');
-                searchInput.value = '';
-                renderOptions('');
-                searchInput.focus();
-            }
-
-            function closeDropdown() {
-                dropdown.classList.add('hidden');
-                chevron.classList.remove('rotate-180');
-            }
-
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (dropdown.classList.contains('hidden')) {
-                    openDropdown();
-                } else {
-                    closeDropdown();
-                }
-            });
-
-            searchInput.addEventListener('input', (e) => {
-                renderOptions(e.target.value);
-            });
-
-            searchInput.addEventListener('click', (e) => {
-                e.stopPropagation();
-            });
-        }
-
-        // Voice Select Searchable Implementation
-        function initVoiceSearchableSelect() {
-            const trigger = document.getElementById('voice-trigger');
-            const dropdown = document.getElementById('voice-dropdown');
-            const searchInput = document.getElementById('voice-search');
-            const listContainer = document.getElementById('voice-list');
-            const chevron = document.getElementById('voice-chevron');
-            const iconBox = document.getElementById('voice-icon-box');
-            const currentIcon = document.getElementById('voice-current-icon');
-            const currentName = document.getElementById('voice-current-name');
-            const currentDesc = document.getElementById('voice-current-desc');
-
-            function renderOptions(filterText = '') {
-                listContainer.innerHTML = '';
-                const query = filterText.toLowerCase().trim();
+            } else if (currentSelectionType === 'voice') {
                 const filtered = VOICES_DB.filter(v => 
                     v.name.toLowerCase().includes(query) || v.desc.toLowerCase().includes(query)
                 );
 
                 if (filtered.length === 0) {
-                    listContainer.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">Aucun profil vocal trouvé</div>`;
+                    selectionItemsList.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">Aucun profil vocal trouvé</div>`;
                     return;
                 }
 
@@ -595,11 +557,11 @@
 
                     const item = document.createElement('button');
                     item.type = 'button';
-                    item.className = `w-full text-left p-2.5 rounded-xl text-xs flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/20 text-brand-300 border border-brand-500/30 font-bold' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
+                    item.className = `w-full text-left p-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/25 text-brand-300 border border-brand-500/40 font-bold' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
                     
                     item.innerHTML = `
                         <div class="flex items-center space-x-3 truncate">
-                            <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-brand-500/30 text-brand-300' : 'bg-slate-800 text-slate-300'} flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-xl ${isSelected ? 'bg-brand-500/30 text-brand-300' : 'bg-slate-800 text-slate-300'} flex items-center justify-center shrink-0">
                                 <i class="fa-solid ${voice.icon} text-sm"></i>
                             </div>
                             <div class="truncate">
@@ -607,76 +569,35 @@
                                 <div class="text-[11px] text-slate-400 truncate">${voice.desc}</div>
                             </div>
                         </div>
-                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-xs shrink-0 ml-2"></i>' : ''}
+                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-sm shrink-0 ml-2"></i>' : ''}
                     `;
 
                     item.addEventListener('click', () => {
                         selectedVoiceProfile = voice.id;
-                        currentName.textContent = voice.name;
-                        currentDesc.textContent = voice.desc;
-                        currentIcon.className = `fa-solid ${voice.icon} text-sm`;
+                        document.getElementById('voice-current-name').textContent = voice.name;
+                        document.getElementById('voice-current-desc').textContent = voice.desc;
+                        document.getElementById('voice-current-icon').className = `fa-solid ${voice.icon} text-sm`;
                         showToast("Profil vocal", `Actif : ${voice.name}`, "info");
-                        closeDropdown();
+                        closeSelectionModal();
                     });
 
-                    listContainer.appendChild(item);
+                    selectionItemsList.appendChild(item);
                 });
             }
-
-            function openDropdown() {
-                closeAllDropdowns('voice');
-                dropdown.classList.remove('hidden');
-                chevron.classList.add('rotate-180');
-                searchInput.value = '';
-                renderOptions('');
-                searchInput.focus();
-            }
-
-            function closeDropdown() {
-                dropdown.classList.add('hidden');
-                chevron.classList.remove('rotate-180');
-            }
-
-            trigger.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (dropdown.classList.contains('hidden')) {
-                    openDropdown();
-                } else {
-                    closeDropdown();
-                }
-            });
-
-            searchInput.addEventListener('input', (e) => {
-                renderOptions(e.target.value);
-            });
-
-            searchInput.addEventListener('click', (e) => {
-                e.stopPropagation();
-            });
         }
 
-        function closeAllDropdowns(exceptType = null) {
-            ['source', 'target', 'voice'].forEach(t => {
-                if (t !== exceptType) {
-                    const dd = document.getElementById(`${t}-lang-dropdown` || `${t}-dropdown`);
-                    const realDd = document.getElementById(t === 'voice' ? 'voice-dropdown' : `${t}-lang-dropdown`);
-                    const ch = document.getElementById(t === 'voice' ? 'voice-chevron' : `${t}-chevron`);
-                    if (realDd && !realDd.classList.contains('hidden')) {
-                        realDd.classList.add('hidden');
-                        if (ch) ch.classList.remove('rotate-180');
-                    }
-                }
-            });
-        }
+        // Trigger Listeners
+        document.getElementById('source-lang-trigger').addEventListener('click', () => openSelectionModal('source'));
+        document.getElementById('target-lang-trigger').addEventListener('click', () => openSelectionModal('target'));
+        document.getElementById('voice-trigger').addEventListener('click', () => openSelectionModal('voice'));
 
-        // Initialize all searchable dropdowns
-        initSearchableSelect('source');
-        initSearchableSelect('target');
-        initVoiceSearchableSelect();
+        selectionModalClose.addEventListener('click', closeSelectionModal);
+        selectionModal.addEventListener('click', (e) => {
+            if (e.target === selectionModal) closeSelectionModal();
+        });
 
-        // Close dropdowns when clicking outside
-        document.addEventListener('click', () => {
-            closeAllDropdowns();
+        selectionSearchInput.addEventListener('input', (e) => {
+            renderSelectionItems(e.target.value);
         });
 
         const dropZone = document.getElementById('drop-zone');
