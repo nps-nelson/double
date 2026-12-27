@@ -44,7 +44,7 @@
         </div>
     </div>
 
-    <!-- Confirmation Modal (Actions sensibles) -->
+    <!-- Confirmation Modal -->
     <div id="confirmation-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl transform scale-95 transition-transform duration-200">
             <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 text-xl">
@@ -73,10 +73,9 @@
                 <span class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">Double<span class="text-brand-500">.ai</span></span>
             </div>
             <div class="flex items-center space-x-3">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-sm">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-sm">
                     <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="hidden sm:inline">Moteur IA v2.4 Actif</span>
-                    <span class="sm:hidden">v2.4 Actif</span>
+                    <span>Moteur IA v2.4 Actif</span>
                 </span>
             </div>
         </div>
@@ -135,78 +134,129 @@
                     </div>
                 </div>
 
-                <!-- Step 2: Language & Voice Settings -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
-                    <h2 class="text-base sm:text-lg font-semibold mb-4 flex items-center text-white">
+                <!-- Step 2: Language & Voice Visual Cards (No boring select lists!) -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-6">
+                    <h2 class="text-base sm:text-lg font-semibold flex items-center text-white">
                         <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">2</span>
-                        Paramètres de doublage
+                        Paramètres de doublage visuels
                     </h2>
 
-                    <div class="space-y-4">
-                        <!-- Source Lang -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue source (parlée)</label>
-                            <div class="relative">
-                                <select id="source-lang" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-brand-500 appearance-none cursor-pointer truncate pr-10">
-                                    <option value="auto">Détection automatique</option>
-                                    <option value="fr" selected>Français</option>
-                                    <option value="en">Anglais</option>
-                                    <option value="es">Espagnol</option>
-                                    <option value="de">Allemand</option>
-                                    <option value="ja">Japonais</option>
-                                </select>
-                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Target Lang -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue cible (doublage)</label>
-                            <div class="relative">
-                                <select id="target-lang" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-brand-500 appearance-none cursor-pointer truncate pr-10">
-                                    <option value="en" selected>Anglais (US)</option>
-                                    <option value="fr">Français</option>
-                                    <option value="es">Espagnol</option>
-                                    <option value="de">Allemand</option>
-                                    <option value="ja">Japonais</option>
-                                    <option value="zh">Chinois Mandarin</option>
-                                    <option value="ar">Arabe</option>
-                                </select>
-                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Voice Profile -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Profil vocal IA</label>
-                            <div class="relative">
-                                <select id="voice-profile" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-brand-500 appearance-none cursor-pointer truncate pr-10">
-                                    <option value="clone">Clonage vocal original (Timbre d'origine)</option>
-                                    <option value="narrator-m">Narrateur professionnel (Homme)</option>
-                                    <option value="narrator-f">Narratrice professionnelle (Femme)</option>
-                                    <option value="energetic">Voix jeune & dynamique</option>
-                                    <option value="deep">Voix grave & cinématique</option>
-                                </select>
-                                <div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">
-                                    <i class="fa-solid fa-chevron-down"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Lip sync checkbox -->
-                        <div class="pt-2">
-                            <label class="flex items-center space-x-3 cursor-pointer select-none bg-slate-950/40 p-3 rounded-xl border border-slate-800/80">
-                                <input type="checkbox" id="lip-sync" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-brand-500 accent-brand-600 shrink-0">
-                                <span class="text-xs sm:text-sm text-slate-300 font-medium">Synchronisation labiale automatique (Lip-Sync)</span>
-                            </label>
+                    <!-- Source Lang Cards -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Langue source (parlée)</label>
+                        <div class="grid grid-cols-3 gap-2" id="source-lang-grid">
+                            <button type="button" data-value="auto" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <i class="fa-solid fa-wand-magic text-brand-400"></i>
+                                <span>Auto</span>
+                            </button>
+                            <button type="button" data-value="fr" class="lang-src-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇫🇷</span>
+                                <span>Français</span>
+                            </button>
+                            <button type="button" data-value="en" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇬🇧</span>
+                                <span>Anglais</span>
+                            </button>
+                            <button type="button" data-value="es" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇪🇸</span>
+                                <span>Espagnol</span>
+                            </button>
+                            <button type="button" data-value="de" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇩🇪</span>
+                                <span>Allemand</span>
+                            </button>
+                            <button type="button" data-value="ja" class="lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇯🇵</span>
+                                <span>Japonais</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="mt-6">
+                    <!-- Target Lang Cards -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Langue cible (doublage)</label>
+                        <div class="grid grid-cols-3 gap-2" id="target-lang-grid">
+                            <button type="button" data-value="en" class="lang-tgt-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇺🇸</span>
+                                <span>Anglais US</span>
+                            </button>
+                            <button type="button" data-value="fr" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇫🇷</span>
+                                <span>Français</span>
+                            </button>
+                            <button type="button" data-value="es" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇪🇸</span>
+                                <span>Espagnol</span>
+                            </button>
+                            <button type="button" data-value="de" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇩🇪</span>
+                                <span>Allemand</span>
+                            </button>
+                            <button type="button" data-value="ja" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇯🇵</span>
+                                <span>Japonais</span>
+                            </button>
+                            <button type="button" data-value="zh" class="lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1">
+                                <span class="text-base">🇨🇳</span>
+                                <span>Mandarin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Voice Profile Cards -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Profil vocal IA</label>
+                        <div class="grid grid-cols-1 gap-2" id="voice-profile-grid">
+                            <button type="button" data-value="clone" class="voice-btn p-3 rounded-xl border border-brand-500 bg-brand-500/10 text-left text-xs font-medium transition-all flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-fingerprint"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-bold">Clonage vocal original</div>
+                                        <div class="text-[11px] text-slate-400">Conserve le timbre et les émotions exactes</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle-check text-brand-400 text-base"></i>
+                            </button>
+
+                            <button type="button" data-value="narrator-m" class="voice-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-left text-xs font-medium transition-all flex items-center justify-between hover:border-slate-600">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-bold">Narrateur Professionnel (Homme)</div>
+                                        <div class="text-[11px] text-slate-400">Voix chaleureuse et posée</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle text-slate-800 text-base"></i>
+                            </button>
+
+                            <button type="button" data-value="narrator-f" class="voice-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-left text-xs font-medium transition-all flex items-center justify-between hover:border-slate-600">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-user-graduate"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-bold">Narratrice Professionnelle (Femme)</div>
+                                        <div class="text-[11px] text-slate-400">Ton clair et engageant</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle text-slate-800 text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lip sync checkbox -->
+                    <div class="pt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer select-none bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+                            <input type="checkbox" id="lip-sync" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-brand-500 accent-brand-600 shrink-0">
+                            <span class="text-xs sm:text-sm text-slate-300 font-medium">Synchronisation labiale automatique (Lip-Sync)</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4">
                         <button id="start-dub-btn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center space-x-2 text-sm sm:text-base">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <span>Lancer le doublage IA</span>
@@ -328,7 +378,7 @@
             toast.classList.remove('translate-y-0', 'opacity-100');
         }
 
-        // Confirmation Modal Logic for Sensitive Actions
+        // Confirmation Modal Logic
         const confirmModal = document.getElementById('confirmation-modal');
         const confirmTitle = document.getElementById('confirm-title');
         const confirmDesc = document.getElementById('confirm-desc');
@@ -360,6 +410,52 @@
                 currentConfirmCallback();
             }
             hideConfirmation();
+        });
+
+        // Interactive Visual Card Selectors
+        let selectedSourceLang = 'fr';
+        let selectedTargetLang = 'en';
+        let selectedVoiceProfile = 'clone';
+
+        document.querySelectorAll('.lang-src-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lang-src-btn').forEach(b => {
+                    b.className = "lang-src-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1";
+                });
+                btn.className = "lang-src-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1";
+                selectedSourceLang = btn.getAttribute('data-value');
+                showToast("Langue source", `Sélectionnée : ${btn.querySelector('span:last-child').textContent}`, "info");
+            });
+        });
+
+        document.querySelectorAll('.lang-tgt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lang-tgt-btn').forEach(b => {
+                    b.className = "lang-tgt-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 text-xs font-medium hover:border-slate-600 transition-all flex flex-col items-center justify-center space-y-1";
+                });
+                btn.className = "lang-tgt-btn p-2.5 rounded-xl border border-brand-500 bg-brand-500/10 text-white text-xs font-medium shadow-sm transition-all flex flex-col items-center justify-center space-y-1";
+                selectedTargetLang = btn.getAttribute('data-value');
+                showToast("Langue cible", `Doublage vers : ${btn.querySelector('span:last-child').textContent}`, "success");
+            });
+        });
+
+        document.querySelectorAll('.voice-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.voice-btn').forEach(b => {
+                    b.className = "voice-btn p-3 rounded-xl border border-slate-800 bg-slate-950 text-left text-xs font-medium transition-all flex items-center justify-between hover:border-slate-600";
+                    const icon = b.querySelector('.fa-solid');
+                    if(icon) {
+                        icon.className = "fa-solid fa-circle text-slate-800 text-base";
+                    }
+                });
+                btn.className = "voice-btn p-3 rounded-xl border border-brand-500 bg-brand-500/10 text-left text-xs font-medium transition-all flex items-center justify-between";
+                const icon = btn.querySelector('.fa-solid.fa-circle, .fa-solid.fa-circle-check');
+                if(icon) {
+                    icon.className = "fa-solid fa-circle-check text-brand-400 text-base";
+                }
+                selectedVoiceProfile = btn.getAttribute('data-value');
+                showToast("Profil vocal", `Profil actif : ${btn.querySelector('.font-bold').textContent}`, "info");
+            });
         });
 
         const dropZone = document.getElementById('drop-zone');
@@ -407,7 +503,6 @@
             showToast("Vidéo importée", `Fichier "${file.name}" prêt.`);
         }
 
-        // Sensitive Action: Remove file with confirmation
         removeFileBtn.addEventListener('click', () => {
             showConfirmation(
                 "Supprimer la vidéo",
@@ -437,7 +532,6 @@
             showToast("Démo chargée", "BigBuckBunny_Demo.mp4 est prête.");
         });
 
-        // Tabs
         tabOriginal.addEventListener('click', () => {
             tabOriginal.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-white shadow-md";
             tabDubbed.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent text-slate-400 hover:text-white transition-colors";
@@ -450,7 +544,6 @@
             showToast("Mode Doublé", "Lecture de la version IA doublée.", "success");
         });
 
-        // Dubbing process simulation
         startDubBtn.addEventListener('click', () => {
             processingOverlay.classList.remove('hidden');
             processingOverlay.classList.add('flex');
@@ -459,8 +552,8 @@
             const steps = [
                 { title: "Extraction de la piste audio...", desc: "Séparation des voix et de la musique d'ambiance.", progress: 20 },
                 { title: "Transcription Neuronale (STT)...", desc: "Conversion de la parole en texte avec horodatage précis.", progress: 45 },
-                { title: "Traduction & Adaptation contextuelle...", desc: "Traduction intelligente vers la langue cible sélectionnée.", progress: 70 },
-                { title: "Clonage vocal & Synthèse (TTS)...", desc: "Génération de la nouvelle voix et synchronisation labiale...", progress: 95 },
+                { title: "Traduction & Adaptation contextuelle...", desc: `Traduction intelligente vers [${selectedTargetLang.toUpperCase()}]`, progress: 70 },
+                { title: "Clonage vocal & Synthèse (TTS)...", desc: `Application du profil [${selectedVoiceProfile}] et synchronisation labiale...`, progress: 95 },
                 { title: "Finalisation & Mixage audio...", desc: "Assemblage final de la vidéo doublée.", progress: 100 }
             ];
 
@@ -477,7 +570,7 @@
                     if (currentStep === 1) {
                         transcriptBox.innerHTML += `<p class="text-slate-300">[Transcription en cours...] Analyse des répliques.</p>`;
                     } else if (currentStep === 3) {
-                        transcriptBox.innerHTML += `<p class="text-brand-400">[Synthèse vocale] Application du profil vocal sélectionné.</p>`;
+                        transcriptBox.innerHTML += `<p class="text-brand-400">[Synthèse vocale] Génération audio validée.</p>`;
                     }
 
                     currentStep++;
@@ -494,7 +587,6 @@
             }, 800);
         });
 
-        // Sensitive Action: Reset with confirmation
         document.getElementById('reset-btn').addEventListener('click', () => {
             showConfirmation(
                 "Recommencer le projet",
