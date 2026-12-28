@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clean UI & Prompt Masterclass — Apple HIG Architecture</title>
+    <title>PromptVault — The Ultimate Clean UI & Architecture Prompt Library</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -33,183 +33,209 @@
         .apple-button { background-color: #0071e3; color: #ffffff; border-radius: 980px; font-weight: 500; transition: all 0.2s ease; }
         .apple-button:hover { background-color: #0077ed; transform: scale(1.01); }
         .code-block { background: #121214; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .search-input { background: #161617; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: white; transition: all 0.2s ease; }
+        .search-input:focus { outline: none; border-color: #0071e3; box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25); }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
 
     <!-- APPLE NAVIGATION BAR -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
-        <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between text-xs font-medium text-gray-300">
+        <div class="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
-                <i class="fa-brands fa-apple text-white text-base"></i>
-                <span class="text-white tracking-tight font-semibold">Clean UI Masterclass</span>
+                <i class="fa-solid fa-vault text-blue-400 text-base"></i>
+                <span class="text-white tracking-tight font-semibold">PromptVault Pro</span>
             </div>
             <div class="flex items-center space-x-6">
-                <a href="#prompts" class="hover:text-white transition-colors">Prompts IA</a>
-                <a href="#components" class="hover:text-white transition-colors">Composants</a>
-                <a href="#rules" class="hover:text-white transition-colors">Règles d'or</a>
+                <a href="#vault" class="hover:text-white transition-colors">Bibliothèque</a>
+                <a href="#features" class="hover:text-white transition-colors">Méthodologie</a>
                 <a href="https://github.com/nps-nelson/double" target="_blank" class="flex items-center space-x-1.5 text-blue-400 hover:text-blue-300 transition-colors">
                     <i class="fa-brands fa-github text-sm"></i>
-                    <span>Dépôt</span>
+                    <span>Dépôt GitHub</span>
                 </a>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <main class="max-w-5xl mx-auto px-6 pt-32 pb-20 space-y-20">
+    <main class="max-w-6xl mx-auto px-6 pt-32 pb-20 space-y-16">
         
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-xs font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                <span>Boîte à outils universelle pour Développeurs & Designers</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Bibliothèque d'ingénierie de prompt & architecture d'élite</span>
             </div>
             <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-                Zéro bavardage. Zéro interface bâclée. Le standard Apple HIG.
+                Chaque prompt résout un problème précis.
             </h1>
             <p class="text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Utilisez ces **Prompts Maîtres** avant de coder avec une IA ou pour réorganiser vos projets. Éliminez les listes déroulantes moches, les textes inutiles et les boutons mal alignés.
+                Fini les interfaces bâclées, les hallucinations d'IA et les bugs de mise en page. Copiez des prompts chirurgicaux conçus pour chaque obstacle technique.
             </p>
-            <div class="pt-2 flex items-center justify-center space-x-4">
-                <a href="#prompts" class="apple-button px-6 py-3 text-sm flex items-center space-x-2 shadow-lg shadow-blue-500/25">
-                    <span>Copier les Prompts IA</span>
-                    <i class="fa-solid fa-code text-xs"></i>
-                </a>
+
+            <!-- SEARCH BAR -->
+            <div class="max-w-xl mx-auto relative pt-4">
+                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un problème (ex: mobile, bug, listes, anti-hallucination)..." class="w-full pl-11 pr-4 py-3.5 text-sm search-input">
             </div>
         </section>
 
-        <!-- SECTION 1: PROMPTS MAÎTRES POUR IA -->
-        <section id="prompts" class="space-y-6">
-            <div class="space-y-1">
-                <h2 class="text-2xl font-semibold text-white tracking-tight">1. Prompts Maîtres pour IA (Copier & Coller)</h2>
-                <p class="text-sm text-appleGray">À donner à votre IA avant qu'elle ne code ou pour refondre une interface existante.</p>
-            </div>
+        <!-- CATEGORIES FILTER -->
+        <div class="flex flex-wrap items-center justify-center gap-2" id="categoryFilters">
+            <button onclick="filterCategory('all')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all">Tous (8)</button>
+            <button onclick="filterCategory('ai')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">IA & Garde-fous</button>
+            <button onclick="filterCategory('ui')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Design & UI/UX</button>
+            <button onclick="filterCategory('mobile')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Mobile & Responsive</button>
+            <button onclick="filterCategory('architecture')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Architecture & Sessions</button>
+        </div>
 
-            <div class="space-y-4">
-                <!-- Prompt Card 1 -->
-                <div class="apple-card p-6 space-y-4">
+        <!-- PROMPTS VAULT GRID -->
+        <section id="vault" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="promptGrid">
+
+                <!-- Prompt 1 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ai" data-keywords="anti hallucination badges emails invention IA">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-semibold">
-                                <i class="fa-solid fa-terminal"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-semibold text-white">Prompt de Cadrage UI (Anti-Bavardage & Apple HIG)</h3>
-                                <p class="text-xs text-appleGray">Empêche l'IA d'inventer du texte inutile ou des badges arbitraires.</p>
-                            </div>
-                        </div>
-                        <button onclick="copyPrompt('p1', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Garde-fou IA</span>
+                        <button onclick="copyPrompt('prompt1', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
-                    <div id="p1" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all">
-"Agis en tant qu'expert Senior en Design UI/UX formé aux Human Interface Guidelines (HIG) d'Apple. Pour toute création ou modification d'interface : 
-1. ZÉRO BAVARDAGE : Interdiction absolue d'écrire des paragraphes explicatifs ou des messages d'accueil inutiles. Le logiciel montre, il n'explique pas.
-2. DESIGN APPLE : Utilise un fond noir pur (#000000), des cartes texturées (#1d1d1f), des bordures fines (rgba(255,255,255,0.08)), et un flou de verre (backdrop-blur-xl).
-3. FORMES DE SÉLECTION : Pas de listes déroulantes natives (<select>) ni de menus brouillons. Utilise des modales centrées avec barre de recherche intégrée ou des listes groupées (Inset Grouped Lists).
-4. RIGEUR : Pas d'inventions de faux e-mails, pas de badges arbitraires, pas de boutons mal alignés."
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">1. Anti-Hallucination & Zéro Invention (Gardien de Code)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> L'IA qui invente des faux e-mails, des badges de version arbitraires ou des fonctionnalités non demandées.</p>
+                    </div>
+                    <div id="prompt1" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Règle absolue anti-hallucination : Interdiction formelle d'inventer des e-mails fictifs, des numéros de version arbitraires (ex: v2.4), des badges 'Pro' ou des fonctionnalités non explicitement listées dans le prompt initial. Code uniquement ce qui est demandé, avec une rigueur chirurgicale."
                     </div>
                 </div>
 
-                <!-- Prompt Card 2 -->
-                <div class="apple-card p-6 space-y-4">
+                <!-- Prompt 2 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="select listes déroulantes recherche modale">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm font-semibold">
-                                <i class="fa-solid fa-broom"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-semibold text-white">Prompt de Nettoyage & Refonte d'Interface Existant</h3>
-                                <p class="text-xs text-appleGray">Pour réorganiser proprement un projet existant sans mélanger les sessions.</p>
-                            </div>
-                        </div>
-                        <button onclick="copyPrompt('p2', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
+                        <button onclick="copyPrompt('prompt2', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
-                    <div id="p2" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all">
-"Analyse l'interface actuelle. Supprime immédiatement :
-- Tout ce qui ressemble à des doublons, des boutons inclinés ou des blocs de texte redondants.
-- Les mélanges d'écrans (chaque module / page doit être strictement séparé : éditeur, bibliothèque, réglages).
-- Les messages d'erreur agressifs ou les alertes natives du navigateur (alert/confirm). Remplace-les par des notifications Toast discrètes en haut à droite.
-Réorganise le layout en suivant une hiérarchie visuelle stricte inspirée d'iOS/macOS."
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">2. Remplacement des Listes Déroulantes par Modale de Recherche</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les menus `<select>` natifs encombrants et impossibles à personnaliser proprement sur mobile.</p>
+                    </div>
+                    <div id="prompt2" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Supprime toutes les listes déroulantes natives (<select>). Remplace-les par un déclencheur épuré qui ouvre au clic une modale centrée en plein écran avec une barre de recherche en temps réel, une liste scrollable propre et une gestion d'état fluide."
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- SECTION 2: COMPOSANTS HIG PRÊTS À L'EMPLOI -->
-        <section id="components" class="space-y-6">
-            <div class="space-y-1">
-                <h2 class="text-2xl font-semibold text-white tracking-tight">2. Composants HIG (Snippets HTML/Tailwind)</h2>
-                <p class="text-sm text-appleGray">Les briques de base indispensables pour vos projets web.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Snippet 1 -->
-                <div class="apple-card p-6 space-y-3">
+                <!-- Prompt 3 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="mobile" data-keywords="mobile responsive chevauchement écrans texte tronqué">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Inset Grouped List</span>
-                        <button onclick="copySnippet(this)" class="text-xs text-appleGray hover:text-white transition-colors">
-                            <i class="fa-regular fa-copy"></i> Copier
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Mobile & Responsive</span>
+                        <button onclick="copyPrompt('prompt3', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
                         </button>
                     </div>
-                    <div class="code-block p-4 text-[11px] text-gray-300 overflow-x-auto">
-&lt;div class="apple-card divide-y divide-white/5 text-sm"&gt;
-  &lt;div class="p-4 flex items-center justify-between hover:bg-white/[0.02]"&gt;
-    &lt;span class="text-white font-medium"&gt;Option 1&lt;/span&gt;
-    &lt;i class="fa-solid fa-chevron-right text-xs text-appleGray"&gt;&lt;/i&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">3. Élimination des Chevauchements & Textes Tronqués sur Mobile</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les éléments d'interface qui se superposent sur les petits écrans iPhone/Android.</p>
+                    </div>
+                    <div id="prompt3" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Vérifie et corrige le layout responsive : aucun texte ne doit se superposer, aucun bouton ne doit être tronqué. Utilise des paddings flexibles, des tailles de texte adaptatives (text-xs / text-sm md:text-base) et des conteneurs en grille ou flexbox stricts."
                     </div>
                 </div>
 
-                <!-- Snippet 2 -->
-                <div class="apple-card p-6 space-y-3">
+                <!-- Prompt 4 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="architecture" data-keywords="sessions mélange écrans bibliothèque réglages">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">État Vide (Empty State)</span>
-                        <button onclick="copySnippet(this)" class="text-xs text-appleGray hover:text-white transition-colors">
-                            <i class="fa-regular fa-copy"></i> Copier
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Architecture</span>
+                        <button onclick="copyPrompt('prompt4', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
                         </button>
                     </div>
-                    <div class="code-block p-4 text-[11px] text-gray-300 overflow-x-auto">
-&lt;div class="text-center py-16 space-y-3"&gt;
-  &lt;div class="w-12 h-12 rounded-full bg-white/5 mx-auto flex items-center justify-center text-appleGray"&gt;
-    &lt;i class="fa-solid fa-folder-open text-lg"&gt;&lt;/i&gt;
-  &lt;/div&gt;
-  &lt;p class="text-sm font-medium text-white"&gt;Aucun fichier&lt;/p&gt;
-  &lt;button class="apple-button px-4 py-2 text-xs"&gt;Ajouter&lt;/button&gt;
-&lt;/div&gt;
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">4. Séparation Étendue des Sessions (Écrans Indépendants)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Le désordre visuel où la bibliothèque, les réglages et l'éditeur sont mélangés sur un seul écran.</p>
+                    </div>
+                    <div id="prompt4" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Sépare strictement chaque module en fichiers ou vues dédiés (ex: index.html pour l'éditeur, bibliotheque.html pour les fichiers, settings.html pour les préférences). Aucun mélange de composants : chaque écran a un objectif unique et des limites étanches."
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- SECTION 3: RÈGLES D'OR DE L'ARCHITECTURE -->
-        <section id="rules" class="space-y-6">
-            <div class="space-y-1">
-                <h2 class="text-2xl font-semibold text-white tracking-tight">3. Règles d'Or de l'Architecture</h2>
-                <p class="text-sm text-appleGray">Les principes fondamentaux pour éviter tout désordre.</p>
-            </div>
+                <!-- Prompt 5 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="empty state états vides triadique">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
+                        <button onclick="copyPrompt('prompt5', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">5. Conception d'États Vides (Empty States) Chirurgicales</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les messages d'erreur ou blocs vides encombrés de longs paragraphes inutiles.</p>
+                    </div>
+                    <div id="prompt5" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Pour chaque écran vide ou sans données, applique la structure triadique stricte : 1 icône vectorielle fine, 1 titre court (ex: 'Aucun fichier'), et 1 seul bouton d'action principal bien mis en valeur. Zéro texte explicatif superflu."
+                    </div>
+                </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="apple-card p-6 space-y-3">
-                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">01</div>
-                    <h3 class="text-sm font-semibold text-white">Séparation Étendue</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">Une page = un rôle précis. Ne mélangez jamais les réglages, la bibliothèque et l'éditeur sur un même écran.</p>
+                <!-- Prompt 6 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ai" data-keywords="ux writing micro copy bavardage explications">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Garde-fou IA</span>
+                        <button onclick="copyPrompt('prompt6', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">6. Directive UX Writing : Suppression du Bavardage</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les phrases d'accueil infantilisantes et les textes de plus de 5 mots qui encombrent l'interface.</p>
+                    </div>
+                    <div id="prompt6" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Applique la règle du micro-copy absolu : le logiciel montre, il n'explique pas. Supprime tous les paragraphes d'accueil ou d'explication. Les libellés doivent faire 2 à 3 mots maximum et aller droit au but."
+                    </div>
                 </div>
-                <div class="apple-card p-6 space-y-3">
-                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">02</div>
-                    <h3 class="text-sm font-semibold text-white">Micro-Copy Rigoureux</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">Supprimez tous les textes de plus de 5 mots qui n'ont pas de rôle fonctionnel immédiat.</p>
+
+                <!-- Prompt 7 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="notifications toast alertes popups natifs android">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
+                        <button onclick="copyPrompt('prompt7', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">7. Remplacement des Pop-ups Natifs par des Toasts Fluides</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les alertes système moche (`alert()` ou `confirm()`) qui cassent l'expérience utilisateur.</p>
+                    </div>
+                    <div id="prompt7" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Interdis l'utilisation des alertes natives du navigateur (alert, confirm, prompt). Crée un système de notifications Toast sur mesure, animées, positionnées en haut à droite, qui s'affichent proprement et disparaissent automatiquement après 3 secondes."
+                    </div>
                 </div>
-                <div class="apple-card p-6 space-y-3">
-                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">03</div>
-                    <h3 class="text-sm font-semibold text-white">Feedback Immédiat</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">Chaque action utilisateur (copie, clic, sauvegarde) doit déclencher un retour visuel instantané.</p>
+
+                <!-- Prompt 8 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="architecture" data-keywords="readme git hub etoiles documentation professionnelle">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Architecture</span>
+                        <button onclick="copyPrompt('prompt8', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">8. Générateur de README Pro pour Maximiser les Étoiles GitHub</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les dépôts GitHub vides ou mal documentés qui n'attirent aucun développeur.</p>
+                    </div>
+                    <div id="prompt8" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+"Rédige un README.md de classe mondiale pour ce projet open source : bannières, badges de statut (GitHub Pages, Licence, Compteur d'étoiles), description percutante, tableau des fonctionnalités clés, guide de démarrage rapide et appel à l'action pour les contributions."
+                    </div>
                 </div>
+
             </div>
         </section>
 
@@ -217,11 +243,11 @@ Réorganise le layout en suivant une hiérarchie visuelle stricte inspirée d'iO
 
     <!-- FOOTER -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-2">
-        <p>Clean UI & Apple HIG Masterclass · Outil universel pour développeurs et designers.</p>
+        <p>PromptVault Pro · La bibliothèque universelle d'ingénierie de prompt & architecture d'interface.</p>
         <p>Dépôt GitHub : <a href="https://github.com/nps-nelson/double" target="_blank" class="text-blue-400 hover:underline">nps-nelson/double</a></p>
     </footer>
 
-    <!-- SCRIPT DE COPIE -->
+    <!-- INTERACTIVITY SCRIPT -->
     <script>
         function copyPrompt(id, btn) {
             const text = document.getElementById(id).innerText;
@@ -236,14 +262,36 @@ Réorganise le layout en suivant une hiérarchie visuelle stricte inspirée d'iO
             });
         }
 
-        function copySnippet(btn) {
-            const codeBlock = btn.closest('.apple-card').querySelector('.code-block').innerText;
-            navigator.clipboard.writeText(codeBlock).then(() => {
-                const originalHTML = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> Copié !';
-                setTimeout(() => {
-                    btn.innerHTML = originalHTML;
-                }, 2000);
+        function filterCategory(category) {
+            // Update active button styles
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all";
+            });
+            event.target.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all";
+
+            // Filter items
+            const items = document.querySelectorAll('.prompt-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function filterPrompts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.prompt-item');
+            
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const keywords = item.getAttribute('data-keywords').toLowerCase();
+                if (text.includes(query) || keywords.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
             });
         }
     </script>
