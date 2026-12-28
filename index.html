@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apple Design System & HIG Masterclass</title>
+    <title>Clean UI & Prompt Masterclass — Apple HIG Architecture</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -27,11 +27,12 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background-color: #000000; color: #f5f5f7; }
-        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(0, 0, 0, 0.8); }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(0, 0, 0, 0.85); }
         .apple-card { background: #1d1d1f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
         .apple-card:hover { border-color: rgba(255, 255, 255, 0.2); }
         .apple-button { background-color: #0071e3; color: #ffffff; border-radius: 980px; font-weight: 500; transition: all 0.2s ease; }
-        .apple-button:hover { background-color: #0077ed; transform: scale(1.02); }
+        .apple-button:hover { background-color: #0077ed; transform: scale(1.01); }
+        .code-block { background: #121214; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
@@ -41,14 +42,15 @@
         <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
                 <i class="fa-brands fa-apple text-white text-base"></i>
-                <span class="text-white tracking-tight font-semibold">Design Guidelines</span>
+                <span class="text-white tracking-tight font-semibold">Clean UI Masterclass</span>
             </div>
             <div class="flex items-center space-x-6">
-                <a href="#principles" class="hover:text-white transition-colors">Principes</a>
+                <a href="#prompts" class="hover:text-white transition-colors">Prompts IA</a>
                 <a href="#components" class="hover:text-white transition-colors">Composants</a>
+                <a href="#rules" class="hover:text-white transition-colors">Règles d'or</a>
                 <a href="https://github.com/nps-nelson/double" target="_blank" class="flex items-center space-x-1.5 text-blue-400 hover:text-blue-300 transition-colors">
                     <i class="fa-brands fa-github text-sm"></i>
-                    <span>Dépôt GitHub</span>
+                    <span>Dépôt</span>
                 </a>
             </div>
         </div>
@@ -60,100 +62,153 @@
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-xs font-medium">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                <span>Human Interface Guidelines · Standard de Perfection</span>
+                <span>Boîte à outils universelle pour Développeurs & Designers</span>
             </div>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-none">
-                La simplicité est l'suprême sophistication.
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                Zéro bavardage. Zéro interface bâclée. Le standard Apple HIG.
             </h1>
-            <p class="text-lg text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Inspiré directement des canons d'Apple : typographie irréprochable, espaces généreux, hiérarchie visuelle stricte et interfaces épurées sans aucun bruit parasite.
+            <p class="text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
+                Utilisez ces **Prompts Maîtres** avant de coder avec une IA ou pour réorganiser vos projets. Éliminez les listes déroulantes moches, les textes inutiles et les boutons mal alignés.
             </p>
-            <div class="pt-4 flex items-center justify-center space-x-4">
-                <a href="https://github.com/nps-nelson/double" target="_blank" class="apple-button px-6 py-3 text-sm flex items-center space-x-2 shadow-lg shadow-blue-500/20">
-                    <span>Explorer le code source</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
+            <div class="pt-2 flex items-center justify-center space-x-4">
+                <a href="#prompts" class="apple-button px-6 py-3 text-sm flex items-center space-x-2 shadow-lg shadow-blue-500/25">
+                    <span>Copier les Prompts IA</span>
+                    <i class="fa-solid fa-code text-xs"></i>
                 </a>
             </div>
         </section>
 
-        <!-- CORE PRINCIPLES (GRID) -->
-        <section id="principles" class="space-y-8">
-            <div class="space-y-2 text-center md:text-left">
-                <h2 class="text-2xl font-semibold text-white tracking-tight">Les 3 Piliers du Design Apple</h2>
-                <p class="text-sm text-appleGray">Fondations fondamentales de l'expérience utilisateur.</p>
+        <!-- SECTION 1: PROMPTS MAÎTRES POUR IA -->
+        <section id="prompts" class="space-y-6">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-white tracking-tight">1. Prompts Maîtres pour IA (Copier & Coller)</h2>
+                <p class="text-sm text-appleGray">À donner à votre IA avant qu'elle ne code ou pour refondre une interface existante.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="apple-card p-8 space-y-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 text-base font-semibold">
-                        <i class="fa-solid fa-eye"></i>
+            <div class="space-y-4">
+                <!-- Prompt Card 1 -->
+                <div class="apple-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 text-sm font-semibold">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Prompt de Cadrage UI (Anti-Bavardage & Apple HIG)</h3>
+                                <p class="text-xs text-appleGray">Empêche l'IA d'inventer du texte inutile ou des badges arbitraires.</p>
+                            </div>
+                        </div>
+                        <button onclick="copyPrompt('p1', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Clarté Visuelle</h3>
-                    <p class="text-sm text-appleGray leading-relaxed">Chaque élément a une raison d'être. Pas de fioriture, pas de texte inutile. Le contenu parle de lui-même.</p>
+                    <div id="p1" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all">
+"Agis en tant qu'expert Senior en Design UI/UX formé aux Human Interface Guidelines (HIG) d'Apple. Pour toute création ou modification d'interface : 
+1. ZÉRO BAVARDAGE : Interdiction absolue d'écrire des paragraphes explicatifs ou des messages d'accueil inutiles. Le logiciel montre, il n'explique pas.
+2. DESIGN APPLE : Utilise un fond noir pur (#000000), des cartes texturées (#1d1d1f), des bordures fines (rgba(255,255,255,0.08)), et un flou de verre (backdrop-blur-xl).
+3. FORMES DE SÉLECTION : Pas de listes déroulantes natives (<select>) ni de menus brouillons. Utilise des modales centrées avec barre de recherche intégrée ou des listes groupées (Inset Grouped Lists).
+4. RIGEUR : Pas d'inventions de faux e-mails, pas de badges arbitraires, pas de boutons mal alignés."
+                    </div>
                 </div>
-                <!-- Card 2 -->
-                <div class="apple-card p-8 space-y-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 text-base font-semibold">
-                        <i class="fa-solid fa-sliders"></i>
+
+                <!-- Prompt Card 2 -->
+                <div class="apple-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm font-semibold">
+                                <i class="fa-solid fa-broom"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-white">Prompt de Nettoyage & Refonte d'Interface Existant</h3>
+                                <p class="text-xs text-appleGray">Pour réorganiser proprement un projet existant sans mélanger les sessions.</p>
+                            </div>
+                        </div>
+                        <button onclick="copyPrompt('p2', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Déférence & Fluidité</h3>
-                    <p class="text-sm text-appleGray leading-relaxed">L'interface met en valeur le contenu sans jamais l'alourdir. Navigation fluide, modales élégantes et transitions douces.</p>
-                </div>
-                <!-- Card 3 -->
-                <div class="apple-card p-8 space-y-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 text-base font-semibold">
-                        <i class="fa-solid fa-layer-group"></i>
+                    <div id="p2" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all">
+"Analyse l'interface actuelle. Supprime immédiatement :
+- Tout ce qui ressemble à des doublons, des boutons inclinés ou des blocs de texte redondants.
+- Les mélanges d'écrans (chaque module / page doit être strictement séparé : éditeur, bibliothèque, réglages).
+- Les messages d'erreur agressifs ou les alertes natives du navigateur (alert/confirm). Remplace-les par des notifications Toast discrètes en haut à droite.
+Réorganise le layout en suivant une hiérarchie visuelle stricte inspirée d'iOS/macOS."
                     </div>
-                    <h3 class="text-lg font-semibold text-white">Profondeur & Hiérarchie</h3>
-                    <p class="text-sm text-appleGray leading-relaxed">Utilisation subtile de la lumière, des calques et des bordures pour guider naturellement le regard de l'utilisateur.</p>
                 </div>
             </div>
         </section>
 
-        <!-- INSET GROUPED LIST SHOWCASE -->
+        <!-- SECTION 2: COMPOSANTS HIG PRÊTS À L'EMPLOI -->
         <section id="components" class="space-y-6">
-            <div class="space-y-2 text-center md:text-left">
-                <h2 class="text-2xl font-semibold text-white tracking-tight">Listes Groupées (Inset Grouped)</h2>
-                <p class="text-sm text-appleGray">Le standard ergonomique incontournable d'iOS et macOS.</p>
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-white tracking-tight">2. Composants HIG (Snippets HTML/Tailwind)</h2>
+                <p class="text-sm text-appleGray">Les briques de base indispensables pour vos projets web.</p>
             </div>
 
-            <div class="apple-card max-w-2xl mx-auto md:mx-0 overflow-hidden divide-y divide-white/5 text-sm">
-                <div class="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors cursor-pointer">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center text-white text-xs">
-                            <i class="fa-solid fa-gear"></i>
-                        </div>
-                        <span class="font-medium text-white">Apparence du système</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Snippet 1 -->
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Inset Grouped List</span>
+                        <button onclick="copySnippet(this)" class="text-xs text-appleGray hover:text-white transition-colors">
+                            <i class="fa-regular fa-copy"></i> Copier
+                        </button>
                     </div>
-                    <span class="text-appleGray text-xs flex items-center space-x-1">
-                        <span>Automatique</span>
-                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
+                    <div class="code-block p-4 text-[11px] text-gray-300 overflow-x-auto">
+&lt;div class="apple-card divide-y divide-white/5 text-sm"&gt;
+  &lt;div class="p-4 flex items-center justify-between hover:bg-white/[0.02]"&gt;
+    &lt;span class="text-white font-medium"&gt;Option 1&lt;/span&gt;
+    &lt;i class="fa-solid fa-chevron-right text-xs text-appleGray"&gt;&lt;/i&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                    </div>
                 </div>
-                <div class="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors cursor-pointer">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-7 h-7 rounded-lg bg-emerald-500 flex items-center justify-center text-white text-xs">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <span class="font-medium text-white">Confidentialité & Sécurité</span>
+
+                <!-- Snippet 2 -->
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">État Vide (Empty State)</span>
+                        <button onclick="copySnippet(this)" class="text-xs text-appleGray hover:text-white transition-colors">
+                            <i class="fa-regular fa-copy"></i> Copier
+                        </button>
                     </div>
-                    <span class="text-appleGray text-xs flex items-center space-x-1">
-                        <span>Protégé</span>
-                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
+                    <div class="code-block p-4 text-[11px] text-gray-300 overflow-x-auto">
+&lt;div class="text-center py-16 space-y-3"&gt;
+  &lt;div class="w-12 h-12 rounded-full bg-white/5 mx-auto flex items-center justify-center text-appleGray"&gt;
+    &lt;i class="fa-solid fa-folder-open text-lg"&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  &lt;p class="text-sm font-medium text-white"&gt;Aucun fichier&lt;/p&gt;
+  &lt;button class="apple-button px-4 py-2 text-xs"&gt;Ajouter&lt;/button&gt;
+&lt;/div&gt;
+                    </div>
                 </div>
-                <div class="p-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors cursor-pointer">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-7 h-7 rounded-lg bg-purple-500 flex items-center justify-center text-white text-xs">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <span class="font-medium text-white">Architecture & Code</span>
-                    </div>
-                    <span class="text-appleGray text-xs flex items-center space-x-1">
-                        <span>v1.0.0</span>
-                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </span>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RÈGLES D'OR DE L'ARCHITECTURE -->
+        <section id="rules" class="space-y-6">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold text-white tracking-tight">3. Règles d'Or de l'Architecture</h2>
+                <p class="text-sm text-appleGray">Les principes fondamentaux pour éviter tout désordre.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="apple-card p-6 space-y-3">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">01</div>
+                    <h3 class="text-sm font-semibold text-white">Séparation Étendue</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">Une page = un rôle précis. Ne mélangez jamais les réglages, la bibliothèque et l'éditeur sur un même écran.</p>
+                </div>
+                <div class="apple-card p-6 space-y-3">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">02</div>
+                    <h3 class="text-sm font-semibold text-white">Micro-Copy Rigoureux</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">Supprimez tous les textes de plus de 5 mots qui n'ont pas de rôle fonctionnel immédiat.</p>
+                </div>
+                <div class="apple-card p-6 space-y-3">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 font-semibold text-sm">03</div>
+                    <h3 class="text-sm font-semibold text-white">Feedback Immédiat</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">Chaque action utilisateur (copie, clic, sauvegarde) doit déclencher un retour visuel instantané.</p>
                 </div>
             </div>
         </section>
@@ -162,9 +217,35 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-2">
-        <p>Apple Design System & HIG Masterclass · Inspiré par les Human Interface Guidelines.</p>
+        <p>Clean UI & Apple HIG Masterclass · Outil universel pour développeurs et designers.</p>
         <p>Dépôt GitHub : <a href="https://github.com/nps-nelson/double" target="_blank" class="text-blue-400 hover:underline">nps-nelson/double</a></p>
     </footer>
 
+    <!-- SCRIPT DE COPIE -->
+    <script>
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i><span class="text-emerald-400">Copié !</span>';
+                btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('border-emerald-500/50', 'bg-emerald-500/10');
+                }, 2000);
+            });
+        }
+
+        function copySnippet(btn) {
+            const codeBlock = btn.closest('.apple-card').querySelector('.code-block').innerText;
+            navigator.clipboard.writeText(codeBlock).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> Copié !';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
