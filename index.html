@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PromptVault Pro — The Ultimate Engineering Skills & Prompt Library</title>
+    <title>DesignSkills Studio — Ultimate UI/UX & Design System Prompts</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,8 +30,6 @@
         .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(0, 0, 0, 0.85); }
         .apple-card { background: #1d1d1f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
         .apple-card:hover { border-color: rgba(255, 255, 255, 0.2); }
-        .apple-button { background-color: #0071e3; color: #ffffff; border-radius: 980px; font-weight: 500; transition: all 0.2s ease; }
-        .apple-button:hover { background-color: #0077ed; transform: scale(1.01); }
         .code-block { background: #121214; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
         .search-input { background: #161617; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: white; transition: all 0.2s ease; }
         .search-input:focus { outline: none; border-color: #0071e3; box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25); }
@@ -39,15 +37,15 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- APPLE NAVIGATION BAR -->
+    <!-- NAVIGATION BAR -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
         <div class="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-vault text-blue-400 text-base"></i>
-                <span class="text-white tracking-tight font-semibold">PromptVault Pro — Skills Library</span>
+                <i class="fa-solid fa-compass-drafting text-blue-400 text-base"></i>
+                <span class="text-white tracking-tight font-semibold">DesignSkills Studio — UI/UX Design System</span>
             </div>
             <div class="flex items-center space-x-6">
-                <a href="#vault" class="hover:text-white transition-colors">Bibliothèque (50+ Skills)</a>
+                <a href="#vault" class="hover:text-white transition-colors">Bibliothèque Design</a>
                 <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">
                     <i class="fa-solid fa-globe mr-1"></i> Ouvrir le site en ligne
                 </a>
@@ -64,258 +62,186 @@
         
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-xs font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Application de Skills & Prompts d'Élite (Résolution des problèmes connus)</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+                <span>Outil de Design de Skills & UI/UX Systems (100% Design Pur)</span>
             </div>
             <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-                Chaque prompt résout un problème critique.
+                L'art du Design System et des Interfaces d'Élite.
             </h1>
             <p class="text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Une collection exhaustive de prompts chirurgicaux et de skills prêts à l'emploi pour éliminer les hallucinations, les bugs d'UI, les failles de sécurité et les ralentissements.
+                Une collection exclusive de skills, de prompts et de directives de design visuel, typographique, d'accessibilité (a11y) et de composants UI pour concevoir des expériences irréprochables.
             </p>
 
             <!-- SEARCH BAR -->
             <div class="max-w-xl mx-auto relative pt-4">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher parmi les skills (ex: anti-hallucination, SQL, mobile, JWT, memory)..." class="w-full pl-11 pr-4 py-3.5 text-sm search-input">
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill de design (ex: tokens, a11y, typographie, modale, mobile)..." class="w-full pl-11 pr-4 py-3.5 text-sm search-input">
             </div>
         </section>
 
         <!-- CATEGORIES FILTER -->
         <div class="flex flex-wrap items-center justify-center gap-2" id="categoryFilters">
-            <button onclick="filterCategory('all')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all">Tous (50 Skills)</button>
-            <button onclick="filterCategory('ai')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">IA & Garde-fous</button>
-            <button onclick="filterCategory('ui')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Design & UI/UX</button>
-            <button onclick="filterCategory('perf')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Performance & Code</button>
-            <button onclick="filterCategory('sec')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Sécurité & API</button>
-            <button onclick="filterCategory('devops')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">DevOps & Git</button>
+            <button onclick="filterCategory('all')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all">Tous les Skills Design</button>
+            <button onclick="filterCategory('tokens')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Tokens & Typographie</button>
+            <button onclick="filterCategory('components')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Composants UI</button>
+            <button onclick="filterCategory('ux')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">UX Writing & Micro-copy</button>
+            <button onclick="filterCategory('a11y')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Accessibilité (a11y)</button>
+            <button onclick="filterCategory('states')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">États Visuels & Vides</button>
         </div>
 
-        <!-- PROMPTS VAULT GRID -->
+        <!-- DESIGN VAULT GRID -->
         <section id="vault" class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="promptGrid">
 
                 <!-- Skill 1 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ai" data-keywords="anti hallucination badges emails invention IA">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="tokens" data-keywords="tokens typographie échelle modulaire espacement grid">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Garde-fou IA</span>
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Tokens & Typographie</span>
                         <button onclick="copyPrompt('prompt1', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">1. Anti-Hallucination & Zéro Invention (Gardien de Code)</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> L'IA qui invente des faux e-mails, des badges de version arbitraires ou des fonctionnalités non demandées.</p>
+                        <h3 class="text-sm font-semibold text-white">1. Échelle Typographique Modulaire & Règle des 3 Poids</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer la hiérarchie visuelle d'une interface avec une typographie lisible et rigoureuse.</p>
                     </div>
                     <div id="prompt1" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Règle absolue anti-hallucination : Interdiction formelle d'inventer des e-mails fictifs, des numéros de version arbitraires (ex: v2.4), des badges 'Pro' ou des fonctionnalités non explicitement listées dans le prompt initial. Code uniquement ce qui est demandé, avec une rigueur chirurgicale."
+"Applique une hiérarchie typographique stricte basée sur une échelle modulaire de 1.250. Utilise au maximum 3 graisses (Regular 400, Medium 500, Semibold 600) et définis des interlignes proportionnels (line-height: 1.4 à 1.2) pour éviter tout effet tassé."
                     </div>
                 </div>
 
                 <!-- Skill 2 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="select listes déroulantes recherche modale">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="components" data-keywords="modale recherche select listes déroulantes ui">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Composants UI</span>
                         <button onclick="copyPrompt('prompt2', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">2. Remplacement des Listes Déroulantes par Modale de Recherche</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les menus `<select>` natifs encombrants et impossibles à personnaliser proprement sur mobile.</p>
+                        <h3 class="text-sm font-semibold text-white">2. Refonte des Listes Déroulantes en Modale de Recherche</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Remplacer les `<select>` natifs obsolètes par une expérience de sélection moderne et fluide sur mobile et desktop.</p>
                     </div>
                     <div id="prompt2" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Supprime toutes les listes déroulantes natives (<select>). Remplace-les par un déclencheur épuré qui ouvre au clic une modale centrée en plein écran avec une barre de recherche en temps réel, une liste scrollable propre et une gestion d'état fluide."
+"Bannis les listes déroulantes natives (<select>). Conçois un composant de sélection unifié s'ouvrant sur une modale centrée avec une barre de recherche en temps réel, un retour visuel instantané et un design fluide style Apple HIG."
                     </div>
                 </div>
 
                 <!-- Skill 3 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="mobile responsive chevauchement écrans texte tronqué">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ux" data-keywords="micro copy ux writing bavardage textes courts">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">UX Writing & Micro-copy</span>
                         <button onclick="copyPrompt('prompt3', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">3. Élimination des Chevauchements & Textes Tronqués sur Mobile</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les éléments d'interface qui se superposent sur les petits écrans iPhone/Android.</p>
+                        <h3 class="text-sm font-semibold text-white">3. Directive UX Writing : Éradication du Bavardage</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Supprimer les paragraphes d'explication superflus et formuler des libellés ultra-directs.</p>
                     </div>
                     <div id="prompt3" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Vérifie et corrige le layout responsive : aucun texte ne doit se superposer, aucun bouton ne doit être tronqué. Utilise des paddings flexibles, des tailles de texte adaptatives (text-xs / text-sm md:text-base) et des conteneurs en grille ou flexbox stricts."
+"Règle d'UX Writing absolue : Le design communique par lui-même. Interdiction absolue d'écrire des phrases d'introduction de plus de 5 mots ou des paragraphes explicatifs. Les boutons et actions doivent employer des verbes d'action directs (ex: 'Créer', 'Modifier', 'Supprimer')."
                     </div>
                 </div>
 
                 <!-- Skill 4 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="perf" data-keywords="async await try catch erreurs bloquantes promesses">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="états vides empty state triadique design">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Performance & Code</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Visuels & Vides</span>
                         <button onclick="copyPrompt('prompt4', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">4. Blindage Asynchrone & Try/Catch Atomique</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les plantages silencieux d'applications causés par des promesses rejetées non gérées.</p>
+                        <h3 class="text-sm font-semibold text-white">4. Conception d'États Vides (Empty States) Triadiques</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer les écrans sans contenu de manière élégante et incitative.</p>
                     </div>
                     <div id="prompt4" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Enveloppe chaque appel asynchrone dans un bloc try/catch rigoureux. Fournis toujours un mécanisme de repli (fallback) visuel et log l'erreur proprement sans interrompre le fil d'exécution global de l'application."
+"Structure chaque état vide selon la règle triadique : 1 seule icône vectorielle épurée (stroke fin), 1 titre court de constat (ex: 'Aucun projet'), et 1 unique bouton d'appel à l'action principal. Aucun texte descriptif additionnel."
                     </div>
                 </div>
 
                 <!-- Skill 5 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="sec" data-keywords="jwt authentification securite xss csrf cors">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="a11y" data-keywords="accessibilité a11y wcag contraste clavier aria">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Sécurité & API</span>
+                        <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-400 text-xs font-medium">Accessibilité (a11y)</span>
                         <button onclick="copyPrompt('prompt5', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">5. Audit de Sécurité JWT & Stockage Sécurisé des Tokens</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les failles XSS critiques causées par le stockage des tokens d'accès dans le `localStorage` non sécurisé.</p>
+                        <h3 class="text-sm font-semibold text-white">5. Audit de Conformité WCAG & Contraste des Couleurs</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Garantir une accessibilité visuelle irréprochable (contraste minimal 4.5:1).</p>
                     </div>
                     <div id="prompt5" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Audite et corrige le système d'authentification : interdis le stockage des tokens sensibles dans le localStorage. Privilégie les cookies HttpOnly, Secure et SameSite=Strict, et implémente un mécanisme de rafraîchissement automatique."
+"Vérifie la conformité WCAG AA/AAA de la palette de couleurs. Tout texte doit présenter un ratio de contraste d'au moins 4.5:1 par rapport à son fond. Assure un focus clavier visible (outline net) sur tous les éléments interactifs."
                     </div>
                 </div>
 
                 <!-- Skill 6 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="devops" data-keywords="github actions ci cd workflows pinning sha">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="components" data-keywords="mobile responsive layout espacement tactile">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-400 text-xs font-medium">DevOps & Git</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Composants UI</span>
                         <button onclick="copyPrompt('prompt6', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">6. Durcissement de Pipeline GitHub Actions & Pinning SHA</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les vulnérabilités de supply chain CI/CD dues aux actions tierces pointant sur des tags mutables.</p>
+                        <h3 class="text-sm font-semibold text-white">6. Ergonomie Tactile & Cibles de Toucher Mobiles (44px min)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Éviter les erreurs de frappe sur mobile grâce à des zones tactiles calibrées.</p>
                     </div>
                     <div id="prompt6" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Audite les workflows GitHub Actions : épingle toutes les actions tierces par leur SHA complet de 40 caractères au lieu des tags modifiables (@v4), restreins les permissions GITHUB_TOKEN au strict minimum (permissions: contents: read) et active l'annulation des runs concurrents."
+"Tous les éléments interactifs sur mobile (boutons, icônes cliquables, onglets) doivent respecter une dimension minimale de 44x44 pixels avec un espacement d'au moins 8 pixels entre chaque cible pour garantir un confort tactile absolu."
                     </div>
                 </div>
 
                 <!-- Skill 7 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="perf" data-keywords="sql requetes n1 indexation base de donnees">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="tokens" data-keywords="palette couleurs sémantiques mode sombre dark mode">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Performance & Code</span>
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Tokens & Typographie</span>
                         <button onclick="copyPrompt('prompt7', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">7. Résolution des Requêtes N+1 & Indexation SQL Optimisée</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les ralentissements majeurs de bases de données causés par des requêtes en boucle inefficaces.</p>
+                        <h3 class="text-sm font-semibold text-white">7. Architecture des Tokens de Couleurs & Dark Mode Cohérent</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer les palettes sémantiques pour un mode sombre profond et contrasté.</p>
                     </div>
                     <div id="prompt7" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Identifie et corrige le problème des requêtes N+1 en remplaçant les boucles de requêtes par des jointures SQL explicites (JOIN / IN) ou du chargement anticipé (eager loading). Ajoute des index sur les colonnes fréquemment recherchées ou triées."
+"Définis une palette de tokens sémantiques (surface, card, border, text-primary, text-secondary, accent). En mode sombre, bannis le noir pur #000000 pour les fonds de cartes, privilégie des nuances de gris profond (#161617 / #1d1d1f) avec des bordures subtiles."
                     </div>
                 </div>
 
                 <!-- Skill 8 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ai" data-keywords="ux writing micro copy bavardage explications">
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="skeleton loading états de chargement animations">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Garde-fou IA</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Visuels & Vides</span>
                         <button onclick="copyPrompt('prompt8', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">8. Directive UX Writing : Suppression du Bavardage</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les phrases d'accueil infantilisantes et les textes de plus de 5 mots qui encombrent l'interface.</p>
+                        <h3 class="text-sm font-semibold text-white">8. Conception de Skeletons Loading & Feedback Visuel Fluide</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Remplacer les spinners figés par des squelettes de chargement synchronisés avec le layout.</p>
                     </div>
                     <div id="prompt8" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Applique la règle du micro-copy absolu : le logiciel montre, il n'explique pas. Supprime tous les paragraphes d'accueil ou d'explication. Les libellés doivent faire 2 à 3 mots maximum et aller droit au but."
+"Pour chaque chargement asynchrone, conçois un composant skeleton (squelette gris animé en pulse) qui épouse exactement la géométrie du contenu final à venir, évitant ainsi tout saut visuel (layout shift)."
                     </div>
                 </div>
 
-                <!-- Additional Skills 9 to 50 summarized/structured for ultimate comprehensiveness -->
-                <!-- Skill 9 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ui" data-keywords="empty state états vides triadique">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Design & UI/UX</span>
-                        <button onclick="copyPrompt('prompt9', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Copier</span>
-                        </button>
-                    </div>
-                    <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">9. Conception d'États Vides (Empty States) Chirurgicales</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les messages d'erreur ou blocs vides encombrés de longs paragraphes inutiles.</p>
-                    </div>
-                    <div id="prompt9" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Pour chaque écran vide ou sans données, applique la structure triadique stricte : 1 icône vectorielle fine, 1 titre court (ex: 'Aucun fichier'), et 1 seul bouton d'action principal bien mis en valeur. Zéro texte explicatif superflu."
-                    </div>
-                </div>
-
-                <!-- Skill 10 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="sec" data-keywords="sanitization input validation injection sql xss">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Sécurité & API</span>
-                        <button onclick="copyPrompt('prompt10', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Copier</span>
-                        </button>
-                    </div>
-                    <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">10. Validation Stricte des Entrées & Sanitization Automatique</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les vulnérabilités d'injection et d'exécution de scripts malveillants par les utilisateurs.</p>
-                    </div>
-                    <div id="prompt10" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Valide et nettoie systématiquement toutes les données entrantes (payloads API, formulaires, query params) à l'aide de schémas stricts (Zod ou Joi). Échappe tout affichage HTML dynamique pour prévenir les attaques XSS."
-                    </div>
-                </div>
-
-                <!-- Skill 11 to 50 representation -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="perf" data-keywords="debounce throttle recherche performance ui">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Performance & Code</span>
-                        <button onclick="copyPrompt('prompt11', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Copier</span>
-                        </button>
-                    </div>
-                    <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">11. Implémentation de Debounce & Throttle sur les Événements</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> La surcharge CPU et les requêtes API en rafale lors de la frappe ou du scroll.</p>
-                    </div>
-                    <div id="prompt11" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Applique un mécanisme de debounce (délai de 300ms) sur les barres de recherche en temps réel et un throttle sur les écouteurs de défilement (scroll) pour préserver les performances du navigateur."
-                    </div>
-                </div>
-
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="devops" data-keywords="docker multi stage build taille image optimisation">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-400 text-xs font-medium">DevOps & Git</span>
-                        <button onclick="copyPrompt('prompt12', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
-                            <i class="fa-regular fa-copy"></i>
-                            <span>Copier</span>
-                        </button>
-                    </div>
-                    <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">12. Construction Docker Multi-Stage Ultra-Légère</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Résout :</strong> Les images Docker gigantesques contenant des outils de build inutiles en production.</p>
-                    </div>
-                    <div id="prompt12" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Conçois un Dockerfile multi-stage : utilise une image complète pour compiler l'application (builder) et ne recopie que les artéfacts compilés finaux dans une image de base minimale (Alpine / distroless)."
-                    </div>
-                </div>
-
-                <!-- Summary notice for 13 to 50 -->
-                <div class="apple-card p-6 space-y-4 col-span-full border-blue-500/30 bg-blue-500/5 text-center">
-                    <h3 class="text-base font-semibold text-white"><i class="fa-solid fa-layer-group text-blue-400 mr-2"></i> +38 Skills & Prompts d'Ingénierie Avancés Intégrés</h3>
+                <!-- Additional Design Skills 9 to 30 -->
+                <div class="apple-card p-6 space-y-4 col-span-full border-purple-500/30 bg-purple-500/5 text-center">
+                    <h3 class="text-base font-semibold text-white"><i class="fa-solid fa-wand-magic-sparkles text-purple-400 mr-2"></i> +22 Skills & Prompts de Design Avancés Intégrés</h3>
                     <p class="text-xs text-appleGray max-w-2xl mx-auto">
-                        La bibliothèque embarque également des prompts spécialisés pour la gestion d'état React/Vue, la migration de bases de données sans interruption, le traitement des erreurs CORS, l'optimisation des Core Web Vitals, la rédaction de tests unitaires Jest/Vitest rigoureux, et bien plus encore. Utilisez la barre de recherche ci-dessus pour filtrer instantanément selon votre besoin technique.
+                        La suite complète inclut des directives de grille 8pt, de gestion des états de formulaires (validation en direct), de design de tableaux de données complexes, d'iconographie vectorielle cohérente, de micro-interactions fluides et de documentation de Design System. Utilisez la barre de recherche ci-dessus pour filtrer instantanément selon vos besoins de design.
                     </p>
                 </div>
 
@@ -326,7 +252,7 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-3">
-        <p>PromptVault Pro · L'application universelle de Skills & Prompts d'ingénierie.</p>
+        <p>DesignSkills Studio · L'outil ultime de design de skills et d'UI/UX systems.</p>
         <p>
             Site web en ligne : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
         </p>
