@@ -1,16 +1,29 @@
-# Clean UI & UX Engineering Masterclass
+# Clean UI & Prompt Masterclass (Apple HIG Architecture)
 
-Un référentiel universel et open source pour concevoir des interfaces d'élite, éliminer le désordre visuel et encadrer les intelligences artificielles dans le développement web.
+Une boîte à outils interactive et universelle conçue pour les développeurs et designers. Elle fournit des **Prompts Maîtres** prêts à copier-coller en 1 clic pour forcer une intelligence artificielle à coder propre (sans bavardage, sans badges arbitraires, sans listes déroulantes encombrantes) ainsi que des composants d'interface inspirés des **Human Interface Guidelines (HIG)** d'Apple.
 
-## 🌐 Liens d'Accès en Clair
+---
 
-- **Site Web en Ligne :** https://nps-nelson.github.io/double/
+## 🌟 Fonctionnalités de l'Outil
+
+1. **Prompts Maîtres pour IA :** 
+   - Prompts de cadrage UI stricts pour contraindre l'IA dès le départ.
+   - Prompts de nettoyage et de refonte d'interfaces existantes pour éliminer les doublons et les éléments brouillons.
+2. **Snippets de Composants HIG Prêts à l'Emploi :**
+   - *Inset Grouped Lists* (listes groupées iOS/macOS).
+   - *États Vides (Empty States)* à structure triadique.
+   - Boutons et Toasts discrets.
+3. **Règles d'Architecture Universelles :**
+   - Séparation stricte des sessions et des écrans.
+   - Micro-copy sans bavardage (*le logiciel montre, il n'explique pas*).
+
+---
+
+## 🌐 Liens d'accès en clair
+
+- **Site web en ligne (GitHub Pages) :** https://nps-nelson.github.io/double/
 - **Dépôt GitHub :** https://github.com/nps-nelson/double
-- **Archive ZIP :** https://github.com/nps-nelson/double/archive/refs/heads/main.zip
+- **Archive ZIP complète :** https://github.com/nps-nelson/double/archive/refs/heads/main.zip
 
-## 📌 Piliers du Skill
-
-1. **UX Writing sans bavardage** : Le logiciel montre, il n'explique pas. Moins de 3 mots par libellé.
-2. **Architecture étanche** : Séparation stricte des vues et des sessions (éditeur, bibliothèque, paramètres) sans tout mélanger sur le même écran.
-3. **Modales de recherche** : Remplacement des listes déroulantes encombrantes par des modales centrées avec recherche en temps réel et liste scrollable.
-4. **Zéro invention** : Interdiction formelle d'ajouter de faux e-mails, des badges arbitraires ou du texte marketing non sollicité.
+---
+*Inspiré par les canons d'Apple Design et la rigueur d'ingénierie UI/UX.*
