@@ -1,10 +1,9 @@
-# Double Studio — L'Application de Référence en Doublage & Traduction Audiovisuelle
+# DesignSkills Studio — Bibliothèque de Skills & Instructions UX/UI pour Projets Utilisateurs
 
 [![GitHub Pages](https://img.shields.io/badge/status-online-success.svg)](https://nps-nelson.github.io/double/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Empirical Study](https://img.shields.io/badge/Study-319.57h%20%2F%2054%20Productions-blue)](https://nps-nelson.github.io/double/)
 
-**Double Studio** est l'application interactive de référence dédiée au **doublage, à l'adaptation de dialogues et à la traduction audiovisuelle**. Elle synthétise les enseignements d'une étude empirique de **319,57 heures de vidéo issues de 54 productions professionnelles** pour guider adaptateurs, traducteurs et directeurs artistiques.
+**DesignSkills Studio** est l'application interactive de référence dédiée aux **skills de design, aux instructions UX/UI et aux Design Systems** pour concevoir des projets utilisateurs d'élite. Ce dépôt regroupe de vraies instructions actionnables pour structurer les interfaces, éliminer le désordre visuel et garantir une ergonomie irréprochable sur Android et bureau.
 
 ---
 
@@ -14,18 +13,18 @@
   https://nps-nelson.github.io/double/
 
 - **Dépôt GitHub source :** 
-  https://github.com/nps-nelson.github.io/double (ou https://github.com/nps-nelson/double)
+  https://github.com/nps-nelson/double
 
 ---
 
-## 💎 Les 6 Principes Fondamentaux (Par Ordre de Priorité)
+## 💎 Les Piliers du Design System & Instructions UX
 
-1. **Une voix naturelle et une bonne traduction d’abord** : Ce critère compte davantage que la longueur en caractères et la synchro des lèvres, qu'on met souvent en avant à tort.
-2. **Comprendre avant de traduire** : Qui parle, à qui, dans quelle situation. Une réplique mal entendue est signalée, pas devinée.
-3. **Traduire l’intention, pas les mots** : « Well, well, well » devient « Tiens, tiens, tiens » au lieu d'une traduction littérale rigide.
-4. **Respecter le temps de parole, avec souplesse** : Commencer et finir avec le personnage, sans déformer la voix ni le sens.
-5. **Garder le jeu** : Émotion, insistance, hésitations utiles et même voix pour le même personnage.
-6. **Soigner les lèvres surtout en gros plan** : Moins critique quand la bouche est peu visible à l'écran.
+1. **UX Writing & Micro-copy** : Zéro bavardage. Le logiciel montre, il n'explique pas. Les libellés d'action font moins de 3 mots.
+2. **Tokens & Typographie** : Hiérarchie typographique stricte ('SF Pro Display'), couleurs cohérentes via variables CSS et contrastes WCAG AAA.
+3. **Composants & Modales** : Remplacement des `<select>` natifs par des modales de recherche fluides et cibles tactiles de 44px minimum.
+4. **États Vides Triadiques (Empty States)** : Structure invariable (Icône discrète + Titre court + Action unique).
+5. **Architecture de l'Information** : Tâche principale accessible en 2 actions maximum (recherche et copie instantanée).
+6. **Accessibilité & Clavier (A11y)** : Focus outlines nets et navigation entièrement clavier validée.
 
 ---
-*Conçu pour les adaptateurs, traducteurs et professionnels de l'audiovisuel exigeants.*
+*Conçu pour les designers, développeurs et porteurs de projets utilisateurs exigeants.*
