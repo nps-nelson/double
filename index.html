@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Clean AI & Interface Manifesto — Guide Ultime pour Développeurs</title>
+    <title>The Ultimate AI & UI Engineering Manifesto</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,180 +11,157 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            900: '#4c1d95',
-                        }
+                        darkBg: '#0a0a0c',
+                        cardBg: '#121216',
+                        borderSubtle: '#22222a'
                     }
                 }
             }
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white antialiased overflow-x-hidden">
+<body class="bg-darkBg text-gray-100 min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-200">
 
-    <!-- Header -->
-    <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-xl sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-darkBg/80 border-b border-borderSubtle">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
-                    <i class="fa-solid fa-book-open-reader text-white text-base sm:text-lg"></i>
+                <div class="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 font-bold text-sm">
+                    <i class="fa-solid fa-code"></i>
                 </div>
-                <div>
-                    <span class="text-base sm:text-lg font-bold tracking-tight text-white">CleanUI<span class="text-brand-500">.manifesto</span></span>
-                </div>
+                <span class="font-semibold tracking-tight text-white">AI & UI Manifesto</span>
             </div>
-            <div class="flex items-center space-x-3">
-                <a href="https://github.com/nps-nelson/double" target="_blank" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors flex items-center space-x-2 shadow-lg shadow-brand-500/20">
-                    <i class="fa-brands fa-github text-base"></i>
-                    <span>Voir le dépôt</span>
+            <div class="flex items-center space-x-4">
+                <span class="text-xs px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-medium">Standard v3.5 (Universel)</span>
+                <a href="https://github.com/nps-nelson/double" target="_blank" class="text-xs px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-medium transition-colors border border-gray-700 flex items-center space-x-1.5">
+                    <i class="fa-brands fa-github text-sm"></i>
+                    <span>GitHub</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
-        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold mb-6">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span>Le Guide Définitif pour Développeurs & Architectes IA</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            En finir avec les interfaces brouillonnes, lourdes et mal conçues.
-        </h1>
-        <p class="text-slate-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-            Ce manifeste rassemble les règles d'or absolues, les principes d'UX Writing et l'architecture logicielle indispensable pour concevoir des applications web et des outils IA dignes des plus grands standards mondiaux (Apple, Stripe, Vercel, OpenAI).
-        </p>
-    </section>
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-12">
 
-    <!-- Main Content / Rules Grid -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-12">
-        
-        <!-- Pillar 1 -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="flex items-start space-x-4 sm:space-x-6">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
-                    01
-                </div>
-                <div class="space-y-4 flex-1">
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">L'UX Writing : Le Zéro Bavardage</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Les applications amateurs polluent leurs écrans avec des paragraphes explicatifs inutiles et infantilisants (<span class="text-red-400">"Bienvenue dans votre bibliothèque, ici vous trouverez tous vos fichiers en toute sécurité..."</span>).
-                    </p>
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
-                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-check mr-2"></i> Règle d'or Pro
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-300">
-                            <strong>Le logiciel montre, il n'explique pas.</strong> Un titre clair ("Bibliothèque", "Paramètres") se suffit à lui-même. Le micro-copy doit faire 2 ou 3 mots maximum, être ultra-précis, et aller droit au but sans bavardage.
-                        </p>
+        <!-- HERO SECTION -->
+        <section class="space-y-4">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Guide Universel pour Développeurs & Prompts IA</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                Le Manifeste Ultime des Interfaces Pro et des Prompts IA
+            </h1>
+            <p class="text-lg text-gray-400 max-w-3xl leading-relaxed">
+                Conçu pour s'appliquer à <strong>n'importe quel projet</strong> (SaaS, application web, outil IA). Ce guide élimine définitivement les interfaces brouillonnes, les textes superflus, les inventions de données (e-mails fictifs, badges aléatoires) et le mélange des écrans.
+            </p>
+        </section>
+
+        <!-- SECTION 1 : LES REGLES D'OR DE L'UI/UX -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-semibold text-white tracking-tight flex items-center space-x-2">
+                <span class="text-rose-500">01.</span>
+                <span>Règles d'Or pour n'importe quel projet</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-cardBg border border-borderSubtle rounded-xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-comment-slash"></i>
                     </div>
+                    <h3 class="font-semibold text-white">Zéro Bavardage (UX Writing)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Le logiciel montre, il n'explique pas. Pas de paragraphes infantilisants dans les bibliothèques ou les paramètres. Le micro-copy fait 2 ou 3 mots.</p>
+                </div>
+                <div class="bg-cardBg border border-borderSubtle rounded-xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">Architecture Étanche</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Séparation stricte des sessions. Jamais de réglages techniques mélangés avec l'éditeur principal ou la bibliothèque de fichiers.</p>
+                </div>
+                <div class="bg-cardBg border border-borderSubtle rounded-xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="font-semibold text-white">États Vides Chirurgicaux</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Structure triadique fixe : une icône épurée, un titre neutre court, et un unique bouton d'action principal bien aligné.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Pillar 2 -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="flex items-start space-x-4 sm:space-x-6">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
-                    02
-                </div>
-                <div class="space-y-4 flex-1">
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">Architecture & Séparation Stricte par Session</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Mélanger des fichiers média, des réglages audio et des paramètres de compte sur un seul et même écran crée un désordre visuel insupportable.
-                    </p>
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
-                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-check mr-2"></i> Organisation Modulaire
+        <!-- SECTION 2 : PROMPTS COPIABLES POUR L'IA -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-semibold text-white tracking-tight flex items-center space-x-2">
+                <span class="text-rose-500">02.</span>
+                <span>Prompts Maîtres & Réponses Attendues (Copiez-collez)</span>
+            </h2>
+            <p class="text-sm text-gray-400">Utilisez ces prompts exacts dans vos conversations avec des IA pour contraindre les modèles à produire du code propre, sans fioritures ni composants bizarres :</p>
+            
+            <div class="space-y-6">
+                <!-- Prompt Card 1 -->
+                <div class="bg-cardBg border border-borderSubtle rounded-xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Prompt pour une UI Propre sur n'importe quel projet</span>
                         </div>
-                        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4">
-                            <li><strong class="text-white">Éditeur Principal (`index.html`) :</strong> Réservé exclusivement à l'action principale (Chargement, Paramétrage, Lancement).</li>
-                            <li><strong class="text-white">Bibliothèque (`bibliotheque.html`) :</strong> Espace 100% dédié aux fichiers et à la gestion des médias.</li>
-                            <li><strong class="text-white">Paramètres (`settings.html`) :</strong> Page dédiée aux préférences globales sans pollution visuelle.</li>
-                        </ul>
+                        <button onclick="copyPrompt('p1', this)" class="text-xs px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors border border-gray-700 flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
                     </div>
+                    <pre id="p1" class="p-4 rounded-lg bg-black/60 text-xs text-gray-300 overflow-x-auto border border-borderSubtle/50 font-mono leading-relaxed">Rédige et code l'interface de ce projet en suivant des normes strictes de design professionnel (type Apple / Vercel / ChatGPT). 
+- Zéro texte bavard ou explicatif inutile. 
+- Pas d'inventions de données (pas de faux e-mails, pas de badges v2.4 ou de studios inventés).
+- Séparation nette des sections (pas de mélange entre réglages et espace principal).
+- Boutons, listes et modales uniformes, sans gros boutons lourds ni éléments mal alignés sur mobile.</pre>
+                </div>
+
+                <!-- Prompt Card 2 -->
+                <div class="bg-cardBg border border-borderSubtle rounded-xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Prompt pour les Sélecteurs et Modales de Recherche</span>
+                        </div>
+                        <button onclick="copyPrompt('p2', this)" class="text-xs px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors border border-gray-700 flex items-center space-x-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <pre id="p2" class="p-4 rounded-lg bg-black/60 text-xs text-gray-300 overflow-x-auto border border-borderSubtle/50 font-mono leading-relaxed">Pour n'importe quel composant de sélection (langues, éléments, filtres) :
+- Bannir les listes déroulantes natives `<select>` encombrantes.
+- Utiliser un élément déclencheur épuré ouvrant une modale fixe centrée avec barre de recherche en temps réel et liste scrollable fluide.
+- Assurer une gestion d'état propre et un comportement responsive sans aucun chevauchement d'écran sur mobile.</pre>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Pillar 3 -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="flex items-start space-x-4 sm:space-x-6">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
-                    03
-                </div>
-                <div class="space-y-4 flex-1">
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">États Vides (Empty States) ChirURGICAUX</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Lorsqu'un dossier ou une liste est vide, les interfaces bâclées affichent des messages culpabilisants ou des boutons mal alignés.
-                    </p>
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
-                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-check mr-2"></i> La Structure Triadique
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-300">
-                            Un état vide parfait ne contient que 3 éléments stricts : <br>
-                            1. Une icône vectorielle simple et épurée.<br>
-                            2. Un titre neutre et court (ex: <em>"Aucun fichier"</em>).<br>
-                            3. Un unique bouton d'action principal bien mis en valeur.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pillar 4 -->
-        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="flex items-start space-x-4 sm:space-x-6">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
-                    04
-                </div>
-                <div class="space-y-4 flex-1">
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">Gestion des Tâches Lourdes & IA (Feedback en Direct)</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Une simple barre de chargement aveugle (`Loading...`) stresse l'utilisateur et donne l'impression que l'application a planté.
-                    </p>
-                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
-                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
-                            <i class="fa-solid fa-check mr-2"></i> Transparence & Granularité
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-300">
-                            Pour les tâches d'IA (traduction, clonage, lip-sync), l'interface doit communiquer activement : afficher les étapes chronologiques en direct (ex: <em>"Séparation des pistes (60%)..."</em>), utiliser des notifications Toast discrètes en haut de l'écran, et ne jamais bloquer inutilement l'expérience.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- FOOTER -->
+        <footer class="pt-12 pb-8 border-t border-borderSubtle text-center text-xs text-gray-500 space-y-2">
+            <p>The Ultimate AI & UI Engineering Manifesto · Standard Universel pour Développeurs</p>
+            <p class="text-gray-600">Dépôt connecté : <a href="https://github.com/nps-nelson/double" target="_blank" class="text-rose-400 hover:underline">nps-nelson/double</a></p>
+        </footer>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-10 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div class="flex items-center space-x-3 justify-center md:justify-start">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-md">
-                    <i class="fa-solid fa-book-open-reader text-white text-sm"></i>
-                </div>
-                <div>
-                    <span class="text-white font-bold text-sm tracking-tight">CleanUI<span class="text-brand-500">.manifesto</span></span>
-                    <p class="text-[11px] text-slate-500">Guide officiel pour interfaces d'élite.</p>
-                </div>
-            </div>
-            <div class="text-[11px] text-slate-500">
-                © 2026. Construit pour éliminer les interfaces bâclées.
-            </div>
-        </div>
-    </footer>
-
+    <script>
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> <span class="text-emerald-400">Copié !</span>';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
