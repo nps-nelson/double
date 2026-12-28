@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double Studio — Direction Artistique & Application de Référence en Doublage</title>
+    <title>Double Studio — Architecture de l'Information & Doublage Professionnel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -38,17 +38,17 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- NAVIGATION BAR -->
+    <!-- NAVIGATION BAR : Arborescence immédiate (2 actions max pour trouver et copier) -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
                 <i class="fa-solid fa-microphone-lines text-blue-400 text-base"></i>
-                <span class="text-white tracking-tight font-semibold truncate max-w-[200px] md:max-w-none">Double Studio — Direction Artistique</span>
+                <span class="text-white tracking-tight font-semibold truncate max-w-[180px] md:max-w-none">Double Studio</span>
             </div>
-            <div class="flex items-center space-x-4 md:space-x-6">
-                <a href="#art-direction" class="hover:text-white transition-colors hidden sm:inline">Directions DA</a>
-                <a href="#principles" class="hover:text-white transition-colors">Principes</a>
-                <a href="#vault" class="hover:text-white transition-colors">Prompts</a>
+            <div class="flex items-center space-x-3 md:space-x-6">
+                <a href="#vault" class="hover:text-white transition-colors">Trouver un Prompt</a>
+                <a href="#principles" class="hover:text-white transition-colors hidden sm:inline">Règles Métier</a>
+                <a href="#architecture" class="hover:text-white transition-colors hidden md:inline">Arborescence</a>
                 <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors flex items-center space-x-1">
                     <i class="fa-solid fa-globe"></i>
                     <span class="hidden md:inline">En ligne</span>
@@ -67,158 +67,68 @@
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-                <span>Android & Bureau · Mission de Design & Direction Artistique</span>
+                <span>Android & Bureau · Architecture de l'Information Optimisée (2 actions max)</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">
                 L'Art du Doublage & de l'Adaptation Audiovisuelle.
             </h1>
             <p class="text-sm md:text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Interface unifiée pour adaptateurs et directeurs de plateau. Basée sur une étude empirique de 319,57h de vidéo (54 productions professionnelles).
+                Trouvez instantanément la règle ou le prompt d'adaptation idéal grâce à une arborescence claire pensée pour les adaptateurs en cabine.
             </p>
 
-            <!-- SEARCH BAR -->
+            <!-- SEARCH BAR (Action principale à 1 clic / frappe) -->
             <div class="max-w-xl mx-auto relative pt-2">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un principe, une règle de doublage, une intention..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher une réplique, une intention, un timing..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
             </div>
         </section>
 
-        <!-- ART DIRECTION OPTIONS (MISSION DE DESIGN) -->
-        <section id="art-direction" class="space-y-6">
+        <!-- INFORMATION ARCHITECTURE OVERVIEW (Mission d'Architecture) -->
+        <section id="architecture" class="space-y-6">
             <div class="flex items-center justify-between">
                 <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
-                    <i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i>
-                    <span>Propositions de Direction Artistique (Android / Bureau)</span>
+                    <i class="fa-solid fa-sitemap text-blue-400"></i>
+                    <span>Arborescence de l'Application (Mots des utilisateurs)</span>
                 </h2>
-                <span class="text-xs text-blue-400 font-semibold bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/20">Option A Recommandée</span>
+                <span class="text-xs text-blue-400 font-semibold bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/20">Objectif : 2 actions max</span>
             </div>
             <p class="text-xs text-appleGray leading-relaxed">
-                Analyse comparative pour répondre aux contraintes des studios sombres (Android mobile en cabine & postes de travail bureau) :
+                Chaque page et section est nommée selon le vocabulaire naturel des adaptateurs et directeurs de plateau, garantissant zéro friction sur Android (360px) et Bureau :
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Direction A (Recommandée) -->
-                <div class="apple-card p-6 space-y-4 border-blue-500/50 bg-blue-500/5 relative">
-                    <div class="absolute -top-3 right-4 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Choisi & Appliqué</div>
-                    <div class="space-y-1">
-                        <span class="text-xs text-blue-300 font-semibold">Direction A</span>
-                        <h3 class="text-sm font-semibold text-white">Cinéma Nocturne (Apple Pro Dark)</h3>
-                    </div>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Palette :</strong> Noir OLED absolu (`#000000`), surfaces en dégradé subtil (`#161617`), bleu cinéma (`#0071e3`). <br>
-                        <strong class="text-gray-300">Justification :</strong> Parfait pour les cabines de doublage sombres sur Android et Bureau, évite la fatigue oculaire et préserve le contraste du timecode vidéo.
-                    </p>
-                </div>
-
-                <!-- Direction B -->
-                <div class="apple-card p-6 space-y-4 opacity-75">
-                    <div class="space-y-1">
-                        <span class="text-xs text-appleGray font-semibold">Direction B</span>
-                        <h3 class="text-sm font-semibold text-white">Studio Papier & Encre de Cabine</h3>
-                    </div>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Palette :</strong> Gris parchemin chaleureux, texte charbon, accents cuivrés. <br>
-                        <strong class="text-gray-300">Justification :</strong> Style script papier traditionnel. Écarté car trop lumineux pour un usage prolongé en cabine sombre.
-                    </p>
-                </div>
-
-                <!-- Direction C -->
-                <div class="apple-card p-6 space-y-4 opacity-75">
-                    <div class="space-y-1">
-                        <span class="text-xs text-appleGray font-semibold">Direction C</span>
-                        <h3 class="text-sm font-semibold text-white">Tech Précision Timecode (Cyber Dark)</h3>
-                    </div>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Palette :</strong> Gris acier technique, néon cyan, police monospacée intégrale. <br>
-                        <strong class="text-gray-300">Justification :</strong> Ultra-technique mais moins chaleureux pour la lecture narrative des répliques d'acteurs.
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- CORE PRINCIPLES BANNER (The 6 Pillars) -->
-        <section id="principles" class="space-y-6">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
-                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
-                    <span>Les 6 Principes Fondamentaux (Ordre de Priorité)</span>
-                </h2>
-                <span class="text-xs text-appleGray">Étude empirique sur 54 productions</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Principle 1 -->
-                <div class="apple-card p-6 space-y-3 border-blue-500/30 bg-blue-500/5">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center">1</span>
-                        <span class="text-xs text-blue-300 font-medium">Priorité Absolue</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Voix Naturelle & Bonne Traduction</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Compte davantage que la longueur en caractères et la synchro labiale stricte, qu'on met souvent en avant à tort.
-                    </p>
-                </div>
-
-                <!-- Principle 2 -->
                 <div class="apple-card p-6 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">2</span>
-                        <span class="text-xs text-appleGray">Contexte</span>
+                        <span class="text-xs text-blue-400 font-semibold">Niveau 1</span>
+                        <i class="fa-solid fa-bolt text-blue-400 text-xs"></i>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Comprendre avant de Traduire</h3>
+                    <h3 class="text-sm font-semibold text-white">1. Recherche & Copie Rapide</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Qui parle, à qui, dans quelle situation. Une réplique mal entendue est signalée, pas devinée.
+                        <strong class="text-gray-300">Action 1 :</strong> Saisir un mot-clé ou filtrer par catégorie.<br>
+                        <strong class="text-gray-300">Action 2 :</strong> Copier le prompt en 1 clic pour l'injecter dans son workflow.
                     </p>
                 </div>
 
-                <!-- Principle 3 -->
                 <div class="apple-card p-6 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">3</span>
-                        <span class="text-xs text-appleGray">Intention</span>
+                        <span class="text-xs text-purple-400 font-semibold">Niveau 2</span>
+                        <i class="fa-solid fa-shield-halved text-purple-400 text-xs"></i>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Traduire l’Intention, pas les Mots</h3>
+                    <h3 class="text-sm font-semibold text-white">2. Règles d'Or & Principes</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Exemple parfait : « Well, well, well » devient naturellement « Tiens, tiens, tiens » et non une traduction littérale rigide.
+                        <strong class="text-gray-300">Rôle :</strong> Rappel des 6 piliers issus de l'étude empirique (319,57h de vidéo) pour arbitrer les choix d'adaptation difficiles.
                     </p>
                 </div>
 
-                <!-- Principle 4 -->
                 <div class="apple-card p-6 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">4</span>
-                        <span class="text-xs text-appleGray">Timing Souple</span>
+                        <span class="text-xs text-emerald-400 font-semibold">Niveau 3</span>
+                        <i class="fa-solid fa-wand-magic-sparkles text-emerald-400 text-xs"></i>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Respect du Temps de Parole</h3>
+                    <h3 class="text-sm font-semibold text-white">3. Direction Artistique Studio</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Commencer et finir avec le personnage, avec souplesse, sans déformer la voix ni le sens pour y arriver à tout prix.
-                    </p>
-                </div>
-
-                <!-- Principle 5 -->
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">5</span>
-                        <span class="text-xs text-appleGray">Interprétation</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Garder le Jeu d'Acteur</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Émotion, insistance, hésitations utiles et conservation de la même voix pour le même personnage tout au long de l'œuvre.
-                    </p>
-                </div>
-
-                <!-- Principle 6 -->
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">6</span>
-                        <span class="text-xs text-appleGray">Synchro Labiale</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Soigner les Lèvres (Gros Plans)</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Particulièrement crucial en gros plan, et beaucoup moins critique quand la bouche est peu visible à l'écran.
+                        <strong class="text-gray-300">Rôle :</strong> Validation du thème visuel sombre (Cinéma Nocturne) optimisé pour les tablettes en cabine sombre.
                     </p>
                 </div>
 
@@ -356,13 +266,94 @@
             </div>
         </section>
 
+        <!-- CORE PRINCIPLES BANNER (The 6 Pillars) -->
+        <section id="principles" class="space-y-6 pt-8 border-t border-white/10">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                    <span>Les 6 Principes Fondamentaux (Ordre de Priorité)</span>
+                </h2>
+                <span class="text-xs text-appleGray">Étude empirique sur 54 productions</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="apple-card p-6 space-y-3 border-blue-500/30 bg-blue-500/5">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center">1</span>
+                        <span class="text-xs text-blue-300 font-medium">Priorité Absolue</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Voix Naturelle & Bonne Traduction</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Compte davantage que la longueur en caractères et la synchro labiale stricte, qu'on met souvent en avant à tort.
+                    </p>
+                </div>
+
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <span class="text-xs text-appleGray">Contexte</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Comprendre avant de Traduire</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Qui parle, à qui, dans quelle situation. Une réplique mal entendue est signalée, pas devinée.
+                    </p>
+                </div>
+
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <span class="text-xs text-appleGray">Intention</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Traduire l’Intention, pas les Mots</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Exemple parfait : « Well, well, well » devient naturellement « Tiens, tiens, tiens » et non une traduction littérale rigide.
+                    </p>
+                </div>
+
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">4</span>
+                        <span class="text-xs text-appleGray">Timing Souple</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Respect du Temps de Parole</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Commencer et finir avec le personnage, avec souplesse, sans déformer la voix ni le sens pour y arriver à tout prix.
+                    </p>
+                </div>
+
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">5</span>
+                        <span class="text-xs text-appleGray">Interprétation</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Garder le Jeu d'Acteur</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Émotion, insistance, hésitations utiles et conservation de la même voix pour le même personnage tout au long de l'œuvre.
+                    </p>
+                </div>
+
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">6</span>
+                        <span class="text-xs text-appleGray">Synchro Labiale</span>
+                    </div>
+                    <h3 class="text-sm font-semibold text-white">Soigner les Lèvres (Gros Plans)</h3>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        Particulièrement crucial en gros plan, et beaucoup moins critique quand la bouche est peu visible à l'écran.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-3">
-        <p>Double Studio · Application de Référence en Doublage & Traduction Audiovisuelle.</p>
+        <p>Double Studio · Architecture de l'Information Optimisée (Android & Bureau).</p>
         <p>
-            Site web en ligne (Android & Bureau) : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
+            Site web en ligne : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
         </p>
         <p>Dépôt GitHub : <a href="https://github.com/nps-nelson/double" target="_blank" class="text-blue-400 hover:underline">nps-nelson/double</a></p>
     </footer>
