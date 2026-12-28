@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double Studio — Application de Référence en Doublage & Traduction Audiovisuelle</title>
+    <title>Double Studio — Direction Artistique & Application de Référence en Doublage</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,59 +31,117 @@
         .apple-card { background: #1d1d1f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
         .apple-card:hover { border-color: rgba(255, 255, 255, 0.2); }
         .code-block { background: #121214; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-        .search-input { background: #161617; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: white; transition: all 0.2s ease; }
+        .search-input { background: #161617; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; color: white; transition: all 0.2s ease; min-height: 44px; }
         .search-input:focus { outline: none; border-color: #0071e3; box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25); }
+        .touch-target { min-height: 44px; min-width: 44px; }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
 
     <!-- NAVIGATION BAR -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between text-xs font-medium text-gray-300">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
                 <i class="fa-solid fa-microphone-lines text-blue-400 text-base"></i>
-                <span class="text-white tracking-tight font-semibold">Double Studio — Doublage & Traduction Audiovisuelle</span>
+                <span class="text-white tracking-tight font-semibold truncate max-w-[200px] md:max-w-none">Double Studio — Direction Artistique</span>
             </div>
-            <div class="flex items-center space-x-6">
-                <a href="#principles" class="hover:text-white transition-colors">Principes d'Or</a>
-                <a href="#vault" class="hover:text-white transition-colors">Prompts & Outils</a>
-                <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">
-                    <i class="fa-solid fa-globe mr-1"></i> Site en ligne
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <a href="#art-direction" class="hover:text-white transition-colors hidden sm:inline">Directions DA</a>
+                <a href="#principles" class="hover:text-white transition-colors">Principes</a>
+                <a href="#vault" class="hover:text-white transition-colors">Prompts</a>
+                <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors flex items-center space-x-1">
+                    <i class="fa-solid fa-globe"></i>
+                    <span class="hidden md:inline">En ligne</span>
                 </a>
                 <a href="https://github.com/nps-nelson/double" target="_blank" class="flex items-center space-x-1.5 text-blue-400 hover:text-blue-300 transition-colors">
                     <i class="fa-brands fa-github text-sm"></i>
-                    <span>GitHub</span>
+                    <span class="hidden md:inline">GitHub</span>
                 </a>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <main class="max-w-6xl mx-auto px-6 pt-32 pb-20 space-y-16">
+    <main class="max-w-6xl mx-auto px-4 md:px-6 pt-28 pb-20 space-y-16">
         
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-                <span>Basé sur une étude de 319,57h de vidéo (54 productions professionnelles)</span>
+                <span>Android & Bureau · Mission de Design & Direction Artistique</span>
             </div>
-            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">
                 L'Art du Doublage & de l'Adaptation Audiovisuelle.
             </h1>
-            <p class="text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                La référence professionnelle pour l'adaptation de dialogues, la traduction d'intention, le respect du jeu d'acteur et la synchronisation naturelle.
+            <p class="text-sm md:text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
+                Interface unifiée pour adaptateurs et directeurs de plateau. Basée sur une étude empirique de 319,57h de vidéo (54 productions professionnelles).
             </p>
 
             <!-- SEARCH BAR -->
-            <div class="max-w-xl mx-auto relative pt-4">
+            <div class="max-w-xl mx-auto relative pt-2">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un principe, une règle de doublage, une intention (ex: voix, intention, lèvres)..." class="w-full pl-11 pr-4 py-3.5 text-sm search-input">
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un principe, une règle de doublage, une intention..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
+            </div>
+        </section>
+
+        <!-- ART DIRECTION OPTIONS (MISSION DE DESIGN) -->
+        <section id="art-direction" class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-blue-400"></i>
+                    <span>Propositions de Direction Artistique (Android / Bureau)</span>
+                </h2>
+                <span class="text-xs text-blue-400 font-semibold bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/20">Option A Recommandée</span>
+            </div>
+            <p class="text-xs text-appleGray leading-relaxed">
+                Analyse comparative pour répondre aux contraintes des studios sombres (Android mobile en cabine & postes de travail bureau) :
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Direction A (Recommandée) -->
+                <div class="apple-card p-6 space-y-4 border-blue-500/50 bg-blue-500/5 relative">
+                    <div class="absolute -top-3 right-4 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Choisi & Appliqué</div>
+                    <div class="space-y-1">
+                        <span class="text-xs text-blue-300 font-semibold">Direction A</span>
+                        <h3 class="text-sm font-semibold text-white">Cinéma Nocturne (Apple Pro Dark)</h3>
+                    </div>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        <strong class="text-gray-300">Palette :</strong> Noir OLED absolu (`#000000`), surfaces en dégradé subtil (`#161617`), bleu cinéma (`#0071e3`). <br>
+                        <strong class="text-gray-300">Justification :</strong> Parfait pour les cabines de doublage sombres sur Android et Bureau, évite la fatigue oculaire et préserve le contraste du timecode vidéo.
+                    </p>
+                </div>
+
+                <!-- Direction B -->
+                <div class="apple-card p-6 space-y-4 opacity-75">
+                    <div class="space-y-1">
+                        <span class="text-xs text-appleGray font-semibold">Direction B</span>
+                        <h3 class="text-sm font-semibold text-white">Studio Papier & Encre de Cabine</h3>
+                    </div>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        <strong class="text-gray-300">Palette :</strong> Gris parchemin chaleureux, texte charbon, accents cuivrés. <br>
+                        <strong class="text-gray-300">Justification :</strong> Style script papier traditionnel. Écarté car trop lumineux pour un usage prolongé en cabine sombre.
+                    </p>
+                </div>
+
+                <!-- Direction C -->
+                <div class="apple-card p-6 space-y-4 opacity-75">
+                    <div class="space-y-1">
+                        <span class="text-xs text-appleGray font-semibold">Direction C</span>
+                        <h3 class="text-sm font-semibold text-white">Tech Précision Timecode (Cyber Dark)</h3>
+                    </div>
+                    <p class="text-xs text-appleGray leading-relaxed">
+                        <strong class="text-gray-300">Palette :</strong> Gris acier technique, néon cyan, police monospacée intégrale. <br>
+                        <strong class="text-gray-300">Justification :</strong> Ultra-technique mais moins chaleureux pour la lecture narrative des répliques d'acteurs.
+                    </p>
+                </div>
+
             </div>
         </section>
 
         <!-- CORE PRINCIPLES BANNER (The 6 Pillars) -->
         <section id="principles" class="space-y-6">
             <div class="flex items-center justify-between">
-                <h2 class="text-xl font-bold text-white tracking-tight flex items-center space-x-2">
+                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
                     <i class="fa-solid fa-shield-halved text-blue-400"></i>
                     <span>Les 6 Principes Fondamentaux (Ordre de Priorité)</span>
                 </h2>
@@ -169,11 +227,11 @@
 
         <!-- CATEGORIES FILTER -->
         <div class="flex flex-wrap items-center justify-center gap-2 pt-4" id="categoryFilters">
-            <button onclick="filterCategory('all')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all">Tous les Prompts & Guides</button>
-            <button onclick="filterCategory('adaptation')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Adaptation & Intention</button>
-            <button onclick="filterCategory('timing')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Rythme & Temps de Parole</button>
-            <button onclick="filterCategory('acting')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Jeu & Émotion</button>
-            <button onclick="filterCategory('sync')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all">Synchro & Gros Plans</button>
+            <button onclick="filterCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-blue-600 text-white transition-all touch-target flex items-center">Tous les Prompts & Guides</button>
+            <button onclick="filterCategory('adaptation')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Adaptation & Intention</button>
+            <button onclick="filterCategory('timing')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Rythme & Temps de Parole</button>
+            <button onclick="filterCategory('acting')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Jeu & Émotion</button>
+            <button onclick="filterCategory('sync')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Synchro & Gros Plans</button>
         </div>
 
         <!-- VAULT GRID -->
@@ -184,7 +242,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="adaptation" data-keywords="intention traduction littérale well well bien sûr">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Adaptation & Intention</span>
-                        <button onclick="copyPrompt('prompt1', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt1', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -202,7 +260,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="timing" data-keywords="temps de parole synchronisation souplesse début fin réplique">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Rythme & Temps de Parole</span>
-                        <button onclick="copyPrompt('prompt2', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt2', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -220,7 +278,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="acting" data-keywords="jeu acteur émotion hésitation insistance voix personnage">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Jeu & Émotion</span>
-                        <button onclick="copyPrompt('prompt3', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt3', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -238,7 +296,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="sync" data-keywords="lèvres gros plan labiale visibilité écran synchronisation">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Synchro & Gros Plans</span>
-                        <button onclick="copyPrompt('prompt4', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt4', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -256,7 +314,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="adaptation" data-keywords="contexte situation qui parle à qui non compris signalement">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Adaptation & Intention</span>
-                        <button onclick="copyPrompt('prompt5', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt5', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -274,7 +332,7 @@
                 <div class="apple-card p-6 space-y-4 prompt-item" data-category="acting" data-keywords="continuité voix personnage cohérence casting">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Jeu & Émotion</span>
-                        <button onclick="copyPrompt('prompt6', this)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5">
+                        <button onclick="copyPrompt('prompt6', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
@@ -289,6 +347,13 @@
                 </div>
 
             </div>
+
+            <!-- EMPTY STATE (Premier usage sans données / recherche infructueuse) -->
+            <div id="emptyState" class="hidden text-center py-12 space-y-3 apple-card">
+                <i class="fa-solid fa-folder-open text-3xl text-appleGray"></i>
+                <h3 class="text-sm font-semibold text-white">Aucun prompt trouvé</h3>
+                <p class="text-xs text-appleGray">Essayez de modifier vos termes de recherche (ex: voix, synchro, intention).</p>
+            </div>
         </section>
 
     </main>
@@ -297,7 +362,7 @@
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-3">
         <p>Double Studio · Application de Référence en Doublage & Traduction Audiovisuelle.</p>
         <p>
-            Site web en ligne : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
+            Site web en ligne (Android & Bureau) : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
         </p>
         <p>Dépôt GitHub : <a href="https://github.com/nps-nelson/double" target="_blank" class="text-blue-400 hover:underline">nps-nelson/double</a></p>
     </footer>
@@ -319,33 +384,48 @@
 
         function filterCategory(category) {
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all";
+                btn.className = "cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center";
             });
-            event.target.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-medium bg-blue-600 text-white transition-all";
+            event.target.className = "cat-btn px-4 py-2 rounded-full text-xs font-medium bg-blue-600 text-white transition-all touch-target flex items-center";
 
             const items = document.querySelectorAll('.prompt-item');
+            let visibleCount = 0;
             items.forEach(item => {
                 if (category === 'all' || item.getAttribute('data-category') === category) {
                     item.style.display = 'block';
+                    visibleCount++;
                 } else {
                     item.style.display = 'none';
                 }
             });
+            toggleEmptyState(visibleCount === 0);
         }
 
         function filterPrompts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const items = document.querySelectorAll('.prompt-item');
+            let visibleCount = 0;
             
             items.forEach(item => {
                 const text = item.innerText.toLowerCase();
                 const keywords = item.getAttribute('data-keywords').toLowerCase();
                 if (text.includes(query) || keywords.includes(query)) {
                     item.style.display = 'block';
+                    visibleCount++;
                 } else {
                     item.style.display = 'none';
                 }
             });
+            toggleEmptyState(visibleCount === 0);
+        }
+
+        function toggleEmptyState(isEmpty) {
+            const emptyState = document.getElementById('emptyState');
+            if (isEmpty) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
         }
     </script>
 </body>
