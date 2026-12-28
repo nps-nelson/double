@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double.ai - Doubleur de Vidéo par IA</title>
+    <title>The Clean AI & Interface Manifesto — Guide Ultime pour Développeurs</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -28,778 +28,163 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-brand-500 selection:text-white antialiased overflow-x-hidden">
 
-    <!-- Toast Notification System -->
-    <div id="toast-notification" class="fixed top-20 right-4 sm:right-6 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-start space-x-3">
-            <div id="toast-icon" class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-circle-check text-lg"></i>
-            </div>
-            <div class="flex-1 pt-0.5 min-w-0">
-                <h4 id="toast-title" class="text-sm font-bold text-white truncate">Succès</h4>
-                <p id="toast-message" class="text-xs text-slate-400 mt-0.5 break-words">Action réalisée.</p>
-            </div>
-            <button onclick="hideToast()" class="text-slate-500 hover:text-slate-300 text-xs p-1 shrink-0">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Confirmation Modal -->
-    <div id="confirmation-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 text-xl">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h3 id="confirm-title" class="text-lg font-bold text-white mb-2">Confirmation</h3>
-            <p id="confirm-desc" class="text-sm text-slate-300 mb-6">Êtes-vous sûr de vouloir effectuer cette action ?</p>
-            <div class="flex items-center justify-end space-x-3">
-                <button id="confirm-cancel" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition-colors">
-                    Annuler
-                </button>
-                <button id="confirm-ok" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-medium transition-colors">
-                    Confirmer
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- URL Import Modal -->
-    <div id="url-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 class="text-base font-bold text-white flex items-center">
-                    <i class="fa-solid fa-link text-brand-400 mr-2"></i>
-                    Importer via un lien URL
-                </h3>
-                <button type="button" onclick="closeUrlModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-            <div class="space-y-3">
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Entrer l'URL directe de la vidéo</label>
-                <input type="url" id="modal-video-url-input" placeholder="https://exemple.com/video.mp4" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                <button type="button" id="modal-verify-url-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>Vérifier le lien</span>
-                </button>
-
-                <div id="modal-url-preview" class="hidden pt-3 border-t border-slate-800 space-y-3">
-                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center space-x-3 truncate">
-                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-check text-xs"></i>
-                            </div>
-                            <div class="truncate">
-                                <div id="modal-verified-title" class="text-xs font-bold text-white truncate">Vidéo valide</div>
-                                <div id="modal-verified-sub" class="text-[10px] text-slate-400 truncate">Prêt pour le doublage</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="button" id="modal-confirm-url-btn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span>Utiliser cette vidéo</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Universal Searchable Selection Modal -->
-    <div id="selection-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
-                <h3 id="selection-modal-title" class="text-sm sm:text-base font-bold text-white">Sélectionner</h3>
-                <button type="button" id="selection-modal-close" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors">
-                    <i class="fa-solid fa-xmark text-base"></i>
-                </button>
-            </div>
-            <div id="selection-search-container" class="p-3 sm:p-4 border-b border-slate-800 bg-slate-950/40">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs sm:text-sm"></i>
-                    <input type="text" id="selection-search-input" placeholder="Rechercher..." class="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
-                </div>
-            </div>
-            <div id="selection-items-list" class="overflow-y-auto p-3 space-y-1.5 flex-1 max-h-[50vh]">
-            </div>
-        </div>
-    </div>
-
     <!-- Header -->
     <header class="border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-xl sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
-                    <i class="fa-solid fa-microphone-lines text-white text-base sm:text-lg"></i>
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-book-open-reader text-white text-base sm:text-lg"></i>
                 </div>
-                <span class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">Double<span class="text-brand-500">.ai</span></span>
+                <div>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-white">CleanUI<span class="text-brand-500">.manifesto</span></span>
+                </div>
             </div>
             <div class="flex items-center space-x-3">
-                <a href="menu.html" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-brand-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors shadow-sm" title="Menu & Historique">
-                    <i class="fa-solid fa-bars text-base"></i>
+                <a href="https://github.com/nps-nelson/double" target="_blank" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors flex items-center space-x-2 shadow-lg shadow-brand-500/20">
+                    <i class="fa-brands fa-github text-base"></i>
+                    <span>Voir le dépôt</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold mb-6">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Le Guide Définitif pour Développeurs & Architectes IA</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+            En finir avec les interfaces brouillonnes, lourdes et mal conçues.
+        </h1>
+        <p class="text-slate-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+            Ce manifeste rassemble les règles d'or absolues, les principes d'UX Writing et l'architecture logicielle indispensable pour concevoir des applications web et des outils IA dignes des plus grands standards mondiaux (Apple, Stripe, Vercel, OpenAI).
+        </p>
+    </section>
+
+    <!-- Main Content / Rules Grid -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-12">
         
-        <!-- Hero section -->
-        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3 sm:mb-4 text-white leading-tight">
-                Doublez vos vidéos dans toutes les langues
-            </h1>
-            <p class="text-slate-400 text-sm sm:text-base lg:text-lg px-2">
-                Traduction vocale par IA, clonage vocal naturel et synchronisation labiale automatique.
-            </p>
+        <!-- Pillar 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex items-start space-x-4 sm:space-x-6">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
+                    01
+                </div>
+                <div class="space-y-4 flex-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">L'UX Writing : Le Zéro Bavardage</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Les applications amateurs polluent leurs écrans avec des paragraphes explicatifs inutiles et infantilisants (<span class="text-red-400">"Bienvenue dans votre bibliothèque, ici vous trouverez tous vos fichiers en toute sécurité..."</span>).
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-check mr-2"></i> Règle d'or Pro
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            <strong>Le logiciel montre, il n'explique pas.</strong> Un titre clair ("Bibliothèque", "Paramètres") se suffit à lui-même. Le micro-copy doit faire 2 ou 3 mots maximum, être ultra-précis, et aller droit au but sans bavardage.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- App Workspace -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-            
-            <!-- Left Column : Upload & Configuration -->
-            <div class="lg:col-span-5 space-y-6">
-                
-                <!-- Step 1: Upload Card -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
-                    <h2 class="text-base sm:text-lg font-semibold mb-4 flex items-center text-white">
-                        <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">1</span>
-                        Importer une vidéo
-                    </h2>
-                    
-                    <input type="file" id="video-file-input" accept="video/*" class="hidden">
-
-                    <!-- Options Container -->
-                    <div id="import-options-container" class="space-y-2.5">
-                        <button type="button" id="btn-import-device" class="w-full bg-slate-950 border border-slate-800 hover:border-brand-500 p-3.5 rounded-xl flex items-center justify-between transition-colors group">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-9 h-9 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
-                                    <i class="fa-solid fa-mobile-screen-button text-sm"></i>
-                                </div>
-                                <div class="text-left">
-                                    <div class="text-xs sm:text-sm font-bold text-white">Depuis votre appareil</div>
-                                    <div class="text-[11px] text-slate-400">MP4, MOV, WebM</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
-                        </button>
-
-                        <button type="button" id="btn-import-url" class="w-full bg-slate-950 border border-slate-800 hover:border-brand-500 p-3.5 rounded-xl flex items-center justify-between transition-colors group">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-9 h-9 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
-                                    <i class="fa-solid fa-link text-sm"></i>
-                                </div>
-                                <div class="text-left">
-                                    <div class="text-xs sm:text-sm font-bold text-white">Via un lien URL</div>
-                                    <div class="text-[11px] text-slate-400">Coller une URL directe</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
-                        </button>
-
-                        <button type="button" id="btn-import-lib" class="w-full bg-slate-950 border border-slate-800 hover:border-brand-500 p-3.5 rounded-xl flex items-center justify-between transition-colors group">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-9 h-9 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors">
-                                    <i class="fa-solid fa-photo-film text-sm"></i>
-                                </div>
-                                <div class="text-left">
-                                    <div class="text-xs sm:text-sm font-bold text-white">Bibliothèque</div>
-                                    <div class="text-[11px] text-slate-400">Choisir un échantillon vidéo</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
-                        </button>
-                    </div>
-
-                    <!-- Active Loaded Video Card -->
-                    <div id="file-info" class="hidden space-y-3">
-                        <div class="bg-slate-950 border border-slate-800/80 rounded-2xl p-3.5 shadow-md space-y-3">
-                            <div class="relative aspect-video rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center border border-slate-800">
-                                <i class="fa-solid fa-circle-play text-red-500 text-3xl shadow-lg"></i>
-                                <div class="absolute bottom-2 right-2 bg-slate-900/80 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] font-mono text-slate-300">01:20</div>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <div class="min-w-0 pr-2">
-                                    <div id="file-name" class="text-xs sm:text-sm font-bold text-white truncate">video.mp4</div>
-                                    <div class="text-[10px] text-slate-400 mt-0.5">Prêt pour le doublage</div>
-                                </div>
-                                <button id="remove-file" class="w-8 h-8 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white flex items-center justify-center text-xs transition-colors shrink-0" title="Retirer la vidéo">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
+        <!-- Pillar 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex items-start space-x-4 sm:space-x-6">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
+                    02
+                </div>
+                <div class="space-y-4 flex-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Architecture & Séparation Stricte par Session</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Mélanger des fichiers média, des réglages audio et des paramètres de compte sur un seul et même écran crée un désordre visuel insupportable.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-check mr-2"></i> Organisation Modulaire
                         </div>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc pl-4">
+                            <li><strong class="text-white">Éditeur Principal (`index.html`) :</strong> Réservé exclusivement à l'action principale (Chargement, Paramétrage, Lancement).</li>
+                            <li><strong class="text-white">Bibliothèque (`bibliotheque.html`) :</strong> Espace 100% dédié aux fichiers et à la gestion des médias.</li>
+                            <li><strong class="text-white">Paramètres (`settings.html`) :</strong> Page dédiée aux préférences globales sans pollution visuelle.</li>
+                        </ul>
                     </div>
                 </div>
-
-                <!-- Step 2: Language & Voice Configuration -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm space-y-6">
-                    <h2 class="text-base sm:text-lg font-semibold flex items-center text-white">
-                        <span class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center text-sm mr-2.5 font-bold shrink-0">2</span>
-                        Paramètres & Langues
-                    </h2>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue source</label>
-                        <button type="button" id="source-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
-                            <div class="flex items-center space-x-3 truncate">
-                                <span id="source-lang-flag" class="text-lg">🇫🇷</span>
-                                <span id="source-lang-name" class="text-sm font-medium text-white truncate">Français</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
-                        </button>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Langue cible</label>
-                        <button type="button" id="target-lang-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
-                            <div class="flex items-center space-x-3 truncate">
-                                <span id="target-lang-flag" class="text-lg">🇺🇸</span>
-                                <span id="target-lang-name" class="text-sm font-medium text-white truncate">Anglais</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
-                        </button>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Profil vocal</label>
-                        <button type="button" id="voice-trigger" class="w-full bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl px-4 py-3 text-left flex items-center justify-between transition-colors shadow-sm">
-                            <div class="flex items-center space-x-3 truncate">
-                                <div id="voice-icon-box" class="w-7 h-7 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
-                                    <i id="voice-current-icon" class="fa-solid fa-fingerprint text-sm"></i>
-                                </div>
-                                <div class="truncate">
-                                    <div id="voice-current-name" class="text-sm font-bold text-white truncate">Clonage vocal original</div>
-                                    <div id="voice-current-desc" class="text-[11px] text-slate-400 truncate">Conserve le timbre exact</div>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs shrink-0 ml-2"></i>
-                        </button>
-                    </div>
-
-                    <div class="pt-2">
-                        <label class="flex items-center space-x-3 cursor-pointer select-none bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
-                            <input type="checkbox" id="lip-sync" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-brand-600 focus:ring-brand-500 accent-brand-600 shrink-0">
-                            <span class="text-xs sm:text-sm text-slate-300 font-medium">Synchronisation labiale (Lip-Sync)</span>
-                        </label>
-                    </div>
-
-                    <div class="mt-4">
-                        <button id="start-dub-btn" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white font-semibold shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center space-x-2 text-sm sm:text-base">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>Lancer le doublage IA</span>
-                        </button>
-                    </div>
-                </div>
-
             </div>
+        </div>
 
-            <!-- Right Column : Preview & Player -->
-            <div class="lg:col-span-7 space-y-6">
-                
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <h2 class="text-base sm:text-lg font-semibold text-white flex items-center">
-                            <i class="fa-solid fa-clapperboard text-brand-400 mr-2"></i>
-                            Prévisualisation
-                        </h2>
-                        <div class="flex items-center space-x-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                            <button id="tab-original" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent text-slate-400 hover:text-white transition-colors">Original</button>
-                            <button id="tab-dubbed" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white shadow-md shadow-brand-500/20">Version Doublée</button>
+        <!-- Pillar 3 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex items-start space-x-4 sm:space-x-6">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
+                    03
+                </div>
+                <div class="space-y-4 flex-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">États Vides (Empty States) ChirURGICAUX</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Lorsqu'un dossier ou une liste est vide, les interfaces bâclées affichent des messages culpabilisants ou des boutons mal alignés.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-check mr-2"></i> La Structure Triadique
                         </div>
-                    </div>
-
-                    <!-- Video Container -->
-                    <div class="relative aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
-                        <video id="preview-video" class="w-full h-full object-contain" controls poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop">
-                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-                            Votre navigateur ne supporte pas la lecture de vidéos.
-                        </video>
-
-                        <!-- Processing Overlay -->
-                        <div id="processing-overlay" class="absolute inset-0 bg-slate-950/95 backdrop-blur-md hidden flex-col items-center justify-center p-6 text-center z-20">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-brand-500/20 border-t-brand-500 animate-spin mb-4"></div>
-                            <h3 id="process-title" class="text-base sm:text-lg font-bold text-white mb-1.5">Traitement en cours...</h3>
-                            <p id="process-desc" class="text-xs sm:text-sm text-slate-400 max-w-sm mb-6">Traduction et clonage vocal...</p>
-                            
-                            <div class="w-full max-w-md bg-slate-800 rounded-full h-2.5 mb-2 overflow-hidden border border-slate-700/50">
-                                <div id="progress-bar" class="bg-gradient-to-r from-brand-500 to-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                            <span id="progress-percent" class="text-xs font-mono font-bold text-brand-400">0%</span>
-                        </div>
-                    </div>
-
-                    <!-- Actions After Dubbing -->
-                    <div id="export-actions" class="hidden mt-6 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="flex items-center space-x-2 text-emerald-400 text-xs sm:text-sm font-medium">
-                            <i class="fa-solid fa-circle-check text-base"></i>
-                            <span>Doublage terminé avec succès !</span>
-                        </div>
-                        <div class="flex items-center space-x-3 w-full sm:w-auto">
-                            <button id="download-btn" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm transition-colors flex items-center justify-center space-x-2 shadow-lg shadow-brand-500/20">
-                                <i class="fa-solid fa-download"></i>
-                                <span>Télécharger</span>
-                            </button>
-                            <button id="reset-btn" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs sm:text-sm transition-colors">
-                                Recommencer
-                            </button>
-                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Un état vide parfait ne contient que 3 éléments stricts : <br>
+                            1. Une icône vectorielle simple et épurée.<br>
+                            2. Un titre neutre et court (ex: <em>"Aucun fichier"</em>).<br>
+                            3. Un unique bouton d'action principal bien mis en valeur.
+                        </p>
                     </div>
                 </div>
-
-                <!-- Transcription & Subtitles Box -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
-                    <h3 class="text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center">
-                        <i class="fa-solid fa-closed-captioning text-brand-400 mr-2"></i>
-                        Script & Traduction
-                    </h3>
-                    <div id="transcript-box" class="bg-slate-950 rounded-xl p-4 border border-slate-800 h-32 sm:h-36 overflow-y-auto space-y-2 font-mono text-xs text-slate-400">
-                        <p class="text-slate-500 italic">// Importez une vidéo pour afficher le script traduit...</p>
-                    </div>
-                </div>
-
             </div>
+        </div>
 
+        <!-- Pillar 4 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex items-start space-x-4 sm:space-x-6">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 shadow-inner">
+                    04
+                </div>
+                <div class="space-y-4 flex-1">
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Gestion des Tâches Lourdes & IA (Feedback en Direct)</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Une simple barre de chargement aveugle (`Loading...`) stresse l'utilisateur et donne l'impression que l'application a planté.
+                    </p>
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center">
+                            <i class="fa-solid fa-check mr-2"></i> Transparence & Granularité
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Pour les tâches d'IA (traduction, clonage, lip-sync), l'interface doit communiquer activement : afficher les étapes chronologiques en direct (ex: <em>"Séparation des pistes (60%)..."</em>), utiliser des notifications Toast discrètes en haut de l'écran, et ne jamais bloquer inutilement l'expérience.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="mt-20 border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-10 px-4">
+    <footer class="border-t border-slate-800/80 bg-slate-900/60 backdrop-blur-md text-slate-400 text-xs py-10 px-4">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div class="flex items-center space-x-3 justify-center md:justify-start">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center shadow-md">
-                    <i class="fa-solid fa-microphone-lines text-white text-sm"></i>
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-book-open-reader text-white text-sm"></i>
                 </div>
                 <div>
-                    <span class="text-white font-bold text-sm tracking-tight">Double<span class="text-brand-500">.ai</span></span>
-                    <p class="text-[11px] text-slate-500">Doubleur de vidéo par IA.</p>
+                    <span class="text-white font-bold text-sm tracking-tight">CleanUI<span class="text-brand-500">.manifesto</span></span>
+                    <p class="text-[11px] text-slate-500">Guide officiel pour interfaces d'élite.</p>
                 </div>
             </div>
             <div class="text-[11px] text-slate-500">
-                © 2026. Tous droits réservés.
+                © 2026. Construit pour éliminer les interfaces bâclées.
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript Logic -->
-    <script>
-        let toastTimeout;
-        function showToast(title, message, type = 'success') {
-            const toast = document.getElementById('toast-notification');
-            const toastTitle = document.getElementById('toast-title');
-            const toastMessage = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastTitle.textContent = title;
-            toastMessage.textContent = message;
-
-            if (type === 'success') {
-                toastIcon.className = "w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0";
-                toastIcon.innerHTML = '<i class="fa-solid fa-circle-check text-lg"></i>';
-            } else {
-                toastIcon.className = "w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0";
-                toastIcon.innerHTML = '<i class="fa-solid fa-circle-info text-lg"></i>';
-            }
-
-            toast.classList.remove('-translate-y-20', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                hideToast();
-            }, 4000);
-        }
-
-        function hideToast() {
-            const toast = document.getElementById('toast-notification');
-            toast.classList.add('-translate-y-20', 'opacity-0', 'pointer-events-none');
-            toast.classList.remove('translate-y-0', 'opacity-100');
-        }
-
-        const confirmModal = document.getElementById('confirmation-modal');
-        const confirmTitle = document.getElementById('confirm-title');
-        const confirmDesc = document.getElementById('confirm-desc');
-        const confirmOk = document.getElementById('confirm-ok');
-        const confirmCancel = document.getElementById('confirm-cancel');
-        let currentConfirmCallback = null;
-
-        function showConfirmation(title, description, onConfirm) {
-            confirmTitle.textContent = title;
-            confirmDesc.textContent = description;
-            currentConfirmCallback = onConfirm;
-            confirmModal.classList.remove('hidden');
-            confirmModal.classList.add('flex');
-        }
-
-        function hideConfirmation() {
-            confirmModal.classList.add('hidden');
-            confirmModal.classList.remove('flex');
-            currentConfirmCallback = null;
-        }
-
-        confirmCancel.addEventListener('click', hideConfirmation);
-        confirmModal.addEventListener('click', (e) => {
-            if (e.target === confirmModal) hideConfirmation();
-        });
-
-        confirmOk.addEventListener('click', () => {
-            if (typeof currentConfirmCallback === 'function') {
-                currentConfirmCallback();
-            }
-            hideConfirmation();
-        });
-
-        const urlModal = document.getElementById('url-modal');
-        const modalVideoUrlInput = document.getElementById('modal-video-url-input');
-        const modalVerifyUrlBtn = document.getElementById('modal-verify-url-btn');
-        const modalUrlPreview = document.getElementById('modal-url-preview');
-        const modalVerifiedTitle = document.getElementById('modal-verified-title');
-        const modalVerifiedSub = document.getElementById('modal-verified-sub');
-        const modalConfirmUrlBtn = document.getElementById('modal-confirm-url-btn');
-        let verifiedUrlValue = '';
-
-        function openUrlModal() {
-            modalVideoUrlInput.value = '';
-            modalUrlPreview.classList.add('hidden');
-            urlModal.classList.remove('hidden');
-            urlModal.classList.add('flex');
-            modalVideoUrlInput.focus();
-        }
-
-        function closeUrlModal() {
-            urlModal.classList.add('hidden');
-            urlModal.classList.remove('flex');
-        }
-
-        document.getElementById('btn-import-device').addEventListener('click', () => {
-            document.getElementById('video-file-input').click();
-        });
-
-        document.getElementById('btn-import-url').addEventListener('click', openUrlModal);
-        document.getElementById('btn-import-lib').addEventListener('click', () => {
-            openSelectionModal('library');
-        });
-
-        modalVerifyUrlBtn.addEventListener('click', () => {
-            const url = modalVideoUrlInput.value.trim();
-            if (!url) {
-                showToast("Erreur", "Veuillez entrer une URL valide.", "info");
-                return;
-            }
-            modalVerifyUrlBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i><span>Vérification...</span>';
-            modalVerifyUrlBtn.disabled = true;
-
-            setTimeout(() => {
-                modalVerifyUrlBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><span>Vérifier le lien</span>';
-                modalVerifyUrlBtn.disabled = false;
-                verifiedUrlValue = url;
-                modalVerifiedTitle.textContent = url.split('/').pop() || "video-distante.mp4";
-                modalVerifiedSub.textContent = `URL vérifiée`;
-                modalUrlPreview.classList.remove('hidden');
-                showToast("Lien vérifié", "Aperçu de la vidéo prêt.");
-            }, 800);
-        });
-
-        modalConfirmUrlBtn.addEventListener('click', () => {
-            if (!verifiedUrlValue) return;
-            const vName = verifiedUrlValue.split('/').pop() || "video-distante.mp4";
-            loadActiveVideo(vName, verifiedUrlValue);
-            closeUrlModal();
-            showToast("Importation réussie", "La vidéo est prête.");
-        });
-
-        const LANGUAGES_DB = [
-            { code: "auto", name: "Détection Automatique (Auto)", flag: "✨" },
-            { code: "fr", name: "Français", flag: "🇫🇷" },
-            { code: "en", name: "Anglais", flag: "🇺🇸" },
-            { code: "es", name: "Espagnol", flag: "🇪🇸" },
-            { code: "de", name: "Allemand", flag: "🇩🇪" },
-            { code: "it", name: "Italien", flag: "🇮🇹" },
-            { code: "pt", name: "Portugais", flag: "🇧🇷" },
-            { code: "ja", name: "Japonais", flag: "🇯🇵" },
-            { code: "zh", name: "Chinois", flag: "🇨🇳" },
-            { code: "ar", name: "Arabe", flag: "🇸🇦" }
-        ];
-
-        const VOICES_DB = [
-            { id: "clone", name: "Clonage vocal original", desc: "Conserve le timbre exact", icon: "fa-fingerprint" },
-            { id: "narrator-m", name: "Narrateur (Homme)", desc: "Voix grave et posée", icon: "fa-user-tie" },
-            { id: "narrator-f", name: "Narratrice (Femme)", desc: "Ton clair et élégant", icon: "fa-user-graduate" },
-            { id: "cinematic-m", name: "Cinématique", desc: "Profond et épique", icon: "fa-film" }
-        ];
-
-        const LIBRARY_VIDEOS = [
-            { id: "bigbuck", name: "Big Buck Bunny", desc: "Animation • 09:56", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" },
-            { id: "elephants", name: "Elephants Dream", desc: "Sci-Fi • 10:53", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" },
-            { id: "blazes", name: "For Bigger Blazes", desc: "Teaser • 00:15", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" }
-        ];
-
-        let selectedSourceLang = 'fr';
-        let selectedTargetLang = 'en';
-        let selectedVoiceProfile = 'clone';
-
-        const selectionModal = document.getElementById('selection-modal');
-        const selectionModalTitle = document.getElementById('selection-modal-title');
-        const selectionSearchInput = document.getElementById('selection-search-input');
-        const selectionSearchContainer = document.getElementById('selection-search-container');
-        const selectionItemsList = document.getElementById('selection-items-list');
-        const selectionModalClose = document.getElementById('selection-modal-close');
-
-        let currentSelectionType = null;
-
-        function openSelectionModal(type) {
-            currentSelectionType = type;
-            selectionSearchInput.value = '';
-            selectionSearchContainer.style.display = 'block';
-
-            if (type === 'source') {
-                selectionModalTitle.textContent = "Sélectionner la langue source";
-            } else if (type === 'target') {
-                selectionModalTitle.textContent = "Sélectionner la langue cible";
-            } else if (type === 'voice') {
-                selectionModalTitle.textContent = "Sélectionner le profil vocal";
-            } else if (type === 'library') {
-                selectionModalTitle.textContent = "Bibliothèque de vidéos";
-            }
-
-            renderSelectionItems('');
-            selectionModal.classList.remove('hidden');
-            selectionModal.classList.add('flex');
-            selectionSearchInput.focus();
-        }
-
-        function closeSelectionModal() {
-            selectionModal.classList.add('hidden');
-            selectionModal.classList.remove('flex');
-            currentSelectionType = null;
-        }
-
-        function renderSelectionItems(filterText = '') {
-            selectionItemsList.innerHTML = '';
-            const query = filterText.toLowerCase().trim();
-
-            if (currentSelectionType === 'source' || currentSelectionType === 'target') {
-                const filtered = LANGUAGES_DB.filter(l => l.name.toLowerCase().includes(query));
-                filtered.forEach(lang => {
-                    const currentSelected = (currentSelectionType === 'source' ? selectedSourceLang : selectedTargetLang);
-                    const isSelected = currentSelected === lang.code;
-
-                    const item = document.createElement('button');
-                    item.type = 'button';
-                    item.className = `w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/25 text-brand-300 font-bold border border-brand-500/40' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
-                    
-                    item.innerHTML = `
-                        <div class="flex items-center space-x-3 truncate">
-                            <span class="text-lg">${lang.flag}</span>
-                            <span class="truncate">${lang.name}</span>
-                        </div>
-                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-sm"></i>' : ''}
-                    `;
-
-                    item.addEventListener('click', () => {
-                        if (currentSelectionType === 'source') {
-                            selectedSourceLang = lang.code;
-                            document.getElementById('source-lang-flag').textContent = lang.flag;
-                            document.getElementById('source-lang-name').textContent = lang.name;
-                        } else {
-                            selectedTargetLang = lang.code;
-                            document.getElementById('target-lang-flag').textContent = lang.flag;
-                            document.getElementById('target-lang-name').textContent = lang.name;
-                        }
-                        closeSelectionModal();
-                    });
-
-                    selectionItemsList.appendChild(item);
-                });
-            } else if (currentSelectionType === 'voice') {
-                const filtered = VOICES_DB.filter(v => v.name.toLowerCase().includes(query));
-                filtered.forEach(voice => {
-                    const isSelected = selectedVoiceProfile === voice.id;
-
-                    const item = document.createElement('button');
-                    item.type = 'button';
-                    item.className = `w-full text-left p-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors ${isSelected ? 'bg-brand-600/25 text-brand-300 border border-brand-500/40 font-bold' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
-                    
-                    item.innerHTML = `
-                        <div class="flex items-center space-x-3 truncate">
-                            <div class="w-9 h-9 rounded-xl ${isSelected ? 'bg-brand-500/30 text-brand-300' : 'bg-slate-800 text-slate-300'} flex items-center justify-center shrink-0">
-                                <i class="fa-solid ${voice.icon} text-sm"></i>
-                            </div>
-                            <div class="truncate">
-                                <div class="text-white font-bold truncate">${voice.name}</div>
-                                <div class="text-[11px] text-slate-400 truncate">${voice.desc}</div>
-                            </div>
-                        </div>
-                        ${isSelected ? '<i class="fa-solid fa-check text-brand-400 text-sm shrink-0 ml-2"></i>' : ''}
-                    `;
-
-                    item.addEventListener('click', () => {
-                        selectedVoiceProfile = voice.id;
-                        document.getElementById('voice-current-name').textContent = voice.name;
-                        document.getElementById('voice-current-desc').textContent = voice.desc;
-                        document.getElementById('voice-current-icon').className = `fa-solid ${voice.icon} text-sm`;
-                        closeSelectionModal();
-                    });
-
-                    selectionItemsList.appendChild(item);
-                });
-            } else if (currentSelectionType === 'library') {
-                const filtered = LIBRARY_VIDEOS.filter(v => v.name.toLowerCase().includes(query));
-                filtered.forEach(vid => {
-                    const item = document.createElement('button');
-                    item.type = 'button';
-                    item.className = `w-full text-left p-3 rounded-xl text-xs sm:text-sm flex items-center justify-between transition-colors text-slate-300 hover:bg-slate-800 hover:text-white bg-slate-950/60 border border-slate-800`;
-                    
-                    item.innerHTML = `
-                        <div class="flex items-center space-x-3 truncate">
-                            <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-play text-xs"></i>
-                            </div>
-                            <div class="truncate">
-                                <div class="text-white font-bold truncate">${vid.name}</div>
-                                <div class="text-[11px] text-slate-400 truncate">${vid.desc}</div>
-                            </div>
-                        </div>
-                        <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2.5 py-1 rounded-md shrink-0 ml-2">Choisir</span>
-                    `;
-
-                    item.addEventListener('click', () => {
-                        loadActiveVideo(vid.name, vid.url);
-                        closeSelectionModal();
-                    });
-
-                    selectionItemsList.appendChild(item);
-                });
-            }
-        }
-
-        document.getElementById('source-lang-trigger').addEventListener('click', () => openSelectionModal('source'));
-        document.getElementById('target-lang-trigger').addEventListener('click', () => openSelectionModal('target'));
-        document.getElementById('voice-trigger').addEventListener('click', () => openSelectionModal('voice'));
-
-        selectionModalClose.addEventListener('click', closeSelectionModal);
-        selectionModal.addEventListener('click', (e) => {
-            if (e.target === selectionModal) closeSelectionModal();
-        });
-
-        selectionSearchInput.addEventListener('input', (e) => {
-            renderSelectionItems(e.target.value);
-        });
-
-        const fileInput = document.getElementById('video-file-input');
-        const fileInfo = document.getElementById('file-info');
-        const importOptionsContainer = document.getElementById('import-options-container');
-        const fileName = document.getElementById('file-name');
-        const removeFileBtn = document.getElementById('remove-file');
-        const startDubBtn = document.getElementById('start-dub-btn');
-        const processingOverlay = document.getElementById('processing-overlay');
-        const progressBar = document.getElementById('progress-bar');
-        const progressPercent = document.getElementById('progress-percent');
-        const processTitle = document.getElementById('process-title');
-        const processDesc = document.getElementById('process-desc');
-        const exportActions = document.getElementById('export-actions');
-        const previewVideo = document.getElementById('preview-video');
-        const transcriptBox = document.getElementById('transcript-box');
-        const tabOriginal = document.getElementById('tab-original');
-        const tabDubbed = document.getElementById('tab-dubbed');
-
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length) {
-                const file = e.target.files[0];
-                const fileURL = URL.createObjectURL(file);
-                loadActiveVideo(file.name, fileURL);
-            }
-        });
-
-        function loadActiveVideo(name, url) {
-            fileName.textContent = name;
-            importOptionsContainer.classList.add('hidden');
-            fileInfo.classList.remove('hidden');
-            previewVideo.src = url;
-            transcriptBox.innerHTML = `<p class="text-slate-300">[00:00] Vidéo "${name}" chargée.</p>`;
-            showToast("Vidéo importée", `Fichier "${name}" prêt.`);
-        }
-
-        removeFileBtn.addEventListener('click', () => {
-            showConfirmation(
-                "Retirer la vidéo",
-                "Voulez-vous retirer cette vidéo ?",
-                () => {
-                    fileInput.value = '';
-                    fileInfo.classList.add('hidden');
-                    importOptionsContainer.classList.remove('hidden');
-                    previewVideo.src = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
-                    transcriptBox.innerHTML = `<p class="text-slate-500 italic">// Importez une vidéo...</p>`;
-                    exportActions.classList.add('hidden');
-                }
-            );
-        });
-
-        tabOriginal.addEventListener('click', () => {
-            tabOriginal.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-white shadow-md";
-            tabDubbed.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent text-slate-400 hover:text-white transition-colors";
-        });
-
-        tabDubbed.addEventListener('click', () => {
-            tabDubbed.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white shadow-md shadow-brand-500/20";
-            tabOriginal.className = "flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent text-slate-400 hover:text-white transition-colors";
-        });
-
-        startDubBtn.addEventListener('click', () => {
-            processingOverlay.classList.remove('hidden');
-            processingOverlay.classList.add('flex');
-            exportActions.classList.add('hidden');
-
-            const steps = [
-                { title: "Extraction audio...", desc: "Séparation des pistes.", progress: 25 },
-                { title: "Traduction par IA...", desc: "Conversion et adaptation.", progress: 60 },
-                { title: "Clonage vocal & Lip-Sync...", desc: "Génération de la voix...", progress: 100 }
-            ];
-
-            let currentStep = 0;
-            const interval = setInterval(() => {
-                if (currentStep < steps.length) {
-                    const step = steps[currentStep];
-                    processTitle.textContent = step.title;
-                    processDesc.textContent = step.desc;
-                    progressBar.style.width = step.progress + '%';
-                    progressPercent.textContent = step.progress + '%';
-                    currentStep++;
-                } else {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        processingOverlay.classList.add('hidden');
-                        processingOverlay.classList.remove('flex');
-                        exportActions.classList.remove('hidden');
-                        transcriptBox.innerHTML += `<p class="text-emerald-400 font-bold">[Succès] Doublage généré !</p>`;
-                        
-                        const historyItem = {
-                            id: Date.now(),
-                            fileName: fileName.textContent || "video.mp4",
-                            source: selectedSourceLang,
-                            target: selectedTargetLang,
-                            date: new Date().toLocaleDateString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-                        };
-                        let history = JSON.parse(localStorage.getItem('double_history') || '[]');
-                        history.unshift(historyItem);
-                        localStorage.setItem('double_history', JSON.stringify(history));
-
-                        showToast("Doublage réussi !", "Votre vidéo est prête.");
-                    }, 500);
-                }
-            }, 800);
-        });
-
-        document.getElementById('reset-btn').addEventListener('click', () => {
-            exportActions.classList.add('hidden');
-            progressBar.style.width = '0%';
-            progressPercent.textContent = '0%';
-            showToast("Réinitialisation", "Prêt pour un nouveau doublage.", "info");
-        });
-
-        document.getElementById('download-btn').addEventListener('click', () => {
-            showToast("Téléchargement", "Téléchargement de la vidéo doublée...");
-        });
-    </script>
 </body>
 </html>
