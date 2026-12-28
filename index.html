@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Double Studio — Architecture de l'Information & Doublage Professionnel</title>
+    <title>DesignSkills Studio — Instructions UX/UI & Design System pour Projets Utilisateurs</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -38,17 +38,16 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- NAVIGATION BAR : Arborescence immédiate (2 actions max pour trouver et copier) -->
+    <!-- NAVIGATION BAR -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between text-xs font-medium text-gray-300">
             <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-microphone-lines text-blue-400 text-base"></i>
-                <span class="text-white tracking-tight font-semibold truncate max-w-[180px] md:max-w-none">Double Studio</span>
+                <i class="fa-solid fa-compass-drafting text-blue-400 text-base"></i>
+                <span class="text-white tracking-tight font-semibold truncate max-w-[200px] md:max-w-none">DesignSkills Studio</span>
             </div>
             <div class="flex items-center space-x-3 md:space-x-6">
-                <a href="#vault" class="hover:text-white transition-colors">Trouver un Prompt</a>
-                <a href="#principles" class="hover:text-white transition-colors hidden sm:inline">Règles Métier</a>
-                <a href="#architecture" class="hover:text-white transition-colors hidden md:inline">Arborescence</a>
+                <a href="#vault" class="hover:text-white transition-colors">Bibliothèque UX</a>
+                <a href="#manifesto" class="hover:text-white transition-colors hidden sm:inline">Principes & Tokens</a>
                 <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors flex items-center space-x-1">
                     <i class="fa-solid fa-globe"></i>
                     <span class="hidden md:inline">En ligne</span>
@@ -67,280 +66,217 @@
         <section class="text-center space-y-6 max-w-3xl mx-auto">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-                <span>Android & Bureau · Architecture de l'Information Optimisée (2 actions max)</span>
+                <span>Instructions & Skills UX/UI · Projets Utilisateurs d'Élite</span>
             </div>
             <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-                L'Art du Doublage & de l'Adaptation Audiovisuelle.
+                Le Référentiel de Design System & Instructions UX.
             </h1>
             <p class="text-sm md:text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Trouvez instantanément la règle ou le prompt d'adaptation idéal grâce à une arborescence claire pensée pour les adaptateurs en cabine.
+                Des instructions de design réelles et actionnables pour structurer, épurer et concevoir des interfaces utilisateurs irréprochables sur mobile et bureau.
             </p>
 
-            <!-- SEARCH BAR (Action principale à 1 clic / frappe) -->
+            <!-- SEARCH BAR -->
             <div class="max-w-xl mx-auto relative pt-2">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher une réplique, une intention, un timing..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
-            </div>
-        </section>
-
-        <!-- INFORMATION ARCHITECTURE OVERVIEW (Mission d'Architecture) -->
-        <section id="architecture" class="space-y-6">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
-                    <i class="fa-solid fa-sitemap text-blue-400"></i>
-                    <span>Arborescence de l'Application (Mots des utilisateurs)</span>
-                </h2>
-                <span class="text-xs text-blue-400 font-semibold bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/20">Objectif : 2 actions max</span>
-            </div>
-            <p class="text-xs text-appleGray leading-relaxed">
-                Chaque page et section est nommée selon le vocabulaire naturel des adaptateurs et directeurs de plateau, garantissant zéro friction sur Android (360px) et Bureau :
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-blue-400 font-semibold">Niveau 1</span>
-                        <i class="fa-solid fa-bolt text-blue-400 text-xs"></i>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">1. Recherche & Copie Rapide</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Action 1 :</strong> Saisir un mot-clé ou filtrer par catégorie.<br>
-                        <strong class="text-gray-300">Action 2 :</strong> Copier le prompt en 1 clic pour l'injecter dans son workflow.
-                    </p>
-                </div>
-
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-purple-400 font-semibold">Niveau 2</span>
-                        <i class="fa-solid fa-shield-halved text-purple-400 text-xs"></i>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">2. Règles d'Or & Principes</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Rôle :</strong> Rappel des 6 piliers issus de l'étude empirique (319,57h de vidéo) pour arbitrer les choix d'adaptation difficiles.
-                    </p>
-                </div>
-
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-emerald-400 font-semibold">Niveau 3</span>
-                        <i class="fa-solid fa-wand-magic-sparkles text-emerald-400 text-xs"></i>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">3. Direction Artistique Studio</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        <strong class="text-gray-300">Rôle :</strong> Validation du thème visuel sombre (Cinéma Nocturne) optimisé pour les tablettes en cabine sombre.
-                    </p>
-                </div>
-
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill UX (ex: micro-copy, modale, états vides, contraste)..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
             </div>
         </section>
 
         <!-- CATEGORIES FILTER -->
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-4" id="categoryFilters">
-            <button onclick="filterCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-blue-600 text-white transition-all touch-target flex items-center">Tous les Prompts & Guides</button>
-            <button onclick="filterCategory('adaptation')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Adaptation & Intention</button>
-            <button onclick="filterCategory('timing')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Rythme & Temps de Parole</button>
-            <button onclick="filterCategory('acting')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Jeu & Émotion</button>
-            <button onclick="filterCategory('sync')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Synchro & Gros Plans</button>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-2" id="categoryFilters">
+            <button onclick="filterCategory('all')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-blue-600 text-white transition-all touch-target flex items-center">Tous les Skills UX</button>
+            <button onclick="filterCategory('ux-writing')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">UX Writing & Micro-copy</button>
+            <button onclick="filterCategory('tokens')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Tokens & Typographie</button>
+            <button onclick="filterCategory('components')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Composants & Modales</button>
+            <button onclick="filterCategory('states')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">États Vides & A11y</button>
         </div>
 
-        <!-- VAULT GRID -->
+        <!-- VAULT GRID (Design Skills Instructions) -->
         <section id="vault" class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="promptGrid">
 
-                <!-- Prompt 1 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="adaptation" data-keywords="intention traduction littérale well well bien sûr">
+                <!-- Skill 1 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="ux-writing" data-keywords="ux writing bavardage explication clarté micro-copy">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Adaptation & Intention</span>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">UX Writing & Micro-copy</span>
                         <button onclick="copyPrompt('prompt1', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">1. Prompt IA : Traduction d'Intention vs Littérale</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Empêcher l'IA de traduire mot à mot et l'amener à restituer le sous-texte émotionnel.</p>
+                        <h3 class="text-sm font-semibold text-white">1. Règle d'or de l'UX Writing : Zéro Bavardage</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Éliminer les paragraphes superflus et les explications infantilisantes. Le logiciel montre, il n'explique pas.</p>
                     </div>
                     <div id="prompt1" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Agis en tant qu'adaptateur de doublage chevronné. Pour chaque réplique anglaise, ne traduis jamais mot à mot. Analyse l'intention exacte, le statut des personnages et le sous-texte. Ex: 'Well, well, well' ne doit pas être traduit littéralement mais par 'Tiens, tiens, tiens' selon l'intonation. Privilégie une voix 100% naturelle en français."
+[Instruction Skill UX Writing]
+- Interdiction formelle de rédiger des phrases d'introduction ou des paragraphes explicatifs longs dans l'interface.
+- Chaque libellé de bouton, d'action ou de statut doit faire moins de 3 mots.
+- Privilégier l'action directe (ex: "Enregistrer", "Supprimer", "Copier") plutôt que la description ("Cliquez ici pour enregistrer vos modifications").
+- Le design doit être évident par lui-même.
                     </div>
                 </div>
 
-                <!-- Prompt 2 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="timing" data-keywords="temps de parole synchronisation souplesse début fin réplique">
+                <!-- Skill 2 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="tokens" data-keywords="tokens typographie police couleurs contrastes dark mode apple">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Rythme & Temps de Parole</span>
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Tokens & Typographie</span>
                         <button onclick="copyPrompt('prompt2', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">2. Prompt IA : Gestion Souple du Timing & Timecode</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Respecter les top départ et fin de réplique du personnage sans sacrifier la beauté de la langue française.</p>
+                        <h3 class="text-sm font-semibold text-white">2. Architecture des Tokens & Cohérence Visuelle</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Bannir les polices génériques (Arial, Inter par défaut) et imposer une hiérarchie de couleurs cohérente via variables CSS.</p>
                     </div>
                     <div id="prompt2" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Adapte cette réplique en respectant le temps de parole avec souplesse. Le personnage commence à [00:12:45] et finit à [00:12:50]. Assure-toi que la VF commence et se termine exactement avec le jeu de l'acteur, sans condenser excessivement le texte au détriment de la respiration naturelle."
+[Instruction Skill Design Tokens]
+- Typographie principale : 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif.
+- Utilisation exclusive de variables CSS pour les surfaces et bordures (ex: background: #000000; card: #1d1d1f; border: rgba(255,255,255,0.08);).
+- Contraste minimal WCAG AAA pour tous les textes secondaires (#86868b min sur fond sombre).
+- Zéro dégradé violet sur fond blanc (esthétique "AI slop" interdite).
                     </div>
                 </div>
 
-                <!-- Prompt 3 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="acting" data-keywords="jeu acteur émotion hésitation insistance voix personnage">
+                <!-- Skill 3 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="components" data-keywords="modales recherche select listes tactiles ergonomie mobile">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Jeu & Émotion</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Composants & Modales</span>
                         <button onclick="copyPrompt('prompt3', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">3. Guide d'Adaptation : Conservation des Hésitations & Émotions</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Maintenir les hésitations utiles, les soupirs et l'intensité dramatique d'origine.</p>
+                        <h3 class="text-sm font-semibold text-white">3. Ergonomie Mobile & Remplacement des Selects</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Garantir une utilisabilité parfaite sur Android et bureau avec des cibles tactiles de 44px minimum.</p>
                     </div>
                     <div id="prompt3" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Ne lisse pas les dialogues ! Conserve les hésitations utiles ('euh', 'enfin...'), les reprises de souffle et les insistances émotionnelles. Le jeu de l'acteur VF doit refléter fidèlement la tension dramatique de la VO sans aseptiser la performance."
+[Instruction Skill Composants UI]
+- Interdiction d'utiliser les balises natives `<select>` non stylisées qui cassent l'expérience mobile.
+- Utiliser des modales de recherche fluides ou des listes déroulantes personnalisées avec recherche instantanée.
+- Cibles tactiles (boutons, liens, inputs) : hauteur et largeur minimales de 44px pour le confort sur écran tactile Android.
+- Espacement et padding cohérents (système de grille basé sur 4px/8px).
                     </div>
                 </div>
 
-                <!-- Prompt 4 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="sync" data-keywords="lèvres gros plan labiale visibilité écran synchronisation">
+                <!-- Skill 4 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="états vides empty states triadique icône titre action">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">Synchro & Gros Plans</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Vides & A11y</span>
                         <button onclick="copyPrompt('prompt4', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">4. Règle Critique : Priorité Synchro sur Gros Plans (CU)</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Appliquer une vigilance accrue sur les labiales (P, B, M, F, V) uniquement lorsque la bouche est visible à l'écran.</p>
+                        <h3 class="text-sm font-semibold text-white">4. Pattern d'État Vide Triadique (Empty States)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Ne jamais laisser un écran vide sans explication ni moyen de rebondir lors du premier usage.</p>
                     </div>
                     <div id="prompt4" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Analyse le plan vidéo : En plan large ou de dos, ne sacrifiez jamais le sens pour les lèvres. En revanche, lorsque le personnage est en gros plan (CU) avec une bouche clairement visible, soignez particulièrement les labiales (bilabiales) et les ouvertures pour une synchro parfaite."
+[Instruction Skill Empty States]
+- Tout état sans données (recherche sans résultat, liste vide) doit respecter la structure triadique stricte :
+  1. Une icône épurée et discrète (ex: dossier ouvert, loupe barrée).
+  2. Un titre court expliquant l'état (ex: "Aucun résultat trouvé").
+  3. Une action unique pour réinitialiser ou créer (ex: "Effacer la recherche").
+- Zéro écran blanc ou message brut du type "null".
                     </div>
                 </div>
 
-                <!-- Prompt 5 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="adaptation" data-keywords="contexte situation qui parle à qui non compris signalement">
+                <!-- Skill 5 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="tokens" data-keywords="architecture information parcours 2 actions max">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium">Adaptation & Intention</span>
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Tokens & Typographie</span>
                         <button onclick="copyPrompt('prompt5', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">5. Protocole de Signalement des Répliques Ambigües</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Ne jamais deviner une réplique mal audible ou ambiguë mais la signaler formellement dans le script.</p>
+                        <h3 class="text-sm font-semibold text-white">5. Architecture de l'Information : Tâche Principale à 2 Actions</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Placer la tâche principale de l'utilisateur à portée de main, accessible en maximum 2 clics ou actions.</p>
                     </div>
                     <div id="prompt5" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Règle d'or du doublage professionnel : Une réplique mal entendue ou inaudible ne se devine pas. Si le contexte (qui parle, à qui, situation) n'est pas clair, insère un signalement explicite [AUDIO INCERTAIN / À VÉRIFIER] dans le script pour validation par le directeur artistique."
+[Instruction Skill Architecture Info]
+- Action 1 : Saisir un mot-clé ou filtrer par catégorie directement sur l'écran d'accueil (zéro navigation complexe).
+- Action 2 : Copier ou exécuter l'élément recherché en 1 clic.
+- Nommer chaque section avec les mots naturels des utilisateurs (pas de jargon technique abstrait).
                     </div>
                 </div>
 
-                <!-- Prompt 6 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="acting" data-keywords="continuité voix personnage cohérence casting">
+                <!-- Skill 6 -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="accessibilité a11y clavier focus contraste wcag">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium">Jeu & Émotion</span>
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Vides & A11y</span>
                         <button onclick="copyPrompt('prompt6', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">6. Fiche de Continuité Vocale & Cohérence des Personnages</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Garantir la constance du ton, du registre de langue et de la voix attribuée à chaque personnage.</p>
+                        <h3 class="text-sm font-semibold text-white">6. Standard d'Accessibilité & Navigation Clavier (A11y)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Rendre l'application navigable à 100% au clavier et respecter les contrastes stricts.</p>
                     </div>
                     <div id="prompt6" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-"Maintenez une feuille de style stricte pour chaque personnage : registre de langue (soutenu, familier, argot), tics de langage, niveau d'énergie et timbre émotionnel. Interdiction de changer de registre d'une scène à l'autre pour un même rôle."
+[Instruction Skill Accessibilité A11y]
+- Présence d'un contour de focus visible et net sur tous les éléments interactifs (`focus:ring-2 focus:ring-blue-500`).
+- Hiérarchie des titres sémantique stricte (h1 -> h2 -> h3).
+- Attributs ARIA pour les états dynamiques (recherche, modales, filtres).
+- Contraste des couleurs validé selon le standard WCAG AAA.
                     </div>
                 </div>
 
             </div>
 
-            <!-- EMPTY STATE (Premier usage sans données / recherche infructueuse) -->
+            <!-- EMPTY STATE -->
             <div id="emptyState" class="hidden text-center py-12 space-y-3 apple-card">
                 <i class="fa-solid fa-folder-open text-3xl text-appleGray"></i>
-                <h3 class="text-sm font-semibold text-white">Aucun prompt trouvé</h3>
-                <p class="text-xs text-appleGray">Essayez de modifier vos termes de recherche (ex: voix, synchro, intention).</p>
+                <h3 class="text-sm font-semibold text-white">Aucun skill de design trouvé</h3>
+                <p class="text-xs text-appleGray">Essayez un autre mot-clé (ex: tokens, modale, a11y, writing).</p>
             </div>
         </section>
 
-        <!-- CORE PRINCIPLES BANNER (The 6 Pillars) -->
-        <section id="principles" class="space-y-6 pt-8 border-t border-white/10">
+        <!-- MANIFESTO SECTION -->
+        <section id="manifesto" class="space-y-6 pt-8 border-t border-white/10">
             <div class="flex items-center justify-between">
                 <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center space-x-2">
-                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
-                    <span>Les 6 Principes Fondamentaux (Ordre de Priorité)</span>
+                    <i class="fa-solid fa-compass-drafting text-blue-400"></i>
+                    <span>Manifeste des Projets Utilisateurs & Instructions UX</span>
                 </h2>
-                <span class="text-xs text-appleGray">Étude empirique sur 54 productions</span>
+                <span class="text-xs text-appleGray">Standard de Design System</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <div class="apple-card p-6 space-y-3 border-blue-500/30 bg-blue-500/5">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center">1</span>
-                        <span class="text-xs text-blue-300 font-medium">Priorité Absolue</span>
+                <div class="apple-card p-6 space-y-3">
+                    <div class="flex items-center space-x-2 text-blue-400 text-xs font-semibold">
+                        <i class="fa-solid fa-eye-slash"></i>
+                        <span>Zéro "AI Slop"</span>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Voix Naturelle & Bonne Traduction</h3>
+                    <h3 class="text-sm font-semibold text-white">Refus des interfaces génériques</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Compte davantage que la longueur en caractères et la synchro labiale stricte, qu'on met souvent en avant à tort.
+                        Éviter les dégradés violacés sur fond blanc et les polices système banales. Préférer une identité visuelle marquée inspirée des standards d'élite (Apple HIG, IDE sombres).
                     </p>
                 </div>
 
                 <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">2</span>
-                        <span class="text-xs text-appleGray">Contexte</span>
+                    <div class="flex items-center space-x-2 text-purple-400 text-xs font-semibold">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span>Mobile First & Bureau</span>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Comprendre avant de Traduire</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Qui parle, à qui, dans quelle situation. Une réplique mal entendue est signalée, pas devinée.
+                        Conçu pour s'adapter parfaitement aux petits écrans Android (360px) comme aux grands moniteurs de bureau, sans jamais casser la disposition.
                     </p>
                 </div>
 
                 <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">3</span>
-                        <span class="text-xs text-appleGray">Intention</span>
+                    <div class="flex items-center space-x-2 text-emerald-400 text-xs font-semibold">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Efficacité & Action</span>
                     </div>
-                    <h3 class="text-sm font-semibold text-white">Traduire l’Intention, pas les Mots</h3>
                     <p class="text-xs text-appleGray leading-relaxed">
-                        Exemple parfait : « Well, well, well » devient naturellement « Tiens, tiens, tiens » et non une traduction littérale rigide.
-                    </p>
-                </div>
-
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">4</span>
-                        <span class="text-xs text-appleGray">Timing Souple</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Respect du Temps de Parole</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Commencer et finir avec le personnage, avec souplesse, sans déformer la voix ni le sens pour y arriver à tout prix.
-                    </p>
-                </div>
-
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">5</span>
-                        <span class="text-xs text-appleGray">Interprétation</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Garder le Jeu d'Acteur</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Émotion, insistance, hésitations utiles et conservation de la même voix pour le même personnage tout au long de l'œuvre.
-                    </p>
-                </div>
-
-                <div class="apple-card p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="w-7 h-7 rounded-full bg-white/10 text-white text-xs font-bold flex items-center justify-center">6</span>
-                        <span class="text-xs text-appleGray">Synchro Labiale</span>
-                    </div>
-                    <h3 class="text-sm font-semibold text-white">Soigner les Lèvres (Gros Plans)</h3>
-                    <p class="text-xs text-appleGray leading-relaxed">
-                        Particulièrement crucial en gros plan, et beaucoup moins critique quand la bouche est peu visible à l'écran.
+                        Copie en un clic des instructions pour les injecter directement dans les prompts de vos agents de code ou dans la documentation de votre équipe.
                     </p>
                 </div>
 
@@ -351,7 +287,7 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-white/10 py-8 text-center text-xs text-appleGray space-y-3">
-        <p>Double Studio · Architecture de l'Information Optimisée (Android & Bureau).</p>
+        <p>DesignSkills Studio · Bibliothèque de Skills & Instructions UX/UI pour Projets Utilisateurs.</p>
         <p>
             Site web en ligne : <a href="https://nps-nelson.github.io/double/" target="_blank" class="text-blue-400 hover:underline font-semibold">https://nps-nelson.github.io/double/</a>
         </p>
