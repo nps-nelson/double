@@ -1,27 +1,30 @@
-# PromptVault Pro — The Ultimate Clean UI & Architecture Prompt Library
+# PromptVault Pro — The Ultimate Engineering Skills & Prompt Library
 
 [![GitHub Pages](https://img.shields.io/badge/status-online-success.svg)](https://nps-nelson.github.io/double/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Apple HIG Design](https://img.shields.io/badge/Design-Apple%20HIG-lightgrey)](https://developer.apple.com/design/human-interface-guidelines/)
 
-**PromptVault Pro** est une bibliothèque interactive d'ingénierie de prompt et d'architecture d'interface d'élite. Chaque prompt de cette application résout un problème technique ou de design spécifique (anti-hallucination d'IA, listes déroulantes, chevauchements mobile, états vides, séparation de sessions, UX writing).
+**PromptVault Pro** est l'application ultime de **Skills & Prompts d'ingénierie d'élite**. Elle regroupe une collection exhaustive de prompts chirurgicaux pré-conçus pour résoudre les problèmes techniques les plus connus et redoutés des développeurs (anti-hallucination d'IA, listes déroulantes mobile, failles de sécurité JWT, requêtes SQL N+1, durcissement CI/CD GitHub Actions, etc.).
 
 ---
 
-## 🔍 Ce que contient la bibliothèque
+## 🚀 Lien d'accès en clair
 
-1. **Garde-fous IA (Anti-Hallucination) :** Empêche l'IA d'inventer des e-mails fictifs, des badges de version arbitraires ou des fonctionnalités parasites.
-2. **Design & UI/UX (Apple HIG) :** Remplace les menus `<select>` par des modales de recherche, concevez des états vides à structure triadique, et éliminez le bavardage (micro-copy).
-3. **Mobile & Responsive :** Élimine les chevauchements et les textes tronqués sur iPhone et Android.
-4. **Architecture & Sessions :** Sépare strictement les modules (éditeur, bibliothèque, réglages) pour un code propre et maintenable.
+- **Application web en ligne (GitHub Pages) :** 
+  https://nps-nelson.github.io/double/
 
----
-
-## 🌐 Liens d'accès en clair
-
-- **Site web interactif en ligne :** https://nps-nelson.github.io/double/
-- **Dépôt GitHub :** https://github.com/nps-nelson/double
-- **Archive ZIP complète :** https://github.com/nps-nelson/double/archive/refs/heads/main.zip
+- **Dépôt GitHub source :** 
+  https://github.com/nps-nelson/double
 
 ---
-*Conçu pour les développeurs et designers exigeants.*
+
+## 🔍 Domaines et Skills Couverts
+
+1. **IA & Garde-fous :** Anti-hallucination, zéro invention de badge ou d'e-mail, directives UX writing sans bavardage.
+2. **Design & UI/UX :** Remplacement des `<select>` par des modales de recherche, états vides triadique, élimination des chevauchements mobile.
+3. **Performance & Code :** Blindage asynchrone Try/Catch, debounce/throttle, résolution des requêtes N+1 et indexation SQL.
+4. **Sécurité & API :** Stockage sécurisé JWT (Cookies HttpOnly), sanitization des entrées, prévention XSS/CSRF.
+5. **DevOps & Git :** Pinning SHA GitHub Actions, Docker multi-stage builds, durcissement de pipelines.
+
+---
+*Conçu pour les architectes, développeurs et créateurs exigeants.*
