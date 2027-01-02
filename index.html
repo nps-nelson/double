@@ -72,13 +72,13 @@
                 Le Référentiel de Design System & Instructions UX.
             </h1>
             <p class="text-sm md:text-base text-appleGray leading-relaxed max-w-2xl mx-auto">
-                Des instructions de design réelles et actionnables pour structurer, épurer et concevoir des interfaces utilisateurs irréprochables sur mobile et bureau.
+                Des instructions de design réelles et actionnables pour structurer, épurer et concevoir des interfaces utilisateurs irréprochables sur mobile et bureau. (Inclut les skills importés de Matt Pocock & Anthropic).
             </p>
 
             <!-- SEARCH BAR -->
             <div class="max-w-xl mx-auto relative pt-2">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill UX (ex: micro-copy, modale, xml, anthropic, a11y)..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill UX (ex: review, tdd, wayfinder, modale, xml)..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
             </div>
         </section>
 
@@ -88,7 +88,7 @@
             <button onclick="filterCategory('ux-writing')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">UX Writing & Micro-copy</button>
             <button onclick="filterCategory('tokens')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Tokens & Typographie</button>
             <button onclick="filterCategory('components')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Composants & Modales</button>
-            <button onclick="filterCategory('states')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">États Vides & A11y</button>
+            <button onclick="filterCategory('engineering')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Engineering (Matt Pocock)</button>
             <button onclick="filterCategory('anthropic')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Architecture XML Anthropic</button>
         </div>
 
@@ -162,69 +162,67 @@
                     </div>
                 </div>
 
-                <!-- Skill 4 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="états vides empty states triadique icône titre action">
+                <!-- Skill 4 (Code Review - Matt Pocock) -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="engineering" data-keywords="code review matt pocock typage strict faits vérifiés">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Vides & A11y</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-medium">Engineering (Matt Pocock)</span>
                         <button onclick="copyPrompt('prompt4', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">4. Pattern d'État Vide Triadique (Empty States)</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Ne jamais laisser un écran vide sans explication ni moyen de rebondir lors du premier usage.</p>
+                        <h3 class="text-sm font-semibold text-white">4. Code Review Sans Barrière & Faits Vérifiés</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Effectuer des revues de code rigoureuses fondées sur des faits et un typage strict (zéro `any`).</p>
                     </div>
                     <div id="prompt4" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-[Instruction Skill Empty States]
-- Tout état sans données (recherche sans résultat, liste vide) doit respecter la structure triadique stricte :
-  1. Une icône épurée et discrète (ex: dossier ouvert, loupe barrée).
-  2. Un titre court expliquant l'état (ex: "Aucun résultat trouvé").
-  3. Une action unique pour réinitialiser ou créer (ex: "Effacer la recherche").
-- Zéro écran blanc ou message brut du type "null".
+[Instruction Skill Code Review - Matt Pocock]
+- Zéro barrière psychologique : pointer directement les problèmes d'architecture et de types.
+- Chaque remarque doit s'appuyer sur du code existant lu en entier.
+- Interdiction stricte du `any` non documenté en TypeScript.
+- Commits atomiques et ciblés pour chaque correction.
                     </div>
                 </div>
 
-                <!-- Skill 5 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="tokens" data-keywords="architecture information parcours 2 actions max">
+                <!-- Skill 5 (TDD Skill) -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="engineering" data-keywords="tdd test driven development red green refactor">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 text-xs font-medium">Tokens & Typographie</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-medium">Engineering (Matt Pocock)</span>
                         <button onclick="copyPrompt('prompt5', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">5. Architecture de l'Information : Tâche Principale à 2 Actions</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Placer la tâche principale de l'utilisateur à portée de main, accessible en maximum 2 clics ou actions.</p>
+                        <h3 class="text-sm font-semibold text-white">5. Workflow TDD (Test-Driven Development)</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Garantir la robustesse du code par le cycle rigoureux Red → Green → Refactor.</p>
                     </div>
                     <div id="prompt5" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-[Instruction Skill Architecture Info]
-- Action 1 : Saisir un mot-clé ou filtrer par catégorie directement sur l'écran d'accueil (zéro navigation complexe).
-- Action 2 : Copier ou exécuter l'élément recherché en 1 clic.
-- Nommer chaque section avec les mots naturels des utilisateurs (pas de jargon technique abstrait).
+[Instruction Skill TDD Agent]
+1. RED : Écrire un test unitaire qui échoue pour prouver l'absence de la fonctionnalité ou du bug.
+2. GREEN : Écrire le minimum de code nécessaire pour faire passer le test.
+3. REFACTOR : Nettoyer, factoriser et renforcer la lisibilité sans modifier le comportement testé.
                     </div>
                 </div>
 
-                <!-- Skill 6 -->
-                <div class="apple-card p-6 space-y-4 prompt-item" data-category="states" data-keywords="accessibilité a11y clavier focus contraste wcag">
+                <!-- Skill 6 (Wayfinder Skill) -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="engineering" data-keywords="wayfinder exploration cartographie code architecture">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium">États Vides & A11y</span>
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 text-xs font-medium">Engineering (Matt Pocock)</span>
                         <button onclick="copyPrompt('prompt6', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
                             <i class="fa-regular fa-copy"></i>
                             <span>Copier</span>
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">6. Standard d'Accessibilité & Navigation Clavier (A11y)</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Rendre l'application navigable à 100% au clavier et respecter les contrastes stricts.</p>
+                        <h3 class="text-sm font-semibold text-white">6. Wayfinder : Cartographie des Codebases</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Explorer et cartographier les grands répertoires avant toute modification.</p>
                     </div>
                     <div id="prompt6" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
-[Instruction Skill Accessibilité A11y]
-- Présence d'un contour de focus visible et net sur tous les éléments interactifs (`focus:ring-2 focus:ring-blue-500`).
-- Hiérarchie des titres sémantique stricte (h1 -> h2 -> h3).
-- Attributs ARIA pour les états dynamiques (recherche, modales, filtres).
-- Contraste des couleurs validé selon le standard WCAG AAA.
+[Instruction Skill Wayfinder]
+- Cartographier l'arborescence complète et identifier les points d'entrée clés (`package.json`, `index.html`, etc.).
+- Isoler les contextes délimités (Bounded Contexts).
+- Ne jamais modifier un fichier sans avoir lu l'intégralité de son contenu et de ses dépendances directes.
                     </div>
                 </div>
 
@@ -238,8 +236,8 @@
                         </button>
                     </div>
                     <div class="space-y-1">
-                        <h3 class="text-sm font-semibold text-white">7. Architecture XML Anthropic & Évaluation UX Méthodique</h3>
-                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer les instructions des agents de design avec des balises XML strictes (`<system_instructions>`, `<thinking>`) pour éliminer le bavardage.</p>
+                        <h3 class="text-sm font-semibold text-white">7. Architecture XML Anthropic & Raisonnement Thinking</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer les instructions des agents de design avec des balises XML strictes (`<system_instructions>`, `<thinking>`).</p>
                     </div>
                     <div id="prompt7" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
 <system_instructions>
@@ -261,7 +259,7 @@ Avant de rédiger toute réponse finale, consigne ton raisonnement dans un bloc 
             <div id="emptyState" class="hidden text-center py-12 space-y-3 apple-card">
                 <i class="fa-solid fa-folder-open text-3xl text-appleGray"></i>
                 <h3 class="text-sm font-semibold text-white">Aucun skill de design trouvé</h3>
-                <p class="text-xs text-appleGray">Essayez un autre mot-clé (ex: tokens, modale, xml, anthropic, a11y).</p>
+                <p class="text-xs text-appleGray">Essayez un autre mot-clé (ex: review, tdd, wayfinder, modale, xml).</p>
             </div>
         </section>
 
