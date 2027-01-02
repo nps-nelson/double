@@ -78,7 +78,7 @@
             <!-- SEARCH BAR -->
             <div class="max-w-xl mx-auto relative pt-2">
                 <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-appleGray text-sm"></i>
-                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill UX (ex: micro-copy, modale, états vides, contraste)..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
+                <input type="text" id="searchInput" oninput="filterPrompts()" placeholder="Rechercher un skill UX (ex: micro-copy, modale, xml, anthropic, a11y)..." class="w-full pl-11 pr-4 py-3 text-sm search-input">
             </div>
         </section>
 
@@ -89,6 +89,7 @@
             <button onclick="filterCategory('tokens')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Tokens & Typographie</button>
             <button onclick="filterCategory('components')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Composants & Modales</button>
             <button onclick="filterCategory('states')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">États Vides & A11y</button>
+            <button onclick="filterCategory('anthropic')" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all touch-target flex items-center">Architecture XML Anthropic</button>
         </div>
 
         <!-- VAULT GRID (Design Skills Instructions) -->
@@ -227,13 +228,40 @@
                     </div>
                 </div>
 
+                <!-- Skill 7 (Anthropic XML Prompt Architecture) -->
+                <div class="apple-card p-6 space-y-4 prompt-item" data-category="anthropic" data-keywords="anthropic xml thinking scratchpad prompt engineering évaluation méthodologique">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-xs font-medium">Architecture XML Anthropic</span>
+                        <button onclick="copyPrompt('prompt7', this)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-white transition-all flex items-center space-x-1.5 touch-target">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copier</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-sm font-semibold text-white">7. Architecture XML Anthropic & Évaluation UX Méthodique</h3>
+                        <p class="text-xs text-appleGray"><strong class="text-gray-300">Objectif :</strong> Structurer les instructions des agents de design avec des balises XML strictes (`<system_instructions>`, `<thinking>`) pour éliminer le bavardage.</p>
+                    </div>
+                    <div id="prompt7" class="code-block p-4 text-xs text-gray-300 leading-relaxed overflow-x-auto select-all max-h-40 overflow-y-auto">
+<system_instructions>
+Tu es un agent d'ingénierie senior et un expert en UI/UX design. 
+Avant de rédiger toute réponse finale, consigne ton raisonnement dans un bloc &lt;thinking&gt;.
+<guidelines>
+1. Analyse l'intention utilisateur et le contexte technique (Android/Bureau).
+2. Évalue au moins 2 approches de design différentes.
+3. Sélectionne la meilleure option et justifie-la.
+4. Fournis un résultat direct, sans bavardage.
+</guidelines>
+</system_instructions>
+                    </div>
+                </div>
+
             </div>
 
             <!-- EMPTY STATE -->
             <div id="emptyState" class="hidden text-center py-12 space-y-3 apple-card">
                 <i class="fa-solid fa-folder-open text-3xl text-appleGray"></i>
                 <h3 class="text-sm font-semibold text-white">Aucun skill de design trouvé</h3>
-                <p class="text-xs text-appleGray">Essayez un autre mot-clé (ex: tokens, modale, a11y, writing).</p>
+                <p class="text-xs text-appleGray">Essayez un autre mot-clé (ex: tokens, modale, xml, anthropic, a11y).</p>
             </div>
         </section>
 
