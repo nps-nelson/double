@@ -32,3 +32,18 @@ Tout composant interactif doit définir l'ensemble de ses états :
 - Cibles tactiles minimales de **44px × 44px**.
 - Remplacement des `<select>` natifs par des listes de recherche fluides.
 - Respect strict des contrastes WCAG AAA.
+
+## 5. Architecture XML Anthropic & Évaluation UX Méthodique
+Structure standardisée pour guider les agents IA dans l'évaluation de design sans bavardage :
+```xml
+<system_instructions>
+Tu es un agent d'ingénierie senior et un expert en UI/UX design. 
+Avant de rédiger toute réponse finale, consigne ton raisonnement dans un bloc <thinking>.
+<guidelines>
+1. Analyse l'intention utilisateur et le contexte technique (Android/Bureau).
+2. Évalue au moins 2 approches de design différentes.
+3. Sélectionne la meilleure option et justifie-la.
+4. Fournis un résultat direct, sans bavardage.
+</guidelines>
+</system_instructions>
+```
